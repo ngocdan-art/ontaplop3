@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập & Kiểm Tra Lớp 3 (Toán • Tiếng Anh • Tin học • Công nghệ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    /* Subject themes */
+    body.theme-toan { --brand: #2563eb; --brand-dark: #1d4ed8; --brand-soft: #eff6ff; }
+    body.theme-tienganh { --brand: #0284c7; --brand-dark: #0369a1; --brand-soft: #f0f9ff; }
+    body.theme-tinhoc { --brand: #7c3aed; --brand-dark: #6d28d9; --brand-soft: #f5f3ff; }
+    body.theme-congnghe { --brand: #0d9488; --brand-dark: #0f766e; --brand-soft: #f0fdfa; }
+
+    header {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-subj {
+      background: rgba(255,255,255,0.22);
+      padding: 2px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .brand-sub { font-size: 0.8rem; opacity: 0.92; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .h-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.32);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .h-btn:hover { background: rgba(255,255,255,0.28); }
+    .h-btn.active { background: #fff; color: var(--brand-dark); }
+
+    /* Dropdown menu for Teacher/Parent tools */
+    .menu-wrap { position: relative; }
+    .dropdown-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 265px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+      padding: 8px;
+      display: none;
+      z-index: 50;
+    }
+    .dropdown-panel.open { display: block; }
+    .dropdown-header {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .drop-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .drop-item:hover { background: var(--brand-soft); color: var(--brand-dark); }
+
+    .wrap { max-width: 1080px; margin: 22px auto 0; padding: 0 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 12px; border: none;
+      font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      white-space: nowrap; transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover:not(:disabled) { background: var(--brand-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); border-color: #94a3b8; }
+    .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 10px; }
+
+    /* Hub 4 subjects */
+    .hub-hero {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .hub-hero-text { flex: 1 1 460px; }
+    .hub-stats {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .stat-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 18px; text-align: center; min-width: 108px;
+    }
+    .stat-num { font-size: 1.4rem; font-weight: 900; color: var(--brand); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+
+    .subjects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px;
+    }
+    .subj-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .subj-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15,23,42,0.09); }
+    .subj-card[data-s="toan"]:hover { border-color: #2563eb; }
+    .subj-card[data-s="tienganh"]:hover { border-color: #0284c7; }
+    .subj-card[data-s="tinhoc"]:hover { border-color: #7c3aed; }
+    .subj-card[data-s="congnghe"]:hover { border-color: #0d9488; }
+
+    .subj-head { display: flex; justify-content: space-between; align-items: center; }
+    .subj-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 25px; }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .seg-group { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 12px; gap: 4px; }
+    .seg-btn {
+      border: none; background: transparent; padding: 7px 13px; border-radius: 9px;
+      font-family: inherit; font-size: 0.84rem; font-weight: 700; color: #334155; cursor: pointer;
+    }
+    .seg-btn.active { background: #fff; color: var(--brand-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    /* Subject Workspace Layout */
+    .subj-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .subj-layout { grid-template-columns: 1fr; } }
+
+    .topic-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .topic-card {
+      background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 15px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .topic-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark);
+    }
+    .hk2-tag { background: #fef3c7; color: #92400e; margin-left: 4px; }
+    .custom-badge { background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+
+    /* Exam Box */
+    .exam-box {
+      background: linear-gradient(160deg, var(--brand-soft), #ffffff);
+      border: 2px solid var(--brand); border-radius: var(--radius); padding: 20px;
+    }
+    .choice-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+    .chip-btn {
+      padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: var(--ink);
+    }
+    .chip-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .chip-btn.capped { opacity: 0.48; border-style: dashed; }
+
+    /* Study Notes (Ôn bài nhanh) */
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 16px 0; }
+    .note-card {
+      background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 15px; padding: 18px;
+    }
+    .note-card h4 { color: var(--brand-dark); font-size: 1.02rem; margin-bottom: 10px; }
+    .note-card ul { padding-left: 18px; font-size: 0.94rem; color: #1e293b; }
+    .note-card li { margin-bottom: 8px; line-height: 1.65; }
+    .tip-box {
+      margin-top: 12px; background: var(--warning-soft); color: #78350f;
+      padding: 10px 13px; border-radius: 11px; font-size: 0.86rem; font-weight: 600;
+    }
+
+    /* Top Result Banner in Arena */
+    .result-banner {
+      background: linear-gradient(135deg, var(--brand-soft), #f0fdf4);
+      border: 2px solid var(--brand);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Quiz / Exam Arena */
+    .arena-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .arena-grid { grid-template-columns: 1fr; } }
+
+    .q-title { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 12px 0; line-height: 1.55; }
+    .opt-list { display: grid; gap: 10px; margin: 14px 0; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 16px; border-radius: 13px;
+      border: 2px solid var(--border); background: var(--surface-soft); color: var(--ink);
+      font-family: inherit; font-weight: 600; font-size: 0.96rem; cursor: pointer; display: flex; align-items: center; gap: 12px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+    .opt-btn.selected { border-color: var(--brand); background: var(--brand-soft); }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+    .opt-key {
+      width: 30px; height: 30px; border-radius: 50%; background: #e2e8f0;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+    }
+
+    .explain-box {
+      background: #f0fdf4; border-left: 4px solid var(--success);
+      padding: 13px 15px; border-radius: 11px; font-size: 0.92rem; color: #14532d; margin: 12px 0;
+    }
+    .explain-box.is-wrong { background: #fef2f2; border-left-color: var(--danger); color: #7f1d1d; }
+
+    .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 7px; margin-top: 10px; }
+    .pal-btn {
+      height: 36px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: #fff; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .pal-btn.done { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-dark); }
+    .pal-btn.cur { outline: 2.5px solid var(--warning); }
+    .pal-btn.res-ok { background: var(--success-soft); border-color: var(--success); color: #14532d; }
+    .pal-btn.res-bad { background: var(--danger-soft); border-color: var(--danger); color: #7f1d1d; }
+
+    .timer-badge {
+      background: var(--warning-soft); color: #92400e; padding: 6px 13px;
+      border-radius: 999px; font-weight: 800; font-size: 0.9rem;
+    }
+    .timer-badge.danger { background: var(--danger-soft); color: #991b1b; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 18px; max-width: 760px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+    label.lbl { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    select.ctrl, textarea.ctrl {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 11px; font-family: inherit;
+    }
+    textarea.ctrl { min-height: 150px; font-family: Consolas, monospace; font-size: 0.82rem; }
+
+    .svg-wrap {
+      background: var(--surface-soft); border: 1.5px dashed var(--border);
+      border-radius: 12px; padding: 12px; margin: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .hidden { display: none !important; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+    table.hist-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.hist-tbl th, table.hist-tbl td { border-bottom: 1px solid var(--border); padding: 11px 8px; text-align: left; }
+  </style>
+</head>
+<body class="theme-toan">
+  <canvas id="confetti"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-box" onclick="goHub()" title="Về Sảnh chính 4 môn">
+        <div class="brand-logo">🎓</div>
+        <div>
+          <div class="brand-title">
+            <span>HỌC TẬP &amp; KIỂM TRA LỚP 3</span>
+            <span class="pill-subj" id="hdr-subj-pill">4 MÔN HỌC</span>
+          </div>
+          <div class="brand-sub" id="hdr-sub">Toán 3 • Tiếng Anh 3 • Tin học 3 • Công nghệ 3</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="h-btn active" id="nav-hub" onclick="goHub()">🏠 Sảnh chính</button>
+        <button class="h-btn" id="nav-history" onclick="openHistoryView()">🕒 Lịch sử (<span id="hdr-hist-cnt">0</span>)</button>
+        <button class="h-btn" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh</button>
+
+        <div class="menu-wrap" id="parent-menu-wrap">
+          <button class="h-btn" onclick="toggleParentMenu(event)">⚙️ Dành cho PH / GV ▾</button>
+          <div class="dropdown-panel" id="parent-dropdown">
+            <div class="dropdown-header">Quản lý học liệu</div>
+            <button class="drop-item" onclick="closeParentMenu(); openImportModal();">📥 Nạp bài / Câu hỏi (JSON, CSV)</button>
+            <button class="drop-item" onclick="closeParentMenu(); openPromptModal();">📋 Lấy Prompt tạo đề NotebookLM</button>
+            <button class="drop-item" onclick="closeParentMenu(); openExportModal();">💾 Lưu tệp HTML / Sao lưu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- VIEW 1: HUB 4 SUBJECTS -->
+    <section id="view-hub">
+      <div class="card hub-hero">
+        <div class="hub-hero-text">
+          <span class="topic-tag">CHƯƠNG TRÌNH LỚP 3 • TẬP 1 &amp; TẬP 2</span>
+          <h2 style="font-size: 1.42rem; font-weight: 900; margin: 8px 0 6px;">Chọn môn học để bắt đầu ôn bài nhé!</h2>
+          <p style="color: var(--muted); font-size: 0.92rem;">
+            Mỗi bài học đều có phần <strong>Ôn bài nhanh</strong> tóm tắt ý chính và mẹo làm bài trước khi làm kiểm tra.
+          </p>
+        </div>
+        <div class="hub-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="hub-total-q">0</div>
+            <div class="stat-lbl">Câu hỏi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="hub-total-notes">0</div>
+            <div class="stat-lbl">Thẻ ôn bài</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="hub-total-exams">0</div>
+            <div class="stat-lbl">Lượt thi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjects-grid"></div>
+    </section>
+
+    <!-- VIEW 2: SUBJECT WORKSPACE -->
+    <section id="view-subject" class="hidden">
+      <div class="card">
+        <div class="filter-bar">
+          <div>
+            <button class="btn btn-outline btn-sm" onclick="goHub()">← Chọn môn khác</button>
+            <h2 id="subj-heading" style="font-size: 1.3rem; font-weight: 900; margin-top: 8px;"></h2>
+            <p id="subj-desc" style="color: var(--muted); font-size: 0.88rem;"></p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+            <div class="seg-group" id="subj-sem-filter">
+              <button class="seg-btn active" data-sem="all" onclick="setSubjectSemFilter('all')">Tất cả</button>
+              <button class="seg-btn" data-sem="hk1" onclick="setSubjectSemFilter('hk1')">Học kì 1</button>
+              <button class="seg-btn" data-sem="hk2" onclick="setSubjectSemFilter('hk2')">Học kì 2</button>
+            </div>
+            <label style="font-size:0.83rem; font-weight:700; cursor:pointer; color:var(--muted);">
+              <input type="checkbox" id="chk-shuffle" checked onchange="savePrefs()"> Trộn thứ tự câu &amp; đáp án
+            </label>
+          </div>
+        </div>
+
+        <div class="subj-layout">
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px;">📖 Bước 1: Ôn bài nhanh → Bước 2: Kiểm tra từng bài</h3>
+            <div class="topic-list" id="topic-list"></div>
+          </div>
+
+          <div class="exam-box">
+            <span class="topic-tag">ĐỀ KIỂM TRA TỔNG HỢP</span>
+            <h3 style="font-size: 1.15rem; font-weight: 900; margin: 8px 0 6px;">Thi thử Học kì</h3>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+              Tổng hợp câu hỏi ngẫu nhiên từ các bài đã chọn có tính giờ làm bài.
+            </p>
+
+            <label class="lbl">1. Chọn phạm vi học kì:</label>
+            <div class="choice-chips" id="exam-sem-chips">
+              <button class="chip-btn active" data-esem="hk1" onclick="selectExamSem('hk1')">Học kì 1</button>
+              <button class="chip-btn" data-esem="hk2" onclick="selectExamSem('hk2')">Học kì 2</button>
+              <button class="chip-btn" data-esem="all" onclick="selectExamSem('all')">Cả năm</button>
+            </div>
+
+            <label class="lbl">2. Số câu hỏi (hiện có <span id="exam-avail-cnt">0</span> câu):</label>
+            <div class="choice-chips" id="exam-cnt-chips">
+              <button class="chip-btn" data-ecnt="20" onclick="selectExamCnt(20)">20 câu</button>
+              <button class="chip-btn active" data-ecnt="30" onclick="selectExamCnt(30)">30 câu</button>
+              <button class="chip-btn" data-ecnt="40" onclick="selectExamCnt(40)">40 câu</button>
+              <button class="chip-btn" data-ecnt="all" onclick="selectExamCnt('all')">Tất cả</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:700; margin-bottom:14px; background:#fff; padding:10px 12px; border-radius:11px; border:1px solid var(--border);">
+              <span>⏱️ Đề thi sẽ gồm:</span>
+              <span id="exam-est-time" style="color:var(--brand-dark);">18 câu • 18 phút</span>
+            </div>
+
+            <button class="btn btn-brand" style="width:100%;" onclick="startExamSession()">🚀 Bắt đầu làm bài thi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUICK STUDY NOTES -->
+    <section id="view-study" class="hidden">
+      <div class="card">
+        <div class="filter-bar">
+          <div>
+            <span class="topic-tag">⚡ ÔN BÀI NHANH TRƯỚC KHI KIỂM TRA</span>
+            <h2 id="study-title" style="font-size: 1.35rem; font-weight: 900; margin-top: 6px;"></h2>
+            <p id="study-sub" style="color: var(--muted); font-size: 0.88rem;"></p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="backToSubject()">← Danh sách bài</button>
+            <button class="btn btn-success btn-sm" id="btn-study-to-quiz">✍️ Làm kiểm tra →</button>
+          </div>
+        </div>
+
+        <div class="notes-grid" id="study-cards-grid"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="backToSubject()">Xem bài khác</button>
+          <button class="btn btn-brand" id="btn-study-start-bottom">🚀 Em đã nhớ bài — Kiểm tra ngay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUIZ / EXAM ARENA -->
+    <section id="view-arena" class="hidden">
+      <!-- Top Result Banner shown immediately upon submission -->
+      <div class="result-banner hidden" id="ar-top-banner">
+        <div>
+          <div style="font-size:0.76rem; font-weight:800; color:var(--muted);">KẾT QUẢ BÀI LÀM</div>
+          <div id="ar-top-score" style="font-size:1.55rem; font-weight:900; color:var(--brand-dark);"></div>
+          <div id="ar-top-rank" class="topic-tag" style="margin-top:4px;"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-warning btn-sm hidden" id="btn-jump-wrong" onclick="jumpToFirstWrong()">🔍 Xem câu làm sai</button>
+          <button class="btn btn-brand btn-sm" onclick="retryArena()">🔄 Làm lại bài</button>
+          <button class="btn btn-outline btn-sm" onclick="backToSubject()">← Về môn học</button>
+        </div>
+      </div>
+
+      <div class="arena-grid">
+        <div class="card">
+          <div class="filter-bar" style="border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <div>
+              <span class="topic-tag" id="ar-mode-tag">LUYỆN TẬP</span>
+              <span id="ar-q-idx" style="font-weight:800; margin-left:8px;">Câu 1/10</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="openStudyFromArena()">📘 Xem lại bài ôn</button>
+              <span class="timer-badge hidden" id="ar-timer">⏱️ 30:00</span>
+              <button class="btn btn-outline btn-sm" onclick="exitArena()">Thoát</button>
+            </div>
+          </div>
+
+          <div id="ar-q-meta" style="font-size:0.78rem; font-weight:700; color:var(--muted);"></div>
+          <div class="q-title" id="ar-q-text"></div>
+          <div id="ar-svg-box" class="svg-wrap hidden"></div>
+          <div id="ar-tts-box" class="hidden" style="margin-bottom:10px;">
+            <button class="btn btn-outline btn-sm" onclick="speakCurrentEnglish()">🔊 Nghe phát âm tiếng Anh</button>
+            <span id="tts-fallback-msg" class="hidden" style="font-size:0.8rem; color:var(--muted); margin-left:8px;">(Trình duyệt trên máy này chưa hỗ trợ đọc tự động)</span>
+          </div>
+
+          <div class="opt-list" id="ar-opt-list"></div>
+          <div class="explain-box hidden" id="ar-explain"></div>
+
+          <div class="filter-bar" style="margin-bottom:0; margin-top:16px;">
+            <button class="btn btn-outline" id="btn-ar-prev" onclick="prevArenaQ()">← Câu trước</button>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-brand" id="btn-ar-next" onclick="nextArenaQ()">Câu tiếp theo →</button>
+              <button class="btn btn-success hidden" id="btn-ar-submit" onclick="submitArena()">✅ Nộp bài</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.95rem;">Bảng câu hỏi</strong>
+            <span id="ar-ans-stat" style="font-size:0.82rem; font-weight:700; color:var(--brand-dark);">Đã làm: 0/0</span>
+          </div>
+          <div class="palette" id="ar-palette"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: EXAM HISTORY -->
+    <section id="view-history" class="hidden">
+      <div class="card">
+        <div class="filter-bar">
+          <div>
+            <h2 style="font-size:1.25rem; font-weight:900;">🕒 Lịch sử làm bài kiểm tra</h2>
+            <p style="color:var(--muted); font-size:0.86rem;">Lưu tự động điểm số và xếp loại các lượt thi gần nhất của bé.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-danger btn-sm" onclick="clearHistory()">🗑️ Xóa lịch sử</button>
+            <button class="btn btn-outline btn-sm" onclick="goHub()">← Sảnh chính</button>
+          </div>
+        </div>
+        <div id="history-content"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: IMPORT QUESTIONS / STUDY NOTES -->
+  <div class="modal-bg" id="modal-import">
+    <div class="modal-card">
+      <div class="filter-bar" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 style="font-size:1.1rem; font-weight:900;">📥 Nạp bài học / Thẻ ôn / Câu hỏi (JSON hoặc CSV)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-import')">✕ Đóng</button>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label class="lbl">Môn học đích:</label>
+          <select class="ctrl" id="imp-subject">
+            <option value="auto">Tự động nhận diện theo dữ liệu / tên tệp</option>
+            <option value="toan">Toán lớp 3</option>
+            <option value="tienganh">Tiếng Anh lớp 3</option>
+            <option value="tinhoc">Tin học lớp 3</option>
+            <option value="congnghe">Công nghệ lớp 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Học kì (Tập 1 / Tập 2):</label>
+          <select class="ctrl" id="imp-semester">
+            <option value="auto">Tự động theo dữ liệu / bài học</option>
+            <option value="hk1">Học kì 1 (Tập 1)</option>
+            <option value="hk2">Học kì 2 (Tập 2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Cách thức nạp:</label>
+          <select class="ctrl" id="imp-mode">
+            <option value="merge">Thêm mới (tự bỏ qua câu trùng)</option>
+            <option value="replace">Thay thế dữ liệu tùy chỉnh của môn</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <label class="btn btn-brand btn-sm" style="cursor:pointer;">
+          📂 Chọn tệp .JSON hoặc .CSV từ máy
+          <input type="file" id="imp-file" accept=".json,.csv,text/plain" class="hidden" onchange="handleImportFile(event)" />
+        </label>
+        <button class="btn btn-outline btn-sm" onclick="insertSampleImport()">🧪 Chèn mẫu JSON chuẩn</button>
+        <button class="btn btn-danger btn-sm" onclick="resetCustomData()">🗑️ Khôi phục mặc định</button>
+      </div>
+
+      <textarea class="ctrl" id="imp-textarea" placeholder='Dán JSON {"studyNotes":[...],"questions":[...]} hoặc mảng câu hỏi [...] vào đây...'></textarea>
+      <div id="imp-feedback" style="margin-top:10px; font-size:0.86rem; font-weight:700;"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn btn-outline" onclick="closeModal('modal-import')">Hủy</button>
+        <button class="btn btn-success" onclick="confirmImport()">✓ Xác nhận nạp dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPORT / SAVE HTML -->
+  <div class="modal-bg" id="modal-export">
+    <div class="modal-card">
+      <div class="filter-bar" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 style="font-size:1.1rem; font-weight:900;">💾 Lưu dữ liệu về máy &amp; Xuất tệp index.html</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-export')">✕ Đóng</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+        Tải tệp <strong>index.html</strong> đã gộp sẵn toàn bộ thẻ ôn bài và câu hỏi của cả 4 môn để chia sẻ sang máy khác hoặc tải trực tiếp lên GitHub Pages.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-brand" onclick="downloadStandaloneHtml()">⬇️ Tải tệp index.html đầy đủ 4 môn</button>
+        <button class="btn btn-outline" onclick="exportBankJson()">📄 Tải bản sao lưu dữ liệu (.json)</button>
+      </div>
+      <div id="exp-feedback" style="margin-top:10px; font-size:0.86rem; font-weight:700; color:var(--success);"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTEBOOKLM PROMPT -->
+  <div class="modal-bg" id="modal-prompt">
+    <div class="modal-card">
+      <div class="filter-bar" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 style="font-size:1.1rem; font-weight:900;">📋 Câu lệnh tạo đề &amp; Thẻ ôn trên NotebookLM (Xuất tệp .json bên Studio)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-prompt')">✕ Đóng</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="lbl">1. Môn học:</label>
+          <select class="ctrl" id="pmt-subj" onchange="updatePromptPreview()">
+            <option value="toan">Toán lớp 3</option>
+            <option value="tienganh">Tiếng Anh lớp 3</option>
+            <option value="tinhoc">Tin học lớp 3</option>
+            <option value="congnghe">Công nghệ lớp 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">2. Phạm vi học kì:</label>
+          <select class="ctrl" id="pmt-sem" onchange="updatePromptPreview()">
+            <option value="hk1">Học kì 1 (Tập 1)</option>
+            <option value="hk2">Học kì 2 (Tập 2)</option>
+            <option value="all">Cả năm (HK1 + HK2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">3. Số lượng câu hỏi mong muốn:</label>
+          <select class="ctrl" id="pmt-qcnt" onchange="updatePromptPreview()">
+            <option value="15">15 câu hỏi (ôn nhanh)</option>
+            <option value="20">20 câu hỏi (1 đề chuẩn)</option>
+            <option value="30" selected>30 câu hỏi (đề tổng hợp)</option>
+            <option value="40">40 câu hỏi (ngân hàng mở rộng)</option>
+            <option value="60">60 câu hỏi (trọn bộ học kì)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">4. Nội dung cần xuất:</label>
+          <select class="ctrl" id="pmt-pack" onchange="updatePromptPreview()">
+            <option value="both" selected>Cả Thẻ ôn nhanh + Câu hỏi</option>
+            <option value="q_only">Chỉ tạo Câu hỏi (tối đa số câu)</option>
+          </select>
+        </div>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+        💡 <strong>Mẹo dùng trên NotebookLM:</strong> Dán câu lệnh vào khung Chat hoặc mục <em>Tạo báo cáo / Ghi chú tùy chỉnh</em> ở cột <strong>Studio</strong> bên phải, sau đó tải xuống/lưu thành tệp <code>.json</code> để nạp thẳng vào ứng dụng.
+      </p>
+      <textarea class="ctrl" id="pmt-text" readonly style="min-height:190px;"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn btn-brand" id="btn-copy-pmt" onclick="copyPromptText()">📋 Sao chép câu lệnh</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SUBJECTS & TOPICS (HK1 + HK2 extensible)
+    // =========================================================================
+    const SUBJECTS = {
+      toan: {
+        id: "toan", name: "Toán 3", fullName: "Toán lớp 3", icon: "📐", theme: "theme-toan",
+        subtitle: "Kết nối tri thức với cuộc sống • Chuẩn YCCĐ SGV (Tập 1 & Tập 2)",
+        desc: "Bám sát 3 mạch kiến thức (Số & Phép tính, Hình học & Đo lường, Thống kê & Xác suất) từ Chủ đề 1 đến Chủ đề 16.",
+        topics: [
+          { id: "t1", title: "Chủ đề 1: Ôn tập và bổ sung (Bài 1–8)", sem: "hk1", summary: "Số đến 1000, ba số liên tiếp, phép cộng/trừ dạng 100 - a, tìm số hạng/số bị trừ/số trừ, bảng nhân chia 2–5 & số 0, số 1." },
+          { id: "t2", title: "Chủ đề 2: Bảng nhân, bảng chia (Bài 9–15)", sem: "hk1", summary: "Bảng nhân/chia 6, 7, 8, 9; tìm thừa số, số bị chia, số chia & nhận biết một phần mấy (1/2 đến 1/9)." },
+          { id: "t3", title: "Chủ đề 3: Làm quen hình phẳng, hình khối (Bài 16–22)", sem: "hk1", summary: "Điểm ở giữa, trung điểm, tâm/bán kính/đường kính hình tròn, góc vuông (ê-ke), tam giác/tứ giác/CN/vuông & khối lập phương/hộp CN." },
+          { id: "t4", title: "Chủ đề 4: Phép nhân, chia trong phạm vi 100 (Bài 23–29)", sem: "hk1", summary: "Nhân/chia số có 2 chữ số với 1 chữ số, phép chia hết & có dư (số dư < số chia), gấp/giảm số lần & bài toán 2 bước tính." },
+          { id: "t5", title: "Chủ đề 5: Đơn vị đo độ dài, khối lượng, dung tích, nhiệt độ (Bài 30–35)", sem: "hk1", summary: "Mi-li-mét (mm), gam (g), mi-li-lít (ml), nhiệt độ (°C) & ước lượng, chuyển đổi các đơn vị đo." },
+          { id: "t6", title: "Chủ đề 6–7: Nhân, chia trong phạm vi 1000 & Ôn tập HK1 (Bài 36–44)", sem: "hk1", summary: "Nhân/chia số có 3 chữ số, giá trị biểu thức số (có/không ngoặc) & so sánh số lớn gấp mấy lần số bé." },
+          { id: "t7", title: "HK2 – Chủ đề 8–9: Số đến 10 000, La Mã, Làm tròn, Chu vi & Diện tích (Bài 45–53)", sem: "hk2", summary: "Số 4 chữ số, chữ số La Mã (I–XX), làm tròn đến hàng chục/trăm, chu vi hình phẳng & diện tích hình chữ nhật, hình vuông (cm²)." },
+          { id: "t8", title: "HK2 – Chủ đề 10–12: Số đến 100 000 & Cộng, trừ, nhân, chia (Bài 54–65)", sem: "hk2", summary: "Số 5 chữ số, làm tròn đến hàng nghìn/chục nghìn, cộng/trừ trong phạm vi 100 000 & nhân/chia số có 4 chữ số." },
+          { id: "t9", title: "HK2 – Chủ đề 13–16: Đồng hồ, Lịch, Tiền VN, Nhân chia & Thống kê (Bài 66–81)", sem: "hk2", summary: "Xem giờ chính xác từng phút, tháng/năm, tiền Việt Nam (đến 100 000đ), nhân/chia số 5 chữ số, bảng số liệu & khả năng xảy ra." }
+        ]
+      },
+      tienganh: {
+        id: "tienganh", name: "Tiếng Anh 3", fullName: "Tiếng Anh lớp 3", icon: "🇬🇧", theme: "theme-tienganh",
+        subtitle: "Global Success • Từ vựng, Mẫu câu giao tiếp & Ngữ âm (Tập 1 & Tập 2)",
+        desc: "Bám sát Book Map & Wordlist từ Starter đến Unit 20 (Me and My Friends, My School, My Family, World Around).",
+        topics: [
+          { id: "e1", title: "Starter & Units 1–2: Numbers, Hello & Our names", sem: "hk1", summary: "Số 1–10, bảng chữ cái A–Z; chào hỏi (Hello/Hi/Goodbye), hỏi thăm (How are you?), hỏi tên & tuổi." },
+          { id: "e2", title: "Units 3–5: Our friends, Our bodies & My hobbies", sem: "hk1", summary: "Giới thiệu bạn/thầy cô (This is/That's..., Is this/that...?), bộ phận cơ thể (Touch/Open...) & sở thích (What's your hobby?)." },
+          { id: "e3", title: "Units 6–7: Our school & Classroom instructions", sem: "hk1", summary: "Phòng chức năng ở trường (library, gym, computer/art/music room), rủ rê (Let's go to...) & xin phép (May I...?)." },
+          { id: "e4", title: "Units 8–10: School things, Colours & Break time", sem: "hk1", summary: "Đồ dùng học tập (Do you have...?), màu sắc (What colour is it / are they?) & hoạt động giờ ra chơi (break time)." },
+          { id: "e5", title: "HK2 – Units 11–13: My family, Jobs & My house", sem: "hk2", summary: "Thành viên gia đình & tuổi (11–20), nghề nghiệp (What's his/her job?) & vị trí phòng/đồ vật (Where's/Where are...?)." },
+          { id: "e6", title: "HK2 – Units 14–15: My bedroom & At the dining table", sem: "hk2", summary: "Mô tả đồ vật trong phòng (There's/There are..., big/small/new/old) & mời/chọn đồ ăn thức uống (Would you like...?)." },
+          { id: "e7", title: "HK2 – Units 16–20: Pets, Toys, Actions, Outdoor & Zoo", sem: "hk2", summary: "Thú cưng (How many...?), đồ chơi (He/She has, They have), hành động đang làm (What are you/he/she doing?) & sở thú." }
+        ]
+      },
+      tinhoc: {
+        id: "tinhoc", name: "Tin học 3", fullName: "Tin học lớp 3", icon: "💻", theme: "theme-tinhoc",
+        subtitle: "Kết nối tri thức với cuộc sống • Chuẩn YCCĐ SGV (6 Chủ đề • 16 Bài học)",
+        desc: "Bám sát 3 mạch kiến thức (DL, ICT, CS): Thông tin & máy tính, Internet, Thư mục, Đạo đức số, Trình chiếu & Tư duy thuật toán.",
+        topics: [
+          { id: "i1", title: "Chủ đề 1 (Bài 1–2): Thông tin, Quyết định & Xử lí thông tin", sem: "hk1", summary: "Thông tin dẫn tới quyết định, 3 dạng thông tin (chữ, hình ảnh, âm thanh); bộ não & máy móc xử lí thông tin (Thu nhận → Xử lí → Kết quả)." },
+          { id: "i2", title: "Chủ đề 1 (Bài 3–4): Máy tính, Tư thế ngồi & An toàn điện", sem: "hk1", summary: "4 bộ phận máy tính để bàn, màn hình cảm ứng (thiết bị vào); ngồi thẳng lưng, mắt cách 50–80 cm, nghỉ sau 30 phút & quy tắc an toàn điện." },
+          { id: "i3", title: "Chủ đề 1 (Bài 5) & Chủ đề 2 (Bài 6): Bàn phím & Internet", sem: "hk1", summary: "5 hàng phím khu vực chính, phím có gờ F và J; tìm tin tức/giải trí trên Internet & chọn lọc thông tin phù hợp lứa tuổi với sự hướng dẫn của người lớn." },
+          { id: "i4", title: "Chủ đề 3 (Bài 7–9): Sắp xếp dễ tìm, Sơ đồ cây, Tệp & Thư mục", sem: "hk1", summary: "Phân loại hợp lí để tìm nhanh; sơ đồ hình cây (gốc → nhánh → lá); ổ đĩa, thư mục (New folder, Rename, Delete) & tìm tệp." },
+          { id: "i5", title: "HK2 – Chủ đề 4 (Bài 10): Bảo vệ thông tin cá nhân trên máy tính", sem: "hk2", summary: "Lưu trữ & trao đổi thông tin qua Internet/USB; không chia sẻ họ tên, địa chỉ, số điện thoại, mật khẩu cho người lạ." },
+          { id: "i6", title: "HK2 – Chủ đề 5 (Bài 11–13): Bài trình chiếu & Phần mềm học tập", sem: "hk2", summary: "Tạo bài trình chiếu (New Slide, Insert Picture, F5, Save), khám phá thế giới tự nhiên & 5 thao tác luyện chuột (nút cuộn)." },
+          { id: "i7", title: "HK2 – Chủ đề 6 (Bài 14–16): Công việc theo bước & Điều kiện Nếu... thì...", sem: "hk2", summary: "Thực hiện công việc theo thứ tự các bước, chia việc lớn thành việc nhỏ (tư duy phân rã), cấu trúc 'Nếu... thì...' & xác định đầu vào/sản phẩm số." }
+        ]
+      },
+      congnghe: {
+        id: "congnghe", name: "Công nghệ 3", fullName: "Công nghệ lớp 3", icon: "🛠️", theme: "theme-congnghe",
+        subtitle: "Kết nối tri thức với cuộc sống • Chuẩn YCCĐ SGV (10 Bài học)",
+        desc: "Bám sát 5 thành phần năng lực công nghệ: Công nghệ & đời sống (Bài 1–6) và Thủ công kĩ thuật (Bài 7–10).",
+        topics: [
+          { id: "c1", title: "Bài 1–2: Tự nhiên & Công nghệ; Sử dụng đèn học", sem: "hk1", summary: "Phân biệt đối tượng tự nhiên & sản phẩm công nghệ; 6 bộ phận đèn học, 4 bước sử dụng & phòng tránh mất an toàn (đặt bên trái, không nhìn trực tiếp)." },
+          { id: "c2", title: "Bài 3–4: Sử dụng quạt điện & Máy thu thanh", sem: "hk1", summary: "Các loại quạt, 8 bộ phận (tuốc năng đổi hướng gió), 4 bước dùng an toàn; mối quan hệ Đài phát thanh (VOV) → ăng ten → Máy thu thanh (AM/FM, TUNING)." },
+          { id: "c3", title: "Bài 5–6: Máy thu hình & An toàn môi trường công nghệ gia đình", sem: "hk1", summary: "Đài truyền hình & ti vi, ngồi chính diện đủ khoảng cách; nhãn cảnh báo (điện, ga, vật sắc nhọn), điều hòa 26–28°C & xử lí sự cố (gọi 114, 115)." },
+          { id: "c4", title: "HK2 – Bài 7–8: Vật liệu thủ công & Làm đồ dùng học tập (Thước kẻ)", sem: "hk2", summary: "Phân biệt vật liệu (giấy, bìa, đất nặn, pho-mếch...) & dụng cụ (kéo, com pa, thước); 4 bước làm thước kẻ 17 cm × 4 cm chia vạch 0–15 cm." },
+          { id: "c5", title: "HK2 – Bài 9–10: Làm biển báo giao thông & Làm đồ chơi", sem: "hk2", summary: "3 nhóm biển báo (cấm, nguy hiểm, chỉ dẫn), 4 bước làm biển cấm đi ngược chiều; thông điệp 4Đ, làm xe đồ chơi & 4 bước tính chi phí." }
+        ]
+      }
+    };
+
+    const BASE_STUDY_NOTES = [
+      // TOÁN 3 (HK1 + HK2)
+      {
+        subject: "toan", topic: "t1", sem: "hk1",
+        title: "1. Số đến 1000, Ba số liên tiếp & Cộng trừ",
+        bullets: [
+          "Phân tích số có 3 chữ số theo hàng trăm, chục, đơn vị (ví dụ: 548 = 500 + 40 + 8). <strong>Ba số tự nhiên liên tiếp</strong> hơn kém nhau 1 đơn vị (ví dụ: 209, 210, 211 hoặc 210, 209, 208).",
+          "Tìm <strong>số hạng</strong> = Tổng − số hạng kia; tìm <strong>số bị trừ</strong> = Hiệu + số trừ; tìm <strong>số trừ</strong> = Số bị trừ − hiệu."
+        ],
+        tip: "Số nào nhân với 1 hoặc chia cho 1 cũng bằng chính số đó; số 0 nhân với số nào (hoặc chia cho số khác 0) đều bằng 0."
+      },
+      {
+        subject: "toan", topic: "t2", sem: "hk1",
+        title: "2. Bảng nhân chia 6–9 & Một phần mấy",
+        bullets: [
+          "Tìm <strong>thừa số</strong> = Tích : thừa số kia; tìm <strong>số bị chia</strong> = Thương × số chia; tìm <strong>số chia</strong> = Số bị chia : thương.",
+          "Chia hình hoặc nhóm đồ vật thành <strong>n phần bằng nhau</strong>, lấy 1 phần được <strong>1/n</strong> (từ 1/2 đến 1/9)."
+        ],
+        tip: "Muốn tìm 1/n của một nhóm đồ vật, lấy tổng số đồ vật chia cho n (ví dụ: 1/6 của 24 quả cam là 24 : 6 = 4 quả)."
+      },
+      {
+        subject: "toan", topic: "t3", sem: "hk1",
+        title: "3. Hình phẳng & Hình khối trực quan",
+        bullets: [
+          "<strong>Trung điểm</strong> chia đoạn thẳng thành 2 phần bằng nhau. Trong hình tròn: <strong>đường kính dài gấp 2 lần bán kính</strong>.",
+          "Dùng <strong>ê-ke</strong> kiểm tra góc vuông. Hình chữ nhật có 4 góc vuông, 2 cạnh dài bằng nhau, 2 cạnh ngắn bằng nhau; hình vuông có 4 góc vuông và 4 cạnh bằng nhau.",
+          "<strong>Khối lập phương</strong> và <strong>khối hộp chữ nhật</strong> đều có <strong>8 đỉnh, 6 mặt, 12 cạnh</strong>."
+        ],
+        tip: "Phân biệt 'điểm ở giữa' (chỉ cần 3 điểm thẳng hàng) với 'trung điểm' (phải chia đoạn thẳng thành 2 phần bằng nhau)."
+      },
+      {
+        subject: "toan", topic: "t4", sem: "hk1",
+        title: "4. Phép chia có dư, Gấp/Giảm số lần & Toán 2 bước",
+        bullets: [
+          "Trong phép chia có dư, <strong>số dư luôn bé hơn số chia</strong>.",
+          "<strong>Gấp lên một số lần</strong> → phép nhân (×); <strong>Giảm đi một số lần</strong> → phép chia (:)."
+        ],
+        tip: "Khi chia nhóm/xếp bàn mà còn dư, đọc kĩ đề hỏi 'nhiều nhất' hay 'cần ít nhất bao nhiêu bàn/hộp' để cộng thêm 1."
+      },
+      {
+        subject: "toan", topic: "t5", sem: "hk1",
+        title: "5. Đơn vị đo mm, g, ml & Nhiệt độ (°C)",
+        bullets: [
+          "<strong>1 cm = 10 mm</strong>; <strong>1 m = 1 000 mm</strong>. <strong>1 kg = 1 000 g</strong>. <strong>1 l = 1 000 ml</strong>.",
+          "Nhiệt độ đo bằng <strong>độ C (°C)</strong>; thân nhiệt người bình thường khoảng <strong>37°C</strong>."
+        ],
+        tip: "Luôn đổi về cùng một đơn vị đo trước khi cộng, trừ hoặc so sánh."
+      },
+      {
+        subject: "toan", topic: "t6", sem: "hk1",
+        title: "6. Biểu thức số & So sánh số lớn gấp mấy lần số bé",
+        bullets: [
+          "Biểu thức số: tính <strong>trong ngoặc trước</strong>; không có ngoặc thì tính <strong>nhân, chia trước; cộng, trừ sau</strong> (cùng cấp tính từ trái sang phải).",
+          "Muốn tìm <strong>số lớn gấp mấy lần số bé</strong>, ta lấy <strong>Số lớn chia cho số bé</strong> (đơn vị: lần)."
+        ],
+        tip: "Có thể vận dụng tính chất kết hợp (nhóm tròn chục, tròn trăm) để tính thuận tiện hơn."
+      },
+      {
+        subject: "toan", topic: "t7", sem: "hk2",
+        title: "7. Số đến 10 000, Chữ số La Mã, Làm tròn, Chu vi & Diện tích",
+        bullets: [
+          "Chữ số La Mã: <strong>I = 1, V = 5, X = 10</strong> (IV = 4, IX = 9, XIV = 14, XIX = 19).",
+          "Làm tròn số đến hàng chục (so sánh hàng đơn vị với 5), hàng trăm (so sánh hàng chục với 5): bé hơn 5 làm tròn xuống, từ 5 trở lên làm tròn lên.",
+          "<strong>Chu vi hình chữ nhật</strong> = (dài + rộng) × 2; <strong>Chu vi hình vuông</strong> = cạnh × 4. <strong>Diện tích hình chữ nhật</strong> = dài × rộng; <strong>Diện tích hình vuông</strong> = cạnh × cạnh (cm²)."
+        ],
+        tip: "Chú ý đơn vị: chu vi dùng cm, dm, m; diện tích dùng cm²."
+      },
+      {
+        subject: "toan", topic: "t8", sem: "hk2",
+        title: "8. Số đến 100 000 & Phép tính phạm vi 100 000",
+        bullets: [
+          "Số có 5 chữ số gồm các hàng: <strong>chục nghìn, nghìn, trăm, chục, đơn vị</strong>. Số liền sau của 99 999 là <strong>100 000</strong>.",
+          "Làm tròn đến hàng nghìn: xét chữ số hàng trăm; làm tròn đến hàng chục nghìn: xét chữ số hàng nghìn."
+        ],
+        tip: "Đặt tính thẳng cột theo từng hàng từ phải sang trái (hàng đơn vị thẳng hàng đơn vị)."
+      },
+      {
+        subject: "toan", topic: "t9", sem: "hk2",
+        title: "9. Xem đồng hồ, Lịch, Tiền Việt Nam & Thống kê, Xác suất",
+        bullets: [
+          "<strong>1 giờ = 60 phút</strong>. Các tháng có 31 ngày: 1, 3, 5, 7, 8, 10, 12; tháng có 30 ngày: 4, 6, 9, 11; tháng 2 có 28 hoặc 29 ngày.",
+          "Sự kiện ngẫu nhiên có 3 khả năng xảy ra: <strong>Chắc chắn – Có thể – Không thể</strong>."
+        ],
+        tip: "Khi xem giờ kém (ví dụ 8 giờ 50 phút = 9 giờ kém 10 phút), đếm số vạch phút còn thiếu đến số 12."
+      },
+
+      // TIẾNG ANH 3 (HK1 + HK2)
+      {
+        subject: "tienganh", topic: "e1", sem: "hk1",
+        title: "1. Numbers 1–10, Greetings, Names & Ages (Starter – Unit 2)",
+        bullets: [
+          "Chào & hỏi thăm: <strong>Hello / Hi. I'm [Name]. — How are you? — Fine, thank you. — Goodbye / Bye.</strong>",
+          "Hỏi tên & tuổi: <strong>What's your name? — My name's [Name].</strong> / <strong>How old are you? — I'm [eight] years old.</strong>"
+        ],
+        tip: "Phân biệt 'What's your name?' (Hỏi tên) với 'How old are you?' (Hỏi tuổi)."
+      },
+      {
+        subject: "tienganh", topic: "e2", sem: "hk1",
+        title: "2. Friends, Bodies & Hobbies (Units 3–5)",
+        bullets: [
+          "Giới thiệu & hỏi người: <strong>This is / That's [Mary / Mr Long].</strong> — <strong>Is this/that [Bill]? — Yes, it is. / No, it isn't. It's [Ben].</strong>",
+          "Cơ thể & mệnh lệnh: <strong>Touch your [nose/hair/ears]! / Open your [mouth/eyes]!</strong>",
+          "Sở thích: <strong>What's your hobby? — It's [singing/dancing/drawing/swimming]. / I like [cooking/painting/running/walking].</strong>"
+        ],
+        tip: "Dùng 'an' trước danh từ bắt đầu bằng nguyên âm: an eye, an ear."
+      },
+      {
+        subject: "tienganh", topic: "e3", sem: "hk1",
+        title: "3. School & Classroom Instructions (Units 6–7)",
+        bullets: [
+          "Địa điểm trường học: <strong>school, classroom, library, playground, computer room, art room, music room, gym</strong>. Rủ rê: <strong>Let's go to the [library]. — OK, let's go.</strong>",
+          "Hiệu lệnh & xin phép: <strong>Open/Close your book, please! / Stand up! / Sit down!</strong> — <strong>May I [come in / go out / speak Vietnamese]? — Yes, you can. / No, you can't.</strong>"
+        ],
+        tip: "Câu hỏi 'May I...?' luôn trả lời bằng 'Yes, you can.' hoặc 'No, you can't.'."
+      },
+      {
+        subject: "tienganh", topic: "e4", sem: "hk1",
+        title: "4. School things, Colours & Break time (Units 8–10)",
+        bullets: [
+          "Đồ dùng: <strong>Do you have a [pen/ruler/book/pencil case/notebook] / an [eraser]? — Yes, I do. / No, I don't.</strong>",
+          "Màu sắc: <strong>What colour is it? — It's [blue].</strong> (số ít) / <strong>What colour are they? — They're [green].</strong> (số nhiều).",
+          "Giờ ra chơi: <strong>What do you do at break time? — I play [chess/football/badminton/volleyball/basketball/table tennis] / chat with my friends / do word puzzles.</strong>"
+        ],
+        tip: "Số ít dùng 'is it? → It's...'; số nhiều dùng 'are they? → They're...'."
+      },
+      {
+        subject: "tienganh", topic: "e5", sem: "hk2",
+        title: "5. Family, Jobs & House (Units 11–13)",
+        bullets: [
+          "Gia đình & tuổi (11–20): <strong>Who's this/that? — It's my [mother/father/brother/sister].</strong> — <strong>How old is he/she? — He's/She's [thirteen] years old.</strong>",
+          "Nghề nghiệp: <strong>What's his/her job? — He's/She's a [doctor/teacher/worker/driver/cook/farmer/nurse/singer].</strong>",
+          "Vị trí trong nhà: <strong>Where's the [living room/bedroom/kitchen/bathroom]? — It's here/there.</strong> / <strong>Where are the [chairs]? — They're in the kitchen / on the table.</strong>"
+        ],
+        tip: "Dùng 'he / his' cho nam (father, brother) và 'she / her' cho nữ (mother, sister)."
+      },
+      {
+        subject: "tienganh", topic: "e6", sem: "hk2",
+        title: "6. My bedroom & At the dining table (Units 14–15)",
+        bullets: [
+          "Số lượng & mô tả: <strong>There's a [bed/desk] in the room. / There are two [doors/windows].</strong> — <strong>The door is big. / The windows are small.</strong>",
+          "Ăn uống: <strong>Would you like some [rice/beans/fish/meat/juice]? — Yes, please. / No, thanks.</strong> — <strong>What would you like to eat/drink? — I'd like some [bread/milk], please.</strong>"
+        ],
+        tip: "'There's' đi với 1 vật; 'There are' đi với từ 2 vật trở lên."
+      },
+      {
+        subject: "tienganh", topic: "e7", sem: "hk2",
+        title: "7. Pets, Toys, Actions & At the zoo (Units 16–20)",
+        bullets: [
+          "Thú cưng & đồ chơi: <strong>Do you have any [dogs/cats/rabbits/parrots/goldfish]?</strong> — <strong>How many... do you have? — I have [some/many].</strong> — <strong>He/She has a car. / They have trucks.</strong>",
+          "Hành động & Sở thú: <strong>What are you doing? — I'm [reading/writing/watching TV/listening to music].</strong> — <strong>What's the [monkey/elephant] doing? — It's [swinging/climbing/counting/dancing].</strong>"
+        ],
+        tip: "Với ngôi 'He/She' dùng 'has'; với 'I/You/We/They' dùng 'have'."
+      },
+
+      // TIN HỌC 3 (HK1 + HK2)
+      {
+        subject: "tinhoc", topic: "i1", sem: "hk1",
+        title: "1. Thông tin, Quyết định & Xử lí thông tin (Bài 1–2)",
+        bullets: [
+          "<strong>Thông tin</strong> là những điều em biết, giúp em đưa ra <strong>quyết định</strong>. Ba dạng thông tin thường gặp: <strong>dạng chữ, dạng hình ảnh, dạng âm thanh</strong>.",
+          "Quá trình xử lí thông tin: <strong>Thu nhận thông tin → Xử lí thông tin → Kết quả (Quyết định)</strong>. Bộ não là nơi xử lí thông tin của con người; nhiều máy móc (ti vi, bếp từ, quạt điều khiển) cũng tiếp nhận thông tin để hành động."
+        ],
+        tip: "Phân biệt: 'Thấy trời mưa' là thông tin; 'Đưa áo mưa cho mẹ' là quyết định."
+      },
+      {
+        subject: "tinhoc", topic: "i2", sem: "hk1",
+        title: "2. Máy tính, Tư thế ngồi & An toàn điện (Bài 3–4)",
+        bullets: [
+          "Máy tính để bàn có 4 bộ phận cơ bản: <strong>Thân máy</strong> (chứa bộ xử lí), <strong>Màn hình</strong> (hiển thị kết quả), <strong>Bàn phím</strong> và <strong>Chuột</strong> (nhập thông tin vào; <strong>Loa</strong> phát âm thanh). Màn hình cảm ứng vừa là chuột vừa là bàn phím.",
+          "Tư thế ngồi đúng: <strong>ngồi thẳng lưng, vai thả lỏng, mắt cách màn hình 50–80 cm</strong>, nghỉ thư giãn sau <strong>30 phút</strong>. Không tự ý cắm/rút dây điện; tắt máy đúng cách qua <strong>Start → Power → Shut down</strong>."
+        ],
+        tip: "Khi phát hiện mùi khét từ dây điện máy tính, học sinh lớp 3 cần chạy ra ngoài báo ngay cho người lớn."
+      },
+      {
+        subject: "tinhoc", topic: "i3", sem: "hk1",
+        title: "3. Bàn phím & Khám phá thông tin trên Internet (Bài 5–6)",
+        bullets: [
+          "Khu vực chính bàn phím có 5 hàng: <strong>hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới, hàng phím chứa phím dấu cách</strong>. Hai phím có gờ nổi là <strong>F</strong> (ngón trỏ trái) và <strong>J</strong> (ngón trỏ phải).",
+          "<strong>Internet</strong> là kho thông tin khổng lồ, cập nhật thường xuyên nhưng <strong>không phải thông tin nào cũng chính xác hoặc phù hợp lứa tuổi</strong>; cần có sự cho phép và hướng dẫn của người lớn."
+        ],
+        tip: "Sau khi gõ mỗi phím, luôn đưa ngón tay về vị trí xuất phát trên hàng phím cơ sở."
+      },
+      {
+        subject: "tinhoc", topic: "i4", sem: "hk1",
+        title: "4. Sắp xếp dễ tìm, Sơ đồ hình cây & Thư mục (Bài 7–9)",
+        bullets: [
+          "Sắp xếp đồ vật, dữ liệu theo nhóm có đặc điểm chung giúp tìm kiếm nhanh hơn; có thể biểu diễn bằng <strong>sơ đồ hình cây</strong> (gốc → nhánh → nhánh con/lá).",
+          "<strong>Ổ đĩa</strong> (C:, D:...) là thư mục gốc chứa các <strong>thư mục</strong> và <strong>tệp</strong>. Các thư mục con trong cùng một thư mục không được trùng tên. Lệnh: <strong>New folder</strong> (tạo mới), <strong>Rename</strong> (đổi tên), <strong>Delete</strong> (xóa)."
+        ],
+        tip: "Sơ đồ vòng tròn khép kín (như vòng đời bướm) không phải là sơ đồ hình cây."
+      },
+      {
+        subject: "tinhoc", topic: "i5", sem: "hk2",
+        title: "5. Bảo vệ thông tin cá nhân khi dùng máy tính (Bài 10)",
+        bullets: [
+          "Thông tin cá nhân (họ tên, ngày sinh, địa chỉ, số điện thoại, mật khẩu, ảnh...) có thể lưu trên máy tính và trao đổi qua <strong>Internet</strong> hoặc thiết bị nhớ (<strong>USB, thẻ nhớ</strong>).",
+          "Quy tắc an toàn: <strong>không cung cấp tên, địa chỉ, số điện thoại cho người lạ</strong>; <strong>không gửi và nhận tệp từ người không quen biết</strong>; <strong>giữ bí mật mật khẩu</strong>."
+        ],
+        tip: "Kẻ xấu có thể lợi dụng thông tin cá nhân để đe dọa, bắt nạt hoặc mạo danh."
+      },
+      {
+        subject: "tinhoc", topic: "i6", sem: "hk2",
+        title: "6. Bài trình chiếu & Phần mềm khám phá, luyện chuột (Bài 11–13)",
+        bullets: [
+          "Trong phần mềm trình chiếu (PowerPoint): <strong>Home → New Slide</strong> (thêm trang mới), <strong>Insert → Picture</strong> (chèn ảnh), phím <strong>F5</strong> (trình chiếu toàn màn hình), <strong>File → Save</strong> (lưu tệp).",
+          "5 thao tác chuột: <strong>di chuyển, nháy chuột (chọn), nháy nút phải chuột (mở bảng chọn), nháy đúp chuột (mở phần mềm/thư mục), kéo thả chuột (di chuyển)</strong> và <strong>lăn nút cuộn</strong>."
+        ],
+        tip: "Khi gõ sai chữ, nhấn phím Backspace để xóa."
+      },
+      {
+        subject: "tinhoc", topic: "i7", sem: "hk2",
+        title: "7. Công việc theo bước & Điều kiện 'Nếu... thì...' (Bài 14–16)",
+        bullets: [
+          "Nhiều công việc cần thực hiện theo <strong>từng bước có thứ tự nhất định</strong>; chia việc lớn thành những <strong>việc nhỏ hơn</strong> giúp dễ hiểu và dễ làm hơn.",
+          "Dùng mẫu câu <strong>'Nếu <điều kiện xảy ra> thì <thực hiện việc>'</strong> để diễn đạt việc phụ thuộc vào điều kiện. Khi giải quyết nhiệm vụ với máy tính, cần xác định rõ <strong>những gì đã cho trước</strong> và <strong>sản phẩm số cần tạo ra</strong>."
+        ],
+        tip: "Tổng đài khẩn cấp: 111 (bảo vệ trẻ em), 112 (cứu nạn), 113 (công an), 114 (cháy nổ), 115 (cấp cứu y tế)."
+      },
+
+      // CÔNG NGHỆ 3 (HK1 + HK2)
+      {
+        subject: "congnghe", topic: "c1", sem: "hk1",
+        title: "1. Tự nhiên & Công nghệ; Sử dụng đèn học (Bài 1–2)",
+        bullets: [
+          "<strong>Đối tượng tự nhiên</strong> có sẵn trong tự nhiên (cây cối, Mặt Trời, đá, biển...); <strong>sản phẩm công nghệ</strong> do con người làm ra phục vụ cuộc sống.",
+          "Đèn học có 6 bộ phận chính: <strong>bóng đèn, chụp đèn, thân đèn, đế đèn, công tắc, dây nguồn</strong>. 4 bước dùng: <em>Đặt vị trí phù hợp (nơi khô ráo, bên tay trái khi viết) → Bật đèn → Điều chỉnh độ cao/hướng sáng → Tắt đèn khi không dùng</em>."
+        ],
+        tip: "Không đặt đèn trên bàn ướt, không giật dây nguồn, không sờ bóng đèn đang sáng và không để ánh sáng chiếu thẳng vào mắt."
+      },
+      {
+        subject: "congnghe", topic: "c2", sem: "hk1",
+        title: "2. Quạt điện & Máy thu thanh (Bài 3–4)",
+        bullets: [
+          "Quạt điện có các bộ phận: cánh quạt, lồng quạt, hộp động cơ, thân quạt, đế quạt, <strong>tuốc năng</strong> (đổi hướng gió), nút điều khiển, dây nguồn. 4 bước: <em>Đặt nơi bằng phẳng chắc chắn → Bật & chọn tốc độ → Điều chỉnh hướng gió → Tắt quạt</em>.",
+          "<strong>Đài phát thanh</strong> (như VOV) sản xuất chương trình và phát tín hiệu qua <strong>ăng ten</strong>; <strong>máy thu thanh (ra đi ô)</strong> thu tín hiệu qua ăng ten và phát ra loa (chọn AM/FM và xoay núm TUNING)."
+        ],
+        tip: "Không cho ngón tay vào lồng quạt đang quay; nếu quạt kêu lạ hoặc rung lắc phải tắt ngay và báo người lớn."
+      },
+      {
+        subject: "congnghe", topic: "c3", sem: "hk1",
+        title: "3. Máy thu hình & An toàn môi trường công nghệ (Bài 5–6)",
+        bullets: [
+          "Đài truyền hình phát tín hiệu qua ăng ten hoặc cáp truyền hình tới ti vi. Khi xem ti vi cần <strong>ngồi chính diện</strong>, giữ khoảng cách hợp lí, không xem quá gần hoặc quá khuya.",
+          "An toàn & tiết kiệm: không cắm nhiều đồ điện vào một ổ cắm, đóng tủ lạnh ngay sau khi lấy đồ, chỉnh điều hòa <strong>26°C – 28°C</strong>. Sự cố cháy nổ gọi <strong>114</strong>, cấp cứu gọi <strong>115</strong>; khi có khói dùng khăn ướt che mũi miệng và cúi khom người thoát ra ngoài."
+        ],
+        tip: "Nhãn cảnh báo hình tam giác vàng viền đen: tia sét (cảnh báo có điện), bình gas (cảnh báo khí ga)."
+      },
+      {
+        subject: "congnghe", topic: "c4", sem: "hk2",
+        title: "4. Vật liệu thủ công & Làm thước kẻ (Bài 7–8)",
+        bullets: [
+          "Phân biệt <strong>vật liệu</strong> (giấy màu, giấy bìa, hồ dán, băng dính, đất nặn, pho-mếch, que gỗ, ống hút giấy...) và <strong>dụng cụ</strong> (kéo, thước kẻ, bút chì, bút màu, com pa).",
+          "4 bước làm thước kẻ: <em>Bước 1: Vẽ & cắt hình chữ nhật rộng 4 cm, dài 17 cm → Bước 2: Dán lên giấy bìa và cắt theo viền → Bước 3: Vẽ 16 vạch dài cách đều 1 cm đánh số 0–15 → Bước 4: Vẽ vạch ngắn xen kẽ chính giữa</em>."
+        ],
+        tip: "Chọn kéo đầu tù/vừa tay cầm, tập trung khi dùng kéo và com pa, cất gọn dụng cụ sau khi làm xong."
+      },
+      {
+        subject: "congnghe", topic: "c5", sem: "hk2",
+        title: "5. Làm biển báo giao thông & Làm đồ chơi (Bài 9–10)",
+        bullets: [
+          "3 nhóm biển báo: <strong>biển báo cấm</strong> (hình tròn viền đỏ), <strong>biển báo nguy hiểm</strong> (hình tam giác đều nền vàng viền đỏ), <strong>biển chỉ dẫn</strong> (hình chữ nhật/vuông nền xanh). 4 bước làm biển báo: <em>Làm biển báo → Làm cột biển báo (que gỗ 15 cm) → Làm đế biển báo (đất nặn) → Hoàn thiện</em>.",
+          "Thông điệp <strong>4Đ</strong> khi chơi đồ chơi: <strong>Đúng lúc – Đúng chỗ – Đúng thời lượng – Đúng cách</strong>. 4 bước tính chi phí: <em>Liệt kê vật liệu/số lượng → Tìm giá tiền từng món → Tính tiền từng loại (số lượng × đơn giá) → Tính tổng chi phí</em>."
+        ],
+        tip: "Khi làm xe đồ chơi (thân xe 15 cm × 10 cm, 4 bánh xe đường kính 4 cm), cần kiểm tra để bánh xe quay trơn trên trục."
+      }
+    ];
+
+    // =========================================================================
+    // 3. QUESTION BANK
+    // =========================================================================
+    const BASE_QUESTIONS = [
+      // TOÁN 3 - T1
+      { subject: "toan", topic: "t1", sem: "hk1", level: "Nhận biết", comp: "Tư duy & Lập luận",
+        q: "Số 548 gồm mấy trăm, mấy chục và mấy đơn vị?",
+        opts: ["5 trăm, 4 chục và 8 đơn vị", "5 trăm, 8 chục và 4 đơn vị", "4 trăm, 5 chục và 8 đơn vị", "8 trăm, 4 chục và 5 đơn vị"], ans: 0,
+        exp: "Chữ số 5 ở hàng trăm (500), chữ số 4 ở hàng chục (40), chữ số 8 ở hàng đơn vị (8)." },
+      { subject: "toan", topic: "t1", sem: "hk1", level: "Thông hiểu", comp: "Tư duy & Lập luận",
+        q: "Cho ba số liên tiếp: 209, 210, ?. Số thích hợp điền vào dấu '?' là:",
+        opts: ["211", "212", "208", "220"], ans: 0,
+        exp: "Số liền sau của 210 là 211; các số 209, 210, 211 là ba số tự nhiên liên tiếp." },
+      { subject: "toan", topic: "t1", sem: "hk1", level: "Vận dụng", comp: "Giải quyết vấn đề",
+        q: "Biết số bị trừ là 64, hiệu là 24. Số trừ là bao nhiêu?",
+        opts: ["40", "88", "30", "44"], ans: 0,
+        exp: "Muốn tìm số trừ, ta lấy số bị trừ trừ đi hiệu: 64 - 24 = 40." },
+
+      // TOÁN 3 - T2
+      { subject: "toan", topic: "t2", sem: "hk1", level: "Nhận biết", comp: "Tư duy & Lập luận",
+        q: "Kết quả của phép tính 7 × 8 là:",
+        opts: ["56", "48", "63", "54"], ans: 0,
+        exp: "Theo bảng nhân 7 (hoặc bảng nhân 8): 7 × 8 = 56." },
+      { subject: "toan", topic: "t2", sem: "hk1", level: "Thông hiểu", comp: "Mô hình hóa",
+        q: "Chia đều 24 quả cam thành 6 phần bằng nhau. 1/6 số cam là mấy quả?",
+        opts: ["4 quả", "6 quả", "18 quả", "3 quả"], ans: 0,
+        exp: "1/6 số cam là: 24 : 6 = 4 (quả)." },
+      { subject: "toan", topic: "t2", sem: "hk1", level: "Vận dụng", comp: "Giải quyết vấn đề",
+        q: "Tìm số chia trong phép chia: 45 : ? = 9.",
+        opts: ["5", "36", "54", "6"], ans: 0,
+        exp: "Muốn tìm số chia, ta lấy số bị chia chia cho thương: 45 : 9 = 5." },
+
+      // TOÁN 3 - T3
+      { subject: "toan", topic: "t3", sem: "hk1", level: "Nhận biết", comp: "Tư duy & Lập luận",
+        q: "Hình tròn có bán kính 7 cm thì đường kính của hình tròn đó dài bao nhiêu xăng-ti-mét?",
+        opts: ["14 cm", "7 cm", "21 cm", "3,5 cm"], ans: 0,
+        exp: "Đường kính dài gấp 2 lần bán kính: 7 × 2 = 14 (cm)." },
+      { subject: "toan", topic: "t3", sem: "hk1", level: "Thông hiểu", comp: "Sử dụng công cụ",
+        q: "Dụng cụ nào dùng để kiểm tra góc vuông?",
+        opts: ["Ê-ke", "Thước đo nhiệt độ", "Cân đồng hồ", "Ca đong"], ans: 0,
+        exp: "Ta dùng ê-ke để kiểm tra và vẽ góc vuông." },
+      { subject: "toan", topic: "t3", sem: "hk1", level: "Vận dụng", comp: "Mô hình hóa",
+        q: "Khối lập phương và khối hộp chữ nhật đều có bao nhiêu đỉnh, mặt, cạnh?",
+        opts: ["8 đỉnh, 6 mặt, 12 cạnh", "6 đỉnh, 8 mặt, 12 cạnh", "8 đỉnh, 12 mặt, 6 cạnh", "4 đỉnh, 4 mặt, 8 cạnh"], ans: 0,
+        exp: "Cả khối lập phương và khối hộp chữ nhật đều có 8 đỉnh, 6 mặt và 12 cạnh." },
+
+      // TOÁN 3 - T4
+      { subject: "toan", topic: "t4", sem: "hk1", level: "Nhận biết", comp: "Tư duy & Lập luận",
+        q: "Trong phép chia có dư, nếu số chia là 5 thì số dư lớn nhất có thể là:",
+        opts: ["4", "5", "6", "1"], ans: 0,
+        exp: "Số dư luôn bé hơn số chia; số chia là 5 nên số dư lớn nhất là 4." },
+      { subject: "toan", topic: "t4", sem: "hk1", level: "Thông hiểu", comp: "Giải quyết vấn đề",
+        q: "Việt có 6 quả táo, số táo của Mai gấp 4 lần số táo của Việt. Mai có bao nhiêu quả táo?",
+        opts: ["24 quả", "10 quả", "2 quả", "20 quả"], ans: 0,
+        exp: "Gấp một số lên 4 lần ta nhân với 4: 6 × 4 = 24 (quả)." },
+      { subject: "toan", topic: "t4", sem: "hk1", level: "Vận dụng", comp: "Giải quyết vấn đề",
+        q: "Có 29 học sinh, mỗi bàn xếp được 2 bạn. Cần ít nhất bao nhiêu bàn để đủ chỗ ngồi?",
+        opts: ["15 bàn", "14 bàn", "13 bàn", "16 bàn"], ans: 0,
+        exp: "29 : 2 = 14 (dư 1 bạn). Còn 1 bạn nên cần thêm 1 bàn nữa: 14 + 1 = 15 (bàn)." },
+
+      // TOÁN 3 - T5
+      { subject: "toan", topic: "t5", sem: "hk1", level: "Nhận biết", comp: "Giao tiếp toán học",
+        q: "1 kg bằng bao nhiêu gam?",
+        opts: ["1 000 g", "100 g", "10 g", "500 g"], ans: 0,
+        exp: "Theo đơn vị đo khối lượng: 1 kg = 1 000 g." },
+      { subject: "toan", topic: "t5", sem: "hk1", level: "Thông hiểu", comp: "Giao tiếp toán học",
+        q: "Nhiệt độ cơ thể người bình thường khoảng bao nhiêu?",
+        opts: ["37°C", "20°C", "50°C", "10°C"], ans: 0,
+        exp: "Nhiệt độ cơ thể người bình thường khoảng 37°C." },
+      { subject: "toan", topic: "t5", sem: "hk1", level: "Vận dụng", comp: "Giải quyết vấn đề",
+        q: "Chai dầu có 750 ml, mẹ dùng 350 ml. Trong chai còn lại bao nhiêu mi-li-lít dầu?",
+        opts: ["400 ml", "1 100 ml", "300 ml", "450 ml"], ans: 0,
+        exp: "Lượng dầu còn lại là: 750 - 350 = 400 (ml)." },
+
+      // TOÁN 3 - T6
+      { subject: "toan", topic: "t6", sem: "hk1", level: "Nhận biết", comp: "Tư duy & Lập luận",
+        q: "Giá trị của biểu thức 182 - (96 - 54) là:",
+        opts: ["140", "32", "132", "236"], ans: 0,
+        exp: "Tính trong ngoặc trước: 96 - 54 = 42; sau đó 182 - 42 = 140." },
+      { subject: "toan", topic: "t6", sem: "hk1", level: "Thông hiểu", comp: "Giải quyết vấn đề",
+        q: "Cây cau cao 6 m, cây mới trồng cao 2 m. Cây cau hiện nay gấp mấy lần cây mới trồng?",
+        opts: ["3 lần", "4 lần", "8 lần", "12 lần"], ans: 0,
+        exp: "Số lớn gấp số bé số lần là: 6 : 2 = 3 (lần)." },
+      { subject: "toan", topic: "t6", sem: "hk1", level: "Vận dụng", comp: "Giải quyết vấn đề",
+        q: "Kết quả của phép nhân 215 × 4 là:",
+        opts: ["860", "840", "640", "960"], ans: 0,
+        exp: "4 × 5 = 20 viết 0 nhớ 2; 4 × 1 = 4 thêm 2 là 6; 4 × 2 = 8 → 860." },
+
+      // TOÁN 3 - T7 (HK2)
+      { subject: "toan", topic: "t7", sem: "hk2", level: "Thông hiểu", comp: "Tư duy & Lập luận",
+        q: "Làm tròn số 2 864 đến hàng chục ta được số nào?",
+        opts: ["2 860", "2 870", "2 900", "2 800"], ans: 0,
+        exp: "Chữ số hàng đơn vị là 4 (< 5) nên làm tròn xuống thành 2 860." },
+
+      // TIẾNG ANH 3
+      { subject: "tienganh", topic: "e1", sem: "hk1", level: "Nhận biết", comp: "Giao tiếp tiếng Anh", enAudio: "What's your name? My name's Mai.",
+        q: "How do you ask someone's name in English? (Hỏi tên ai đó trong tiếng Anh thế nào?)",
+        opts: ["What's your name?", "How old are you?", "Where's the library?", "What colour is it?"], ans: 0,
+        exp: "'What's your name?' dùng để hỏi tên; trả lời 'My name's...'." },
+      { subject: "tienganh", topic: "e2", sem: "hk1", level: "Thông hiểu", comp: "Giao tiếp tiếng Anh", enAudio: "Touch your nose! Open your mouth!",
+        q: "Choose the correct instruction when a teacher asks you to open your mouth:",
+        opts: ["Open your mouth!", "Touch your hair!", "Close your book!", "Sit down, please!"], ans: 0,
+        exp: "'Open your mouth!' nghĩa là 'Hãy mở miệng ra!'." },
+      { subject: "tienganh", topic: "e3", sem: "hk1", level: "Vận dụng", comp: "Đọc hiểu & Ngữ pháp", enAudio: "Let's go to the library. OK, let's go.",
+        q: "A: Let's go to the music room. — B: ______, let's go.",
+        opts: ["OK", "No", "Thank", "Eight"], ans: 0,
+        exp: "Đáp lại lời rủ 'Let's go to...' một cách đồng ý là 'OK, let's go.'." },
+      { subject: "tienganh", topic: "e4", sem: "hk2", level: "Thông hiểu", comp: "Giao tiếp tiếng Anh", enAudio: "What's her job? She's a doctor.",
+        q: "What does 'What's her job? — She's a nurse.' mean?",
+        opts: ["Cô ấy làm nghề gì? — Cô ấy là y tá.", "Cô ấy bao nhiêu tuổi? — Cô ấy 12 tuổi.", "Phòng bếp ở đâu? — Ở đằng kia.", "Bạn muốn ăn gì? — Tôi muốn cơm."], ans: 0,
+        exp: "'job' là nghề nghiệp, 'nurse' là y tá." },
+      { subject: "tienganh", topic: "e5", sem: "hk2", level: "Thông hiểu", comp: "Đọc hiểu & Ngữ pháp", enAudio: "What's the monkey doing? It's swinging.",
+        q: "At the zoo: 'What's the monkey doing?' — 'It's ______.'",
+        opts: ["swinging", "cooking", "writing", "reading"], ans: 0,
+        exp: "Khỉ thường đu dây/đánh đu ('swinging')." },
+
+      // TIN HỌC 3
+      { subject: "tinhoc", topic: "i1", sem: "hk1", level: "Nhận biết", comp: "Nhận thức Tin học",
+        q: "Quá trình xử lí thông tin gồm mấy bước?",
+        opts: ["3 bước: Thu nhận → Xử lí → Kết quả", "2 bước: Nhập → Xuất", "4 bước", "1 bước"], ans: 0,
+        exp: "Xử lí thông tin gồm 3 bước: Thu nhận thông tin → Xử lí thông tin → Kết quả." },
+      { subject: "tinhoc", topic: "i2", sem: "hk1", level: "Thông hiểu", comp: "An toàn số",
+        q: "Khi ngồi làm việc với máy tính, khoảng cách từ mắt đến màn hình hợp lí nhất là:",
+        opts: ["Khoảng 50 cm – 80 cm", "Sát 10 cm", "Xa hơn 5 m", "Tùy ý"], ans: 0,
+        exp: "Giữ khoảng cách 50 cm – 80 cm giúp bảo vệ mắt và tư thế ngồi." },
+      { subject: "tinhoc", topic: "i3", sem: "hk1", level: "Nhận biết", comp: "Kĩ năng thao tác",
+        q: "Trên hàng phím cơ sở, hai phím nào có gờ nổi nhỏ để đặt hai ngón trỏ?",
+        opts: ["Phím F và phím J", "Phím A và phím L", "Phím Q và phím P", "Phím Z và phím M"], ans: 0,
+        exp: "Phím F (tay trái) và phím J (tay phải) có gai nổi giúp định vị ngón trỏ." },
+      { subject: "tinhoc", topic: "i4", sem: "hk1", level: "Vận dụng", comp: "Tổ chức lưu trữ",
+        q: "Để đổi tên một thư mục trong máy tính, ta chọn lệnh nào?",
+        opts: ["Rename", "Delete", "Shut down", "Format"], ans: 0,
+        exp: "Lệnh Rename dùng để đổi tên thư mục hoặc tệp." },
+      { subject: "tinhoc", topic: "i5", sem: "hk2", level: "Thông hiểu", comp: "Ứng dụng Tin học",
+        q: "Khi soạn thảo văn bản hoặc làm bài trình chiếu trên máy tính, ta nên làm gì để không mất bài?",
+        opts: ["Lưu tệp thường xuyên", "Rút dây nguồn ngay", "Không đặt tên tệp", "Đóng cửa sổ không lưu"], ans: 0,
+        exp: "Lưu tệp thường xuyên giúp bảo vệ nội dung đã làm." },
+
+      // CÔNG NGHỆ 3
+      { subject: "congnghe", topic: "c1", sem: "hk1", level: "Nhận biết", comp: "Nhận thức công nghệ", svgKey: "lamp",
+        q: "Đèn học thường có mấy bộ phận chính?",
+        opts: ["6 bộ phận", "2 bộ phận", "3 bộ phận", "10 bộ phận"], ans: 0,
+        exp: "Đèn học có 6 bộ phận chính: bóng đèn, chụp đèn, thân đèn, đế đèn, công tắc, dây nguồn." },
+      { subject: "congnghe", topic: "c2", sem: "hk1", level: "Thông hiểu", comp: "Sử dụng công nghệ",
+        q: "Bộ phận nào của quạt điện giúp thay đổi hướng gió?",
+        opts: ["Tuốc năng", "Đế quạt", "Dây nguồn", "Nút số"], ans: 0,
+        exp: "Tuốc năng giúp điều chỉnh thay đổi hướng gió của quạt." },
+      { subject: "congnghe", topic: "c3", sem: "hk1", level: "Vận dụng", comp: "An toàn & Tiết kiệm", svgKey: "warn_elec",
+        q: "Biển cảnh báo có tia sét cảnh báo nguy hiểm gì, và khi có khói cháy em cần làm gì?",
+        opts: [
+          "Cảnh báo điện giật; che mũi miệng, cúi khom người thoát ra & gọi 114",
+          "Cảnh báo trơn trượt; đứng yên giữa phòng",
+          "Cảnh báo nước nóng; mở quạt trần số lớn nhất",
+          "Cảnh báo vật sắc nhọn; sờ vào ổ điện"
+        ], ans: 0,
+        exp: "Nhãn tia sét cảnh báo điện; khi có khói cần che mũi miệng, cúi khom người thoát hiểm và gọi 114." },
+      { subject: "congnghe", topic: "c4", sem: "hk2", level: "Thông hiểu", comp: "Thủ công kĩ thuật",
+        q: "Khi làm thước kẻ ở Bài 8, kích thước hình chữ nhật cắt từ giấy thủ công là:",
+        opts: ["Rộng 4 cm, dài 17 cm", "Rộng 10 cm, dài 10 cm", "Rộng 2 cm, dài 5 cm", "Rộng 6 cm, dài 6 cm"], ans: 0,
+        exp: "Theo SGK Công nghệ 3 Bài 8, cắt hình chữ nhật rộng 4 cm, dài 17 cm (chia vạch 0–15 cm)." },
+      { subject: "congnghe", topic: "c5", sem: "hk2", level: "Vận dụng", comp: "Đánh giá & Thiết kế", svgKey: "sign_no_entry",
+        q: "Biển báo tròn nền đỏ có vạch ngang trắng là biển báo gì, và 'Đúng lúc' trong thông điệp 4Đ nghĩa là gì?",
+        opts: [
+          "Cấm đi ngược chiều; chơi đúng thời điểm cho phép (không quá khuya/giờ học)",
+          "Biển chỉ dẫn; chơi càng lâu càng tốt",
+          "Biển nguy hiểm; chơi ở lòng đường",
+          "Cấm xe đạp; chơi bất cứ lúc nào"
+        ], ans: 0,
+        exp: "Biển báo cấm đi ngược chiều thuộc nhóm biển báo cấm; 4Đ gồm Đúng lúc, Đúng chỗ, Đúng thời lượng, Đúng cách." }
+    ];
+
+    const SVG_ART = {
+      lamp: { cap: "Minh họa đèn học có chụp đèn & đế đèn",
+        svg: `<svg width="130" height="90" viewBox="0 0 130 90"><rect x="35" y="72" width="60" height="10" rx="5" fill="#0f766e"/><line x1="65" y1="72" x2="65" y2="34" stroke="#0d9488" stroke-width="5"/><polygon points="40,34 90,34 76,14 54,14" fill="#f59e0b"/><circle cx="65" cy="38" r="7" fill="#fef08a"/></svg>` },
+      warn_elec: { cap: "Nhãn cảnh báo nguy hiểm về điện",
+        svg: `<svg width="110" height="92" viewBox="0 0 110 92"><polygon points="55,6 104,86 6,86" fill="#facc15" stroke="#0f172a" stroke-width="5"/><polygon points="58,28 40,54 54,54 47,76 69,48 55,48" fill="#0f172a"/></svg>` },
+      sign_no_entry: { cap: "Mô hình biển báo cấm đi ngược chiều",
+        svg: `<svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#dc2626"/><rect x="20" y="43" width="60" height="14" rx="4" fill="#ffffff"/></svg>` }
+    };
+
+    // =========================================================================
+    // 4. STATE & PERSISTENCE
+    // =========================================================================
+    const LS_KEY = "lop3_4mon_state_v2";
+    let state = {
+      sound: true,
+      shuffle: true,
+      customNotes: [],
+      customQuestions: [],
+      history: []
+    };
+
+    let curSubject = "toan";
+    let curSemFilter = "all";
+    let examSem = "hk1";
+    let examCnt = 30;
+    let curStudyTopic = null;
+
+    let arena = {
+      mode: "practice",
+      topicId: null,
+      questions: [],
+      index: 0,
+      selected: {},
+      submitted: false,
+      secLeft: 0,
+      totalSec: 0,
+      timer: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) {}
+      document.getElementById("chk-shuffle").checked = state.shuffle !== false;
+      updateSoundBtn();
+      updateHeaderHist();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderHist();
+    }
+
+    function savePrefs() {
+      state.shuffle = document.getElementById("chk-shuffle").checked;
+      saveState();
+    }
+
+    function getAllNotes() {
+      return [...BASE_STUDY_NOTES, ...(state.customNotes || [])];
+    }
+
+    function getAllQuestions() {
+      return [...BASE_QUESTIONS, ...(state.customQuestions || [])];
+    }
+
+    function qSignature(q) {
+      return `${q.subject || ""}||${(q.q || q.question || "").trim().toLowerCase()}||${JSON.stringify(q.opts || q.options || [])}`;
+    }
+
+    function noteSignature(n) {
+      return `${n.subject || ""}||${(n.title || "").trim().toLowerCase()}||${JSON.stringify(n.bullets || [])}`;
+    }
+
+    // Parent/Teacher dropdown toggle
+    function toggleParentMenu(ev) {
+      ev.stopPropagation();
+      beep("click");
+      document.getElementById("parent-dropdown").classList.toggle("open");
+    }
+    function closeParentMenu() {
+      document.getElementById("parent-dropdown").classList.remove("open");
+    }
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("parent-menu-wrap");
+      if (wrap && !wrap.contains(e.target)) closeParentMenu();
+    });
+
+    // =========================================================================
+    // 5. SOUND ENGINE & SPEECH
+    // =========================================================================
+    let actx = null;
+    function beep(kind) {
+      if (!state.sound) return;
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.connect(gain); gain.connect(actx.destination);
+        if (kind === "click") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(600, now);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (kind === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now + 0.09); osc.frequency.setValueAtTime(784, now + 0.18);
+          gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now); osc.stop(now + 0.36);
+        } else if (kind === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now); osc.frequency.setValueAtTime(180, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (kind === "finish") {
+          [523, 659, 784, 1046].forEach((f, i) => {
+            const o = actx.createOscillator(); const g = actx.createGain();
+            o.type = "triangle"; o.connect(g); g.connect(actx.destination);
+            o.frequency.setValueAtTime(f, now + i * 0.11);
+            g.gain.setValueAtTime(0.16, now + i * 0.11); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.32);
+            o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.32);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      updateSoundBtn();
+      if (state.sound) beep("ok");
+    }
+
+    function updateSoundBtn() {
+      document.getElementById("btn-sound").textContent = state.sound ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+    }
+
+    function speakCurrentEnglish() {
+      const q = arena.questions[arena.index];
+      if (!q) return;
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("tts-fallback-msg").classList.remove("hidden");
+        return;
+      }
+      const text = q.enAudio || q.q;
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = "en-US";
+      utt.rate = 0.92;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utt);
+    }
+
+    function burstConfetti() {
+      const c = document.getElementById("confetti");
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const cols = ["#2563eb", "#16a34a", "#f59e0b", "#7c3aed", "#0d9488"];
+      const parts = Array.from({ length: 80 }, () => ({
+        x: Math.random() * c.width, y: -20 - Math.random() * 160,
+        w: 6 + Math.random() * 6, h: 9 + Math.random() * 6,
+        c: cols[Math.floor(Math.random() * cols.length)],
+        vx: -2 + Math.random() * 4, vy: 3 + Math.random() * 4, r: Math.random() * 360
+      }));
+      let n = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.r += 6;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (++n < 100) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      tick();
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & RENDERING
+    // =========================================================================
+    function showOnlyView(id) {
+      ["view-hub", "view-subject", "view-study", "view-arena", "view-history"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      document.getElementById("nav-hub").classList.toggle("active", id === "view-hub");
+      document.getElementById("nav-history").classList.toggle("active", id === "view-history");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeaderHist() {
+      document.getElementById("hdr-hist-cnt").textContent = (state.history || []).length;
+    }
+
+    function goHub() {
+      stopArenaTimer();
+      beep("click");
+      document.body.className = "theme-toan";
+      document.getElementById("hdr-subj-pill").textContent = "4 MÔN HỌC";
+      document.getElementById("hdr-sub").textContent = "Toán 3 • Tiếng Anh 3 • Tin học 3 • Công nghệ 3";
+      renderHub();
+      showOnlyView("view-hub");
+    }
+
+    function renderHub() {
+      const qs = getAllQuestions();
+      const ns = getAllNotes();
+      document.getElementById("hub-total-q").textContent = qs.length;
+      document.getElementById("hub-total-notes").textContent = ns.length;
+      document.getElementById("hub-total-exams").textContent = (state.history || []).length;
+
+      const grid = document.getElementById("subjects-grid");
+      grid.innerHTML = Object.values(SUBJECTS).map(s => {
+        const qCnt = qs.filter(q => q.subject === s.id).length;
+        const nCnt = ns.filter(n => n.subject === s.id).length;
+        return `
+          <div class="subj-card" data-s="${s.id}" onclick="openSubject('${s.id}')">
+            <div>
+              <div class="subj-head">
+                <div class="subj-icon" style="background:#f1f5f9;">${s.icon}</div>
+                <span class="topic-tag">${qCnt} câu • ${nCnt} thẻ ôn</span>
+              </div>
+              <h3 style="font-size:1.15rem; font-weight:900; margin-top:12px;">${s.fullName}</h3>
+              <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">${s.desc}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
+              <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">HK1 &amp; HK2</span>
+              <span class="btn btn-brand btn-sm">Vào học →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSubject(subjId) {
+      stopArenaTimer();
+      beep("click");
+      curSubject = subjId;
+      curSemFilter = "all";
+      const s = SUBJECTS[subjId];
+      document.body.className = s.theme;
+      document.getElementById("hdr-subj-pill").textContent = s.name.toUpperCase();
+      document.getElementById("hdr-sub").textContent = s.subtitle;
+      document.getElementById("subj-heading").textContent = `${s.icon} ${s.fullName}`;
+      document.getElementById("subj-desc").textContent = s.desc;
+
+      document.querySelectorAll("#subj-sem-filter .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.sem === "all"));
+      renderSubjectTopics();
+      selectExamSem("hk1");
+      showOnlyView("view-subject");
+    }
+
+    function setSubjectSemFilter(sem) {
+      beep("click");
+      curSemFilter = sem;
+      document.querySelectorAll("#subj-sem-filter .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.sem === sem));
+      renderSubjectTopics();
+    }
+
+    function renderSubjectTopics() {
+      const s = SUBJECTS[curSubject];
+      const allQs = getAllQuestions().filter(q => q.subject === curSubject);
+      const allNs = getAllNotes().filter(n => n.subject === curSubject);
+      const customQIds = new Set((state.customQuestions || []).map(qSignature));
+
+      const filteredTopics = s.topics.filter(t => curSemFilter === "all" || t.sem === curSemFilter);
+      const list = document.getElementById("topic-list");
+
+      list.innerHTML = filteredTopics.map(t => {
+        const tQs = allQs.filter(q => q.topic === t.id);
+        const tNs = allNs.filter(n => n.topic === t.id);
+        const customCnt = tQs.filter(q => customQIds.has(qSignature(q))).length;
+        return `
+          <div class="topic-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div>
+                  <span class="topic-tag">${t.sem === "hk2" ? "HỌC KÌ 2" : "HỌC KÌ 1"}</span>
+                </div>
+                ${customCnt > 0 ? `<span class="custom-badge">+${customCnt} câu mới</span>` : ""}
+              </div>
+              <h4 style="font-size:0.98rem; font-weight:800; margin:8px 0 4px;">${t.title}</h4>
+              <p style="font-size:0.83rem; color:var(--muted);">${t.summary}</p>
+            </div>
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:8px;">
+                ${tNs.length} thẻ ôn • ${tQs.length} câu hỏi
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="openStudyNotes('${t.id}')">📘 Ôn bài nhanh</button>
+                <button class="btn btn-brand btn-sm" onclick="startTopicQuiz('${t.id}')" ${tQs.length === 0 ? "disabled" : ""}>✍️ Kiểm tra</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function backToSubject() {
+      stopArenaTimer();
+      openSubject(curSubject);
+    }
+
+    // =========================================================================
+    // 7. QUICK STUDY NOTES
+    // =========================================================================
+    function openStudyNotes(topicId) {
+      beep("click");
+      curStudyTopic = topicId;
+      const s = SUBJECTS[curSubject];
+      const t = s.topics.find(x => x.id === topicId);
+      const notes = getAllNotes().filter(n => n.subject === curSubject && n.topic === topicId);
+
+      document.getElementById("study-title").textContent = t ? t.title : "Ôn bài nhanh";
+      document.getElementById("study-sub").textContent = `${s.fullName} • Đọc kỹ ý trọng tâm rồi bấm Làm kiểm tra nhé`;
+
+      const grid = document.getElementById("study-cards-grid");
+      if (notes.length === 0) {
+        grid.innerHTML = `<div class="note-card"><p>Chưa có thẻ ôn riêng cho bài này. Em có thể bấm <strong>Làm kiểm tra</strong> để luyện tập ngay nhé.</p></div>`;
+      } else {
+        grid.innerHTML = notes.map(n => `
+          <div class="note-card">
+            <h4>${n.title}</h4>
+            <ul>${(n.bullets || []).map(b => `<li>${b}</li>`).join("")}</ul>
+            ${n.tip ? `<div class="tip-box">💡 Mẹo nhỏ: ${n.tip}</div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      const goQuiz = () => startTopicQuiz(topicId);
+      document.getElementById("btn-study-to-quiz").onclick = goQuiz;
+      document.getElementById("btn-study-start-bottom").onclick = goQuiz;
+      showOnlyView("view-study");
+    }
+
+    function openStudyFromArena() {
+      if (arena.topicId) {
+        openStudyNotes(arena.topicId);
+      } else {
+        const firstT = SUBJECTS[curSubject].topics[0];
+        if (firstT) openStudyNotes(firstT.id);
+      }
+    }
+
+    // =========================================================================
+    // 8. QUIZ & EXAM ENGINE (Synchronized Capped Chips & Top Result Banner)
+    // =========================================================================
+    function shuffleList(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuestion(q) {
+      const copy = {
+        id: q.id || ("q_" + Math.random().toString(36).slice(2, 8)),
+        subject: q.subject,
+        topic: q.topic,
+        sem: q.sem || "hk1",
+        level: q.level || "Thông hiểu",
+        comp: q.comp || "Năng lực môn học",
+        q: q.q || q.question || "",
+        opts: (q.opts || q.options || []).slice(),
+        ans: Number(q.ans ?? q.answer ?? 0),
+        exp: q.exp || q.explanation || "",
+        svgKey: q.svgKey || "",
+        enAudio: q.enAudio || ""
+      };
+      if (state.shuffle) {
+        const paired = copy.opts.map((txt, idx) => ({ txt, ok: idx === copy.ans }));
+        const mixed = shuffleList(paired);
+        copy.opts = mixed.map(x => x.txt);
+        copy.ans = mixed.findIndex(x => x.ok);
+      }
+      return copy;
+    }
+
+    function startTopicQuiz(topicId) {
+      stopArenaTimer();
+      beep("click");
+      const pool = getAllQuestions().filter(q => q.subject === curSubject && q.topic === topicId);
+      let list = pool.map(prepareQuestion);
+      if (state.shuffle) list = shuffleList(list);
+
+      arena = {
+        mode: "practice", topicId, questions: list,
+        index: 0, selected: {}, submitted: false, secLeft: 0, totalSec: 0, timer: null
+      };
+      document.getElementById("ar-mode-tag").textContent = "LUYỆN TẬP BÀI";
+      document.getElementById("ar-timer").classList.add("hidden");
+      document.getElementById("ar-top-banner").classList.add("hidden");
+      renderArena();
+      showOnlyView("view-arena");
+    }
+
+    function selectExamSem(sem) {
+      beep("click");
+      examSem = sem;
+      document.querySelectorAll("#exam-sem-chips .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.esem === sem));
+      refreshExamEstimate();
+    }
+
+    function selectExamCnt(cnt) {
+      beep("click");
+      examCnt = cnt;
+      refreshExamEstimate();
+    }
+
+    function getExamPool() {
+      return getAllQuestions().filter(q => {
+        if (q.subject !== curSubject) return false;
+        if (examSem === "all") return true;
+        const tObj = SUBJECTS[curSubject].topics.find(t => t.id === q.topic);
+        const qSem = q.sem || (tObj ? tObj.sem : "hk1");
+        return qSem === examSem;
+      });
+    }
+
+    function refreshExamEstimate() {
+      const pool = getExamPool();
+      const avail = pool.length;
+      document.getElementById("exam-avail-cnt").textContent = avail;
+
+      // Auto-cap selected count so chip & actual count never contradict
+      if (examCnt !== "all" && Number(examCnt) > avail) {
+        examCnt = "all";
+      }
+
+      document.querySelectorAll("#exam-cnt-chips .chip-btn").forEach(b => {
+        const val = b.dataset.ecnt;
+        const isCapped = val !== "all" && Number(val) > avail;
+        b.classList.toggle("capped", isCapped);
+        b.disabled = isCapped;
+        b.title = isCapped ? `Hiện chỉ có ${avail} câu khả dụng` : "";
+        b.classList.toggle("active", String(val) === String(examCnt));
+      });
+
+      const actual = examCnt === "all" ? avail : Math.min(Number(examCnt), avail);
+      const mins = Math.max(10, Math.ceil(actual * 1));
+      document.getElementById("exam-est-time").textContent = avail > 0 ? `${actual} câu • ${mins} phút` : "Chưa có câu hỏi";
+    }
+
+    function startExamSession() {
+      stopArenaTimer();
+      const pool = getExamPool();
+      if (pool.length === 0) {
+        alert("Chưa có câu hỏi cho phạm vi học kì này ở môn đã chọn.");
+        return;
+      }
+      beep("finish");
+      const target = examCnt === "all" ? pool.length : Math.min(Number(examCnt), pool.length);
+
+      const byTopic = {};
+      SUBJECTS[curSubject].topics.forEach(t => {
+        byTopic[t.id] = shuffleList(pool.filter(q => q.topic === t.id));
+      });
+      const picked = [];
+      const used = new Set();
+      let added = true;
+      while (picked.length < target && added) {
+        added = false;
+        for (const t of SUBJECTS[curSubject].topics) {
+          if (picked.length >= target) break;
+          const bucket = byTopic[t.id];
+          if (bucket && bucket.length > 0) {
+            const item = bucket.pop();
+            if (!used.has(item)) {
+              used.add(item);
+              picked.push(prepareQuestion(item));
+              added = true;
+            }
+          }
+        }
+      }
+      for (const item of shuffleList(pool)) {
+        if (picked.length >= target) break;
+        if (!used.has(item)) {
+          used.add(item);
+          picked.push(prepareQuestion(item));
+        }
+      }
+
+      const finalList = state.shuffle ? shuffleList(picked) : picked;
+      const totalSec = Math.max(10, Math.ceil(finalList.length * 1)) * 60;
+
+      arena = {
+        mode: "exam", topicId: null, questions: finalList,
+        index: 0, selected: {}, submitted: false, secLeft: totalSec, totalSec, timer: null
+      };
+
+      document.getElementById("ar-mode-tag").textContent = `ĐỀ THI (${examSem.toUpperCase()})`;
+      document.getElementById("ar-timer").classList.remove("hidden");
+      document.getElementById("ar-top-banner").classList.add("hidden");
+      renderArena();
+      startArenaTimer();
+      showOnlyView("view-arena");
+    }
+
+    function startArenaTimer() {
+      updateArenaTimerTxt();
+      arena.timer = setInterval(() => {
+        if (arena.submitted) return;
+        arena.secLeft--;
+        updateArenaTimerTxt();
+        if (arena.secLeft <= 0) {
+          stopArenaTimer();
+          submitArena(true);
+        }
+      }, 1000);
+    }
+
+    function stopArenaTimer() {
+      if (arena.timer) { clearInterval(arena.timer); arena.timer = null; }
+    }
+
+    function updateArenaTimerTxt() {
+      const m = String(Math.floor(Math.max(0, arena.secLeft) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, arena.secLeft) % 60).padStart(2, "0");
+      const el = document.getElementById("ar-timer");
+      el.textContent = `⏱️ ${m}:${s}`;
+      el.classList.toggle("danger", arena.secLeft <= 120);
+    }
+
+    function renderArena() {
+      const q = arena.questions[arena.index];
+      if (!q) return;
+      const total = arena.questions.length;
+      const chosen = arena.selected[arena.index];
+      const showAnsNow = arena.mode === "practice" ? (chosen !== undefined) : arena.submitted;
+
+      document.getElementById("ar-q-idx").textContent = `Câu ${arena.index + 1} / ${total}`;
+      const tObj = SUBJECTS[curSubject].topics.find(t => t.id === q.topic);
+      document.getElementById("ar-q-meta").textContent = `${tObj ? tObj.title : ""} • ${q.level}`;
+      document.getElementById("ar-q-text").textContent = q.q;
+
+      const svgBox = document.getElementById("ar-svg-box");
+      if (q.svgKey && SVG_ART[q.svgKey]) {
+        svgBox.innerHTML = `${SVG_ART[q.svgKey].svg}<small style="color:var(--muted);font-weight:600;">${SVG_ART[q.svgKey].cap}</small>`;
+        svgBox.classList.remove("hidden");
+      } else {
+        svgBox.classList.add("hidden");
+      }
+
+      document.getElementById("ar-tts-box").classList.toggle("hidden", curSubject !== "tienganh");
+      document.getElementById("tts-fallback-msg").classList.add("hidden");
+
+      const letters = ["A", "B", "C", "D"];
+      const optList = document.getElementById("ar-opt-list");
+      optList.innerHTML = "";
+      q.opts.forEach((txt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        if (arena.mode === "practice" && chosen !== undefined) {
+          b.disabled = true;
+          if (i === q.ans) b.classList.add("correct");
+          else if (i === chosen) b.classList.add("wrong");
+        } else if (arena.submitted) {
+          b.disabled = true;
+          if (i === q.ans) b.classList.add("correct");
+          else if (i === chosen) b.classList.add("wrong");
+        } else if (chosen === i) {
+          b.classList.add("selected");
+        }
+        b.innerHTML = `<span class="opt-key">${letters[i]}</span><span>${txt}</span>`;
+        b.onclick = () => {
+          if (arena.submitted) return;
+          if (arena.mode === "practice" && arena.selected[arena.index] !== undefined) return;
+          arena.selected[arena.index] = i;
+          if (arena.mode === "practice") {
+            beep(i === q.ans ? "ok" : "bad");
+          } else {
+            beep("click");
+          }
+          renderArena();
+        };
+        optList.appendChild(b);
+      });
+
+      const expEl = document.getElementById("ar-explain");
+      if (showAnsNow && q.exp) {
+        const isOk = chosen === q.ans;
+        expEl.className = "explain-box" + (isOk ? "" : " is-wrong");
+        expEl.innerHTML = `<strong>${isOk ? "✓ Đúng rồi! " : "✕ Đáp án đúng là " + letters[q.ans] + ". "}</strong>${q.exp}`;
+        expEl.classList.remove("hidden");
+      } else {
+        expEl.classList.add("hidden");
+      }
+
+      document.getElementById("btn-ar-prev").disabled = arena.index === 0;
+      const isLast = arena.index === total - 1;
+      document.getElementById("btn-ar-next").classList.toggle("hidden", isLast && arena.mode === "exam" && !arena.submitted);
+      document.getElementById("btn-ar-next").textContent = isLast ? (arena.mode === "practice" ? "Hoàn thành ✓" : "Câu cuối") : "Câu tiếp theo →";
+      document.getElementById("btn-ar-next").disabled = isLast && arena.mode === "exam" && arena.submitted;
+      document.getElementById("btn-ar-submit").classList.toggle("hidden", arena.mode !== "exam" || arena.submitted);
+
+      const doneCnt = Object.keys(arena.selected).length;
+      document.getElementById("ar-ans-stat").textContent = `Đã làm: ${doneCnt}/${total}`;
+      const pal = document.getElementById("ar-palette");
+      pal.innerHTML = arena.questions.map((item, idx) => {
+        const cls = ["pal-btn"];
+        if (arena.submitted) {
+          cls.push(arena.selected[idx] === item.ans ? "res-ok" : "res-bad");
+        } else if (arena.selected[idx] !== undefined) {
+          cls.push("done");
+        }
+        if (idx === arena.index) cls.push("cur");
+        return `<button class="${cls.join(" ")}" onclick="arena.index=${idx};beep('click');renderArena();">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function prevArenaQ() {
+      if (arena.index > 0) { arena.index--; beep("click"); renderArena(); }
+    }
+
+    function nextArenaQ() {
+      if (arena.index < arena.questions.length - 1) {
+        arena.index++; beep("click"); renderArena();
+      } else if (arena.mode === "practice") {
+        // Show top summary banner for practice completion too
+        let right = 0;
+        arena.questions.forEach((q, idx) => { if (arena.selected[idx] === q.ans) right++; });
+        const total = arena.questions.length;
+        const score10 = ((right / total) * 10).toFixed(1).replace(/\.0$/, "");
+        const pct = total ? Math.round((right / total) * 100) : 0;
+        const rank = pct >= 80 ? "🏆 Hoàn thành tốt" : (pct >= 50 ? "🌟 Hoàn thành" : "🌱 Cần cố gắng thêm");
+
+        beep("finish");
+        if (pct >= 70) burstConfetti();
+        showTopResultBanner(score10, right, total, rank);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function showTopResultBanner(score10, right, total, rank) {
+      document.getElementById("ar-top-score").textContent = `${score10} / 10 điểm (Đúng ${right}/${total} câu)`;
+      document.getElementById("ar-top-rank").textContent = rank;
+      document.getElementById("btn-jump-wrong").classList.toggle("hidden", right === total);
+      document.getElementById("ar-top-banner").classList.remove("hidden");
+    }
+
+    function jumpToFirstWrong() {
+      const wrongIdx = arena.questions.findIndex((q, idx) => arena.selected[idx] !== q.ans);
+      if (wrongIdx !== -1) {
+        arena.index = wrongIdx;
+        beep("click");
+        renderArena();
+      }
+    }
+
+    function submitArena(auto = false) {
+      if (arena.submitted) return;
+      const total = arena.questions.length;
+      const done = Object.keys(arena.selected).length;
+      if (!auto && done < total) {
+        if (!confirm(`Em còn ${total - done} câu chưa chọn đáp án. Vẫn nộp bài ngay chứ?`)) return;
+      }
+      stopArenaTimer();
+      arena.submitted = true;
+
+      let right = 0;
+      arena.questions.forEach((q, idx) => { if (arena.selected[idx] === q.ans) right++; });
+      const score10 = ((right / total) * 10).toFixed(1).replace(/\.0$/, "");
+      const pct = total ? Math.round((right / total) * 100) : 0;
+      const rank = pct >= 80 ? "🏆 Hoàn thành tốt (TT27)" : (pct >= 50 ? "🌟 Hoàn thành (TT27)" : "🌱 Cần cố gắng thêm");
+
+      const usedSec = Math.max(1, arena.totalSec - Math.max(0, arena.secLeft));
+      state.history = [{
+        id: Date.now(),
+        date: new Date().toLocaleString("vi-VN"),
+        subject: SUBJECTS[curSubject].fullName,
+        sem: examSem.toUpperCase(),
+        right, total, score10, usedSec, rank
+      }, ...(state.history || [])].slice(0, 50);
+      saveState();
+
+      beep("finish");
+      if (pct >= 70) burstConfetti();
+
+      showTopResultBanner(score10, right, total, rank);
+      renderArena();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryArena() {
+      if (arena.mode === "exam") startExamSession();
+      else startTopicQuiz(arena.topicId);
+    }
+
+    function exitArena() {
+      stopArenaTimer();
+      backToSubject();
+    }
+
+    // =========================================================================
+    // 9. HISTORY VIEW
+    // =========================================================================
+    function openHistoryView() {
+      stopArenaTimer();
+      beep("click");
+      const list = state.history || [];
+      const box = document.getElementById("history-content");
+      if (list.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);">Chưa có lượt thi nào được lưu.</p>`;
+      } else {
+        box.innerHTML = `
+          <table class="hist-tbl">
+            <thead><tr><th>Thời gian</th><th>Môn học</th><th>Phạm vi</th><th>Đúng</th><th>Điểm</th><th>Xếp loại</th></tr></thead>
+            <tbody>
+              ${list.map(h => `
+                <tr>
+                  <td>${h.date}</td>
+                  <td><strong>${h.subject}</strong></td>
+                  <td>${h.sem}</td>
+                  <td>${h.right}/${h.total}</td>
+                  <td><strong>${h.score10}</strong></td>
+                  <td>${h.rank}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      showOnlyView("view-history");
+    }
+
+    function clearHistory() {
+      if (!confirm("Xóa toàn bộ lịch sử làm bài thi?")) return;
+      state.history = [];
+      saveState();
+      openHistoryView();
+    }
+
+    // =========================================================================
+    // 10. IMPORT / EXPORT & NOTEBOOKLM PROMPT
+    // =========================================================================
+    let lastUploadedFileName = "";
+
+    function openImportModal() {
+      beep("click");
+      document.getElementById("imp-subject").value = "auto";
+      document.getElementById("imp-feedback").textContent = "";
+      document.getElementById("modal-import").classList.add("open");
+    }
+
+    function closeModal(id) {
+      beep("click");
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function handleImportFile(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      lastUploadedFileName = f.name || "";
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById("imp-textarea").value = String(e.target.result || "");
+        const detected = detectSubjectFromPayload(String(e.target.result || ""), lastUploadedFileName);
+        if (detected) {
+          document.getElementById("imp-feedback").style.color = "#15803d";
+          document.getElementById("imp-feedback").textContent = `Đã đọc tệp "${f.name}" — nhận diện môn: ${SUBJECTS[detected].fullName}.`;
+        } else {
+          document.getElementById("imp-feedback").style.color = "#b45309";
+          document.getElementById("imp-feedback").textContent = `Đã đọc tệp "${f.name}". Vui lòng chọn đúng Môn học đích ở ô bên trên.`;
+        }
+      };
+      reader.readAsText(f, "UTF-8");
+      ev.target.value = "";
+    }
+
+    function detectSubjectFromPayload(rawText, fileName = "") {
+      const hint = `${fileName} ${rawText.slice(0, 3000)}`.toLowerCase();
+      let scores = { toan: 0, tienganh: 0, tinhoc: 0, congnghe: 0 };
+
+      if (/["']subject["']\s*:\s*["'](toan|math)["']/i.test(rawText)) scores.toan += 20;
+      if (/["']subject["']\s*:\s*["'](tienganh|english|anh)["']/i.test(rawText)) scores.tienganh += 20;
+      if (/["']subject["']\s*:\s*["'](tinhoc|tin|informatics|ict)["']/i.test(rawText)) scores.tinhoc += 20;
+      if (/["']subject["']\s*:\s*["'](congnghe|cn|tech|technology)["']/i.test(rawText)) scores.congnghe += 20;
+
+      if (/toan|hình vuông|hình chữ nhật|phân số|thừa số|số bị trừ|mi-li-mét|nhiệt độ|độ c|gấp .* lần/i.test(hint)) scores.toan += 3;
+      if (/tieng.?anh|english|unit\s*\d+|hello|hobby|classroom|library|what'?s your name|how old/i.test(hint)) scores.tienganh += 3;
+      if (/tin.?học|bàn phím|chuột máy tính|thư mục|tệp|sơ đồ hình cây|phím f|phím j|nháy đúp|rename|new folder/i.test(hint)) scores.tinhoc += 4;
+      if (/công.?nghệ|đèn học|quạt điện|tuốc năng|máy thu thanh|máy thu hình|ti vi|biển báo|thước kẻ|pho-mếch|4đ|114|115/i.test(hint)) scores.congnghe += 4;
+
+      const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+      return best && best[1] > 0 ? best[0] : null;
+    }
+
+    function mapTopicId(subjId, rawTopic, index, totalInBatch, qText = "") {
+      const sTopics = SUBJECTS[subjId].topics;
+      const validIds = new Set(sTopics.map(t => t.id));
+      if (rawTopic && validIds.has(String(rawTopic))) return String(rawTopic);
+
+      const tStr = String(rawTopic || "").toLowerCase();
+      if (subjId === "toan") {
+        if (/la mã|làm tròn.*(chục|trăm)|chu vi|diện tích|xăng-ti-mét vuông|cm²|10\s*000/i.test(qText)) return "t7";
+        if (/100\s*000|năm chữ số|làm tròn.*(nghìn|chục nghìn)/i.test(qText)) return "t8";
+        if (/đồng hồ|tháng|năm|tiền|tờ.*đồng|bảng số liệu|khả năng xảy ra/i.test(qText)) return "t9";
+      }
+      if (subjId === "tienganh") {
+        if (/unit\s*(6|7)|school|library|playground|may i|stand up|sit down|open your book/i.test(qText)) return "e3";
+        if (/unit\s*(8|9|10)|ruler|eraser|colour|break time|chess|badminton/i.test(qText)) return "e4";
+        if (/unit\s*(11|12|13)|family|mother|father|job|doctor|nurse|teacher|house|kitchen|living room/i.test(qText)) return "e5";
+        if (/unit\s*(14|15)|bedroom|there's|there are|would you like|bread|rice|juice|milk/i.test(qText)) return "e6";
+        if (/unit\s*(16|17|18|19|20)|pet|goldfish|parrot|toy|plane|train|doing|zoo|monkey|elephant|peacock/i.test(qText)) return "e7";
+      }
+      if (subjId === "tinhoc") {
+        if (/bài\s*1|bài\s*2|thông tin|quyết định|xử lí/i.test(qText) || tStr === "lesson1" || tStr === "lesson2") return "i1";
+        if (/bài\s*3|bài\s*4|máy tính|tư thế|an toàn điện|50.*80/i.test(qText) || tStr === "lesson3" || tStr === "lesson4") return "i2";
+        if (/bài\s*5|bài\s*6|phím|internet/i.test(qText) || tStr === "lesson5" || tStr === "lesson6") return "i3";
+        if (/bài\s*7|bài\s*8|bài\s*9|thư mục|tệp|cây|sắp xếp/i.test(qText) || tStr === "lesson7" || tStr === "lesson8" || tStr === "lesson9") return "i4";
+        if (/bài\s*10|bảo vệ thông tin|mật khẩu|cá nhân|usb/i.test(qText)) return "i5";
+        if (/bài\s*11|bài\s*12|bài\s*13|trình chiếu|powerpoint|chuột|hệ mặt trời|vòng đời/i.test(qText)) return "i6";
+        if (/bài\s*14|bài\s*15|bài\s*16|nếu.*thì|từng bước|việc nhỏ|rô-bốt/i.test(qText)) return "i7";
+      }
+      if (subjId === "congnghe") {
+        if (/bài\s*1|bài\s*2|tự nhiên|đèn học/i.test(qText)) return "c1";
+        if (/bài\s*3|bài\s*4|quạt|thu thanh|ra đi ô/i.test(qText)) return "c2";
+        if (/bài\s*5|bài\s*6|thu hình|ti vi|114|115|điều hòa/i.test(qText)) return "c3";
+        if (/bài\s*7|bài\s*8|vật liệu|thước kẻ/i.test(qText)) return "c4";
+        if (/bài\s*9|bài\s*10|biển báo|đồ chơi|4đ|chi phí/i.test(qText)) return "c5";
+      }
+
+      const hk1Topics = sTopics.filter(t => t.sem === "hk1");
+      const pool = hk1Topics.length > 0 ? hk1Topics : sTopics;
+      return pool[index % pool.length].id;
+    }
+
+    function parseCsvToItems(csvText) {
+      const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) return [];
+      const items = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split("|").length > 3 ? lines[i].split("|") : lines[i].split(",");
+        if (cols.length >= 6) {
+          const qText = cols[0].trim();
+          const opts = [cols[1], cols[2], cols[3], cols[4]].map(x => (x || "").trim()).filter(Boolean);
+          const ansIdx = Math.max(0, Math.min(3, (Number(cols[5]) || 1) - (Number(cols[5]) >= 1 && Number(cols[5]) <= 4 ? 1 : 0)));
+          if (qText && opts.length >= 2) {
+            items.push({ q: qText, opts, ans: ansIdx, exp: (cols[6] || "").trim() });
+          }
+        }
+      }
+      return items;
+    }
+
+    function insertSampleImport() {
+      const sample = {
+        studyNotes: [
+          { subject: "congnghe", topic: "c3", sem: "hk1", title: "Mở rộng: Tiết kiệm điện gia đình",
+            bullets: ["Tắt đèn, quạt, ti vi khi rời khỏi phòng.", "Đặt tủ lạnh cách tường để tản nhiệt tốt."],
+            tip: "Nhắc cả nhà cùng thực hiện thói quen tiết kiệm điện." }
+        ],
+        questions: [
+          { subject: "congnghe", topic: "c3", sem: "hk1", level: "Thông hiểu", comp: "Sử dụng công nghệ",
+            q: "Khi không sử dụng ti vi nữa, em nên làm gì để tiết kiệm điện?",
+            opts: ["Tắt ti vi bằng nút nguồn/điều khiển", "Để màn hình sáng suốt đêm", "Mở hết âm lượng", "Đặt sát bếp lửa"], ans: 0,
+            exp: "Tắt ti vi khi không sử dụng giúp tiết kiệm điện và tăng tuổi thọ thiết bị." }
+        ]
+      };
+      document.getElementById("imp-textarea").value = JSON.stringify(sample, null, 2);
+    }
+
+    function confirmImport() {
+      const fb = document.getElementById("imp-feedback");
+      const raw = (document.getElementById("imp-textarea").value || "").trim();
+      if (!raw) {
+        fb.style.color = "#dc2626"; fb.textContent = "Vui lòng chọn tệp hoặc dán nội dung JSON/CSV trước khi nạp.";
+        return;
+      }
+
+      let chosenSubj = document.getElementById("imp-subject").value;
+      if (chosenSubj === "auto") {
+        chosenSubj = detectSubjectFromPayload(raw, lastUploadedFileName);
+      }
+      if (!chosenSubj) {
+        fb.style.color = "#dc2626";
+        fb.textContent = "Chưa nhận diện được môn học từ dữ liệu. Vui lòng chọn rõ Môn học đích ở ô bên trên.";
+        return;
+      }
+
+      const chosenSem = document.getElementById("imp-semester").value;
+      const mode = document.getElementById("imp-mode").value;
+
+      let incomingNotes = [];
+      let incomingQs = [];
+
+      try {
+        const cleanJson = raw.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleanJson);
+        if (Array.isArray(parsed)) {
+          incomingQs = parsed;
+        } else if (parsed && typeof parsed === "object") {
+          incomingNotes = Array.isArray(parsed.studyNotes) ? parsed.studyNotes : [];
+          incomingQs = Array.isArray(parsed.questions) ? parsed.questions : [];
+        }
+      } catch (e) {
+        const csvQs = parseCsvToItems(raw);
+        if (csvQs.length > 0) incomingQs = csvQs;
+        else {
+          fb.style.color = "#dc2626";
+          fb.textContent = "Nội dung không đúng định dạng JSON hợp lệ hoặc CSV (câu hỏi | A | B | C | D | đáp án).";
+          return;
+        }
+      }
+
+      if (mode === "replace") {
+        state.customQuestions = (state.customQuestions || []).filter(q => q.subject !== chosenSubj);
+        state.customNotes = (state.customNotes || []).filter(n => n.subject !== chosenSubj);
+      }
+
+      const existingQSet = new Set(getAllQuestions().map(qSignature));
+      const existingNSet = new Set(getAllNotes().map(noteSignature));
+
+      let addedQ = 0, dupQ = 0, skippedQ = 0;
+      const stripTags = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      incomingQs.forEach((item, idx) => {
+        if (!item || typeof item !== "object") { skippedQ++; return; }
+        const rawQ = item.q ?? item.question ?? item.text ?? item.prompt ?? item.stem ?? "";
+        const qText = stripTags(rawQ);
+        const rawOpts = item.opts ?? item.options ?? item.choices ?? item.answers ?? [];
+        const opts = Array.isArray(rawOpts)
+          ? rawOpts.map(x => stripTags(typeof x === "object" && x !== null ? (x.text ?? x.label ?? x.value ?? "") : x)).filter(Boolean)
+          : [];
+        if (!qText || opts.length < 2) { skippedQ++; return; }
+        const itemSubj = (item.subject && SUBJECTS[item.subject]) ? item.subject : chosenSubj;
+        const rawTopicVal = item.topic ?? item.topicId ?? item.lesson ?? item.chapter ?? "";
+        const tId = mapTopicId(itemSubj, rawTopicVal, idx, incomingQs.length, qText);
+        const tObj = SUBJECTS[itemSubj].topics.find(t => t.id === tId);
+        const semVal = (chosenSem !== "auto") ? chosenSem : (item.sem || item.semester || (tObj ? tObj.sem : "hk1"));
+        const rawAns = item.ans ?? item.answer ?? item.correct ?? item.correctIndex ?? item.answerIndex ?? 0;
+        let ansNum = Number(rawAns);
+        if (Number.isNaN(ansNum) && typeof rawAns === "string") {
+          const letterMap = { a: 0, b: 1, c: 2, d: 3 };
+          ansNum = letterMap[rawAns.trim().toLowerCase()] ?? 0;
+        }
+        const normQ = {
+          id: item.id || `imp_${Date.now()}_${idx}`,
+          subject: itemSubj,
+          topic: tId,
+          sem: semVal,
+          level: item.level || "Thông hiểu",
+          comp: item.comp || item.competency || "Năng lực môn học",
+          q: qText,
+          opts,
+          ans: Math.max(0, Math.min(opts.length - 1, ansNum || 0)),
+          exp: stripTags(item.exp ?? item.explanation ?? item.explain ?? ""),
+          svgKey: item.svgKey || "",
+          enAudio: item.enAudio || ""
+        };
+        const sig = qSignature(normQ);
+        if (existingQSet.has(sig)) {
+          dupQ++;
+        } else {
+          existingQSet.add(sig);
+          state.customQuestions.push(normQ);
+          addedQ++;
+        }
+      });
+
+      let addedN = 0, dupN = 0;
+      incomingNotes.forEach((n, idx) => {
+        const title = (n.title || "").trim();
+        const bullets = Array.isArray(n.bullets) ? n.bullets.filter(Boolean) : [];
+        if (!title || bullets.length === 0) return;
+        const nSubj = (n.subject && SUBJECTS[n.subject]) ? n.subject : chosenSubj;
+        const tId = mapTopicId(nSubj, n.topic, idx, incomingNotes.length, title);
+        const tObj = SUBJECTS[nSubj].topics.find(t => t.id === tId);
+        const normN = {
+          subject: nSubj,
+          topic: tId,
+          sem: (chosenSem !== "auto") ? chosenSem : (n.sem || (tObj ? tObj.sem : "hk1")),
+          title,
+          bullets,
+          tip: n.tip || ""
+        };
+        const sig = noteSignature(normN);
+        if (existingNSet.has(sig)) {
+          dupN++;
+        } else {
+          existingNSet.add(sig);
+          state.customNotes.push(normN);
+          addedN++;
+        }
+      });
+
+      saveState();
+      beep("ok");
+      fb.style.color = "#15803d";
+      const skipNote = skippedQ > 0 ? `, bỏ qua ${skippedQ} mục thiếu dữ liệu` : "";
+      fb.textContent = `Hoàn tất (${SUBJECTS[chosenSubj].fullName}): thêm ${addedQ} câu hỏi mới (bỏ qua ${dupQ} câu trùng${skipNote}), thêm ${addedN} thẻ ôn (bỏ qua ${dupN} thẻ trùng).`;
+
+      if (!document.getElementById("view-subject").classList.contains("hidden")) {
+        openSubject(curSubject);
+      } else {
+        renderHub();
+      }
+    }
+
+    function resetCustomData() {
+      if (!confirm("Xóa toàn bộ dữ liệu nạp thêm (câu hỏi & thẻ ôn tự chỉnh) và quay về mặc định?")) return;
+      state.customQuestions = [];
+      state.customNotes = [];
+      saveState();
+      beep("click");
+      document.getElementById("imp-feedback").style.color = "#15803d";
+      document.getElementById("imp-feedback").textContent = "Đã khôi phục toàn bộ dữ liệu mặc định.";
+      if (!document.getElementById("view-subject").classList.contains("hidden")) {
+        openSubject(curSubject);
+      } else {
+        renderHub();
+      }
+    }
+
+    // =========================================================================
+    // 11. EXPORT STANDALONE HTML & PROMPT NOTEBOOKLM
+    // =========================================================================
+    function openExportModal() {
+      beep("click");
+      document.getElementById("exp-feedback").textContent = "";
+      document.getElementById("modal-export").classList.add("open");
+    }
+
+    function exportBankJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        studyNotes: getAllNotes(),
+        questions: getAllQuestions()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "lop3-4mon-kho-cau-hoi.json";
+      a.click();
+      document.getElementById("exp-feedback").textContent = "Đã tải bản sao lưu kho câu hỏi & thẻ ôn (.json).";
+    }
+
+    function downloadStandaloneHtml() {
+      const mergedQ = getAllQuestions();
+      const mergedN = getAllNotes();
+      let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      docHtml = docHtml.replace(
+        /const BASE_STUDY_NOTES = \[[\s\S]*?\n    \];/,
+        `const BASE_STUDY_NOTES = ${JSON.stringify(mergedN, null, 2)};`
+      );
+      docHtml = docHtml.replace(
+        /const BASE_QUESTIONS = \[[\s\S]*?\n    \];/,
+        `const BASE_QUESTIONS = ${JSON.stringify(mergedQ, null, 2)};`
+      );
+      docHtml = docHtml.replace(
+        /customNotes:\s*\[\],\s*customQuestions:\s*\[\],/,
+        `customNotes: [],\n      customQuestions: [],`
+      );
+
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      document.getElementById("exp-feedback").textContent = `Đã xuất tệp index.html hoàn chỉnh (${mergedQ.length} câu hỏi, ${mergedN.length} thẻ ôn).`;
+    }
+
+    function openPromptModal() {
+      beep("click");
+      document.getElementById("pmt-subj").value = curSubject || "toan";
+      updatePromptPreview();
+      document.getElementById("modal-prompt").classList.add("open");
+    }
+
+    function updatePromptPreview() {
+      const subj = document.getElementById("pmt-subj").value;
+      const sem = document.getElementById("pmt-sem").value;
+      const qCnt = Number(document.getElementById("pmt-qcnt")?.value || 30);
+      const pack = document.getElementById("pmt-pack")?.value || "both";
+      const sName = SUBJECTS[subj].fullName;
+      const semLabel = sem === "hk2" ? "Học kì 2 (Tập 2)" : (sem === "hk1" ? "Học kì 1 (Tập 1)" : "Cả năm (Tập 1 & Tập 2)");
+      const semTopics = SUBJECTS[subj].topics.filter(t => sem === "all" || t.sem === sem);
+      const firstTopicId = semTopics[0]?.id || SUBJECTS[subj].topics[0].id;
+      const defaultSemVal = sem === "all" ? (semTopics[0]?.sem || "hk1") : sem;
+      const topicMappingLines = semTopics.map(t => `  - "${t.id}": ${t.title} (${t.sem})`).join("\n");
+      const perTopicAvg = Math.max(2, Math.ceil(qCnt / Math.max(1, semTopics.length)));
+
+      const studyBlockInstruction = pack === "both"
+        ? `- Tạo ${semTopics.length} thẻ ôn trong mảng "studyNotes" (mỗi chủ đề 1 thẻ tóm tắt kiến thức trọng tâm, từ khóa cần nhớ và 1 mẹo làm bài ngắn gọn theo Sách giáo viên).\n`
+        : `- Để mảng "studyNotes": [] (rỗng) để dồn toàn bộ độ dài xuất đủ ${qCnt} câu hỏi.\n`;
+
+      const studyJsonExample = pack === "both"
+        ? `  "studyNotes": [
+    {
+      "subject": "${subj}",
+      "topic": "${firstTopicId}",
+      "sem": "${defaultSemVal}",
+      "title": "Tên mục ôn nhanh trọng tâm",
+      "bullets": ["Ý trọng tâm 1 chuẩn Yêu cầu cần đạt (SGV)", "Ý trọng tâm 2 ngắn gọn, dễ hiểu"],
+      "tip": "Mẹo ghi nhớ nhanh cho học sinh lớp 3"
+    }
+  ],\n`
+        : `  "studyNotes": [],\n`;
+
+      document.getElementById("pmt-text").value = `Bạn là giáo viên Tiểu học dạy lớp 3 theo chương trình GDPT 2018 (bộ sách Kết nối tri thức với cuộc sống / Global Success). Dựa vào tài liệu nguồn của môn ${sName} (${semLabel}), hãy tạo bộ dữ liệu ôn tập và xuất kết quả dưới dạng nội dung tệp .JSON ở khung Studio (chỉ xuất DUY NHẤT 1 khối mã JSON hợp lệ để lưu thành tệp .json và nạp thẳng vào ứng dụng web, KHÔNG viết lời mở đầu hay giải thích bên ngoài JSON).
+
+Yêu cầu số lượng & chất lượng (BẮT BUỘC ĐỦ SỐ LƯỢNG):
+${studyBlockInstruction}- Tạo CHÍNH XÁC ${qCnt} câu hỏi trắc nghiệm trong mảng "questions" (phân bổ đều khoảng ${perTopicAvg} câu cho mỗi chủ đề bên dưới, tuyệt đối không dừng sớm).
+- Phân hóa 3 mức độ theo Thông tư 27: ~40% "Nhận biết", ~40% "Thông hiểu", ~20% "Vận dụng" gắn tình huống thực tế gần gũi học sinh lớp 3.
+- Mỗi câu hỏi có 4 phương án ("opts"), 1 đáp án đúng ("ans" đánh số 0, 1, 2 hoặc 3) và giải thích ("exp") ngắn gọn 1 câu, ngôn ngữ chuẩn xác theo Sách giáo viên.
+
+Quy ước mã "topic" (chỉ điền đúng 1 mã ngắn ở cột trái cho mỗi mục):
+${topicMappingLines}
+
+Cấu trúc tệp .JSON bắt buộc:
+{
+${studyJsonExample}  "questions": [
+    {
+      "subject": "${subj}",
+      "topic": "${firstTopicId}",
+      "sem": "${defaultSemVal}",
+      "level": "Nhận biết",
+      "comp": "Tên năng lực đặc thù môn học",
+      "q": "Nội dung câu hỏi rõ ràng, chuẩn Yêu cầu cần đạt lớp 3?",
+      "opts": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+      "ans": 0,
+      "exp": "Giải thích ngắn gọn 1 câu dễ hiểu cho học sinh lớp 3."
+    }
+  ]
+}`;
+    }
+
+    function copyPromptText() {
+      const ta = document.getElementById("pmt-text");
+      ta.select();
+      navigator.clipboard?.writeText(ta.value);
+      beep("ok");
+      const btn = document.getElementById("btn-copy-pmt");
+      const old = btn.textContent;
+      btn.textContent = "✓ Đã sao chép!";
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    }
+
+    // Init
+    loadState();
+    renderHub();
+  </script>
+</body>
+</html>
