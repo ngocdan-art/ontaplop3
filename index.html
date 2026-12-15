@@ -2263,11 +2263,31 @@
       document.getElementById("modal-prompt").classList.add("open");
     }
 
+    const SUBJECT_PROFILES = {
+      toan: {
+        roleLine: "Bạn là giáo viên Tiểu học dạy môn Toán lớp 3 (SGK Kết nối tri thức với cuộc sống & SGV Toán 3 theo chương trình GDPT 2018).",
+        goalSpec: "- Bám sát 3 mạch kiến thức (Số & Phép tính; Hình học & Đo lường; Thống kê & Xác suất) và 5 thành tố năng lực toán học: Tư duy & lập luận toán học, Mô hình hóa toán học, Giải quyết vấn đề toán học, Giao tiếp toán học, Sử dụng công cụ & phương tiện học toán.\n- Phân hóa mức độ theo Thông tư 27 (~40% Nhận biết, ~40% Thông hiểu, ~20% Vận dụng): kết hợp tính toán, đọc/viết/so sánh/làm tròn số, tìm thành phần chưa biết, nhận biết 1/n, hình phẳng/hình khối, đơn vị đo & bài toán thực tế có lời văn (1–2 bước tính)."
+      },
+      tienganh: {
+        roleLine: "Bạn là giáo viên Tiếng Anh Tiểu học dạy lớp 3 (SGK Tiếng Anh 3 Global Success & chương trình môn Tiếng Anh GDPT 2018).",
+        goalSpec: "- Bám sát đường hướng giao tiếp, hệ thống từ vựng, ngữ âm (Phonics), mẫu câu giao tiếp (Structures) và 4 kĩ năng Nghe – Nói – Đọc – Viết (ưu tiên Nghe – Nói tương tác qua tình huống hội thoại, tranh/ngữ cảnh gần gũi học sinh lớp 3).\n- Phân hóa mức độ phù hợp năng lực giao tiếp tiếng Anh tiểu học: ~40% Nhận biết (nhận diện từ vựng, số/chữ cái, âm/từ, mẫu câu quen thuộc), ~40% Thông hiểu (hiểu tình huống hội thoại, chọn lời đáp/mệnh lệnh/cấu trúc đúng ngữ cảnh), ~20% Vận dụng (hoàn thiện đoạn hội thoại/câu ngắn gắn tình huống giao tiếp thực tế ở lớp, gia đình, vui chơi)."
+      },
+      tinhoc: {
+        roleLine: "Bạn là giáo viên Tin học Tiểu học dạy lớp 3 (SGK Tin học 3 Kết nối tri thức với cuộc sống & SGV Tin học 3 theo chương trình GDPT 2018).",
+        goalSpec: "- Bám sát 3 mạch kiến thức (Học vấn số DL, Công nghệ thông tin & truyền thông ICT, Khoa học máy tính CS) và các năng lực NLa–NLe: thông tin & quyết định, 3 dạng thông tin, xử lí thông tin (đầu vào → xử lí → đầu ra), bộ phận & thao tác máy tính, tư thế ngồi & an toàn điện, bàn phím, Internet an toàn, sơ đồ hình cây/tệp/thư mục, bảo vệ thông tin cá nhân, bài trình chiếu & tư duy phân rã / điều kiện 'Nếu... thì...'.\n- Phân hóa mức độ theo Thông tư 27 (~40% Nhận biết, ~40% Thông hiểu, ~20% Vận dụng): gắn thao tác thực hành, nhận diện tình huống an toàn/không an toàn và giải quyết công việc theo bước/điều kiện."
+      },
+      congnghe: {
+        roleLine: "Bạn là giáo viên Công nghệ Tiểu học dạy lớp 3 (SGK Công nghệ 3 Kết nối tri thức với cuộc sống & SGV Công nghệ 3 theo chương trình GDPT 2018).",
+        goalSpec: "- Bám sát 2 mạch nội dung (Công nghệ & đời sống; Thủ công kĩ thuật) và 5 thành phần năng lực công nghệ (Nhận thức công nghệ, Giao tiếp công nghệ, Sử dụng công nghệ, Đánh giá công nghệ, Thiết kế kĩ thuật) cùng phẩm chất chăm chỉ, trách nhiệm, an toàn & tiết kiệm năng lượng.\n- Phân hóa mức độ theo Thông tư 27 (~40% Nhận biết, ~40% Thông hiểu, ~20% Vận dụng): nhận biết đối tượng tự nhiên/sản phẩm công nghệ, bộ phận & tác dụng thiết bị gia đình, quy trình sử dụng an toàn/xử lí sự cố (114, 115), vật liệu/dụng cụ & các bước làm thước kẻ, biển báo, xe đồ chơi & tính chi phí."
+      }
+    };
+
     function updatePromptPreview() {
       const subj = document.getElementById("pmt-subj").value;
       const sem = document.getElementById("pmt-sem").value;
       const qCnt = Number(document.getElementById("pmt-qcnt")?.value || 30);
       const pack = document.getElementById("pmt-pack")?.value || "both";
+      const prof = SUBJECT_PROFILES[subj] || SUBJECT_PROFILES.toan;
       const sName = SUBJECTS[subj].fullName;
       const semLabel = sem === "hk2" ? "Học kì 2 (Tập 2)" : (sem === "hk1" ? "Học kì 1 (Tập 1)" : "Cả năm (Tập 1 & Tập 2)");
       const semTopics = SUBJECTS[subj].topics.filter(t => sem === "all" || t.sem === sem);
@@ -2277,7 +2297,7 @@
       const perTopicAvg = Math.max(2, Math.ceil(qCnt / Math.max(1, semTopics.length)));
 
       const studyBlockInstruction = pack === "both"
-        ? `- Tạo ${semTopics.length} thẻ ôn trong mảng "studyNotes" (mỗi chủ đề 1 thẻ tóm tắt kiến thức trọng tâm, từ khóa cần nhớ và 1 mẹo làm bài ngắn gọn theo Sách giáo viên).\n`
+        ? `- Tạo ${semTopics.length} thẻ ôn trong mảng "studyNotes" (mỗi chủ đề 1 thẻ tóm tắt kiến thức/kĩ năng trọng tâm và 1 mẹo làm bài ngắn gọn theo đúng mục tiêu & Yêu cầu cần đạt của SGV môn ${sName}).\n`
         : `- Để mảng "studyNotes": [] (rỗng) để dồn toàn bộ độ dài xuất đủ ${qCnt} câu hỏi.\n`;
 
       const studyJsonExample = pack === "both"
@@ -2287,17 +2307,19 @@
       "topic": "${firstTopicId}",
       "sem": "${defaultSemVal}",
       "title": "Tên mục ôn nhanh trọng tâm",
-      "bullets": ["Ý trọng tâm 1 chuẩn Yêu cầu cần đạt (SGV)", "Ý trọng tâm 2 ngắn gọn, dễ hiểu"],
-      "tip": "Mẹo ghi nhớ nhanh cho học sinh lớp 3"
+      "bullets": ["Ý trọng tâm 1 bám sát mục tiêu & Yêu cầu cần đạt (SGV)", "Ý trọng tâm 2 ngắn gọn, dễ hiểu"],
+      "tip": "Mẹo ghi nhớ/làm bài phù hợp đặc trưng môn ${sName} lớp 3"
     }
   ],\n`
         : `  "studyNotes": [],\n`;
 
-      document.getElementById("pmt-text").value = `Bạn là giáo viên Tiểu học dạy lớp 3 theo chương trình GDPT 2018 (bộ sách Kết nối tri thức với cuộc sống / Global Success). Dựa vào tài liệu nguồn của môn ${sName} (${semLabel}), hãy tạo bộ dữ liệu ôn tập và xuất kết quả dưới dạng nội dung tệp .JSON ở khung Studio (chỉ xuất DUY NHẤT 1 khối mã JSON hợp lệ để lưu thành tệp .json và nạp thẳng vào ứng dụng web, KHÔNG viết lời mở đầu hay giải thích bên ngoài JSON).
+      document.getElementById("pmt-text").value = `${prof.roleLine} Dựa vào tài liệu nguồn của môn ${sName} (${semLabel}), hãy tạo bộ dữ liệu ôn tập và xuất kết quả dưới dạng nội dung tệp .JSON ở khung Studio (chỉ xuất DUY NHẤT 1 khối mã JSON hợp lệ để lưu thành tệp .json và nạp thẳng vào ứng dụng web, KHÔNG viết lời mở đầu hay giải thích bên ngoài JSON).
 
-Yêu cầu số lượng & chất lượng (BẮT BUỘC ĐỦ SỐ LƯỢNG):
+Yêu cầu mục tiêu môn học & phân hóa:
+${prof.goalSpec}
+
+Yêu cầu số lượng & cấu trúc câu hỏi (BẮT BUỘC ĐỦ SỐ LƯỢNG):
 ${studyBlockInstruction}- Tạo CHÍNH XÁC ${qCnt} câu hỏi trắc nghiệm trong mảng "questions" (phân bổ đều khoảng ${perTopicAvg} câu cho mỗi chủ đề bên dưới, tuyệt đối không dừng sớm).
-- Phân hóa 3 mức độ theo Thông tư 27: ~40% "Nhận biết", ~40% "Thông hiểu", ~20% "Vận dụng" gắn tình huống thực tế gần gũi học sinh lớp 3.
 - Mỗi câu hỏi có 4 phương án ("opts"), 1 đáp án đúng ("ans" đánh số 0, 1, 2 hoặc 3) và giải thích ("exp") ngắn gọn 1 câu, ngôn ngữ chuẩn xác theo Sách giáo viên.
 
 Quy ước mã "topic" (chỉ điền đúng 1 mã ngắn ở cột trái cho mỗi mục):
@@ -2311,8 +2333,8 @@ ${studyJsonExample}  "questions": [
       "topic": "${firstTopicId}",
       "sem": "${defaultSemVal}",
       "level": "Nhận biết",
-      "comp": "Tên năng lực đặc thù môn học",
-      "q": "Nội dung câu hỏi rõ ràng, chuẩn Yêu cầu cần đạt lớp 3?",
+      "comp": "Tên năng lực hoặc kĩ năng đặc thù của môn ${sName}",
+      "q": "Nội dung câu hỏi rõ ràng, đúng mục tiêu & Yêu cầu cần đạt lớp 3?",
       "opts": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
       "ans": 0,
       "exp": "Giải thích ngắn gọn 1 câu dễ hiểu cho học sinh lớp 3."
