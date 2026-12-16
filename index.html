@@ -3741,8 +3741,50 @@ ${studyJsonExample}  "questions": [
     };
 
     // Init
+    // Tự động nạp dữ liệu từ file data.json trên GitHub (nếu có)
+    async function syncFromGithubJson() {
+      try {
+        // Thêm ?v=Date.now() để tránh trình duyệt lưu cache bản cũ
+        const res = await fetch("data.json?v=" + Date.now());
+        if (!res.ok) return;
+        const remote = await res.json();
+
+        const existingQ = new Set(getAllQuestions().map(qSignature));
+        const existingN = new Set(getAllNotes().map(noteSignature));
+
+        let changed = false;
+        if (Array.isArray(remote.questions)) {
+          remote.questions.forEach(q => {
+            if (!existingQ.has(qSignature(q))) {
+              existingQ.add(qSignature(q));
+              state.customQuestions.push(q);
+              changed = true;
+            }
+          });
+        }
+        if (Array.isArray(remote.studyNotes)) {
+          remote.studyNotes.forEach(n => {
+            if (!existingN.has(noteSignature(n))) {
+              existingN.add(noteSignature(n));
+              state.customNotes.push(n);
+              changed = true;
+            }
+          });
+        }
+
+        if (changed) {
+          saveState();
+          renderHub();
+        }
+      } catch (e) {
+        // Bỏ qua nếu mở trực tiếp file offline (file://) không qua máy chủ web
+      }
+    }
+
+    // Init
     loadState();
     renderHub();
+    syncFromGithubJson();
   </script>
 </body>
 </html>
