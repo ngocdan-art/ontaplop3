@@ -333,6 +333,103 @@
     #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
     table.hist-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     table.hist-tbl th, table.hist-tbl td { border-bottom: 1px solid var(--border); padding: 11px 8px; text-align: left; }
+
+    /* English Studio Workspace (Từ vựng • Grammar • Conversation) */
+    .eng-subtabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .eng-tab-btn {
+      padding: 8px 14px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--surface-soft); font-family: inherit; font-weight: 800; font-size: 0.88rem;
+      color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .eng-tab-btn.active {
+      background: var(--brand); color: #fff; border-color: var(--brand);
+    }
+
+    .vocab-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .vocab-panel {
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    .vocab-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px;
+      position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .vocab-del {
+      position: absolute; top: 8px; right: 8px; border: none; background: transparent;
+      color: var(--muted); font-size: 1rem; font-weight: 800; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+    }
+    .vocab-del:hover { background: var(--danger-soft); color: var(--danger); }
+    .vocab-en { font-size: 1.05rem; font-weight: 900; color: var(--brand-dark); padding-right: 20px; }
+    .vocab-vi {
+      font-size: 0.9rem; font-weight: 700; color: var(--success);
+      cursor: pointer; padding: 3px 6px; border-radius: 7px; border: 1px dashed transparent;
+    }
+    .vocab-vi:hover { border-color: var(--border); background: var(--surface-soft); }
+
+    /* Memory Check Modal (5 subtabs) */
+    .mem-subtabs {
+      display: flex; flex-wrap: wrap; gap: 6px; background: #f1f5f9;
+      padding: 6px; border-radius: 13px; margin-bottom: 14px;
+    }
+    .mem-sub-btn {
+      flex: 1 1 auto; border: none; background: transparent; padding: 8px 10px;
+      border-radius: 9px; font-family: inherit; font-weight: 800; font-size: 0.82rem;
+      color: #334155; cursor: pointer;
+    }
+    .mem-sub-btn.active { background: #fff; color: var(--brand-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .mem-stage {
+      border: 2px dashed #93c5fd; background: var(--brand-soft);
+      border-radius: 16px; padding: 22px 16px; text-align: center; margin: 12px 0;
+    }
+    .letter-tile {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 38px; height: 42px; padding: 0 8px; border-radius: 10px;
+      border: 2px solid var(--brand); background: #fff; color: var(--brand-dark);
+      font-weight: 900; font-size: 0.95rem; cursor: pointer; margin: 3px;
+    }
+    .letter-tile.used { opacity: 0.32; pointer-events: none; }
+    .slot-tile {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 36px; height: 40px; padding: 0 6px; border-radius: 9px;
+      border: 1.5px dashed #94a3b8; background: #fff; font-weight: 800; margin: 3px; cursor: pointer;
+    }
+    .flashcard-box {
+      min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none;
+    }
+
+    /* Grammar & Conversation Cards */
+    .grammar-item {
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      border-left: 4px solid var(--brand); border-radius: 14px; padding: 15px 16px; margin-bottom: 12px;
+    }
+    .conv-banner {
+      background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 14px;
+      padding: 13px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .turn-card {
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    .turn-card.active-turn { border-color: var(--brand); background: var(--brand-soft); }
+    .turn-card.my-role { border-left: 4px solid var(--success); }
+    .speaker-pill {
+      display: inline-block; font-size: 0.74rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; background: #e2e8f0; color: #0f172a; margin-bottom: 6px;
+    }
+    .speaker-pill.me { background: var(--success-soft); color: #166534; }
+    .speech-reply-box {
+      margin-top: 8px; background: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; color: var(--muted);
+    }
+
   </style>
 </head>
 <body class="theme-toan">
@@ -542,6 +639,167 @@
         </div>
       </div>
     </section>
+
+    <!-- VIEW 3B: ENGLISH VOCABULARY • GRAMMAR • CONVERSATION -->
+    <section id="view-eng-studio" class="hidden">
+      <div class="card">
+        <div class="filter-bar">
+          <div>
+            <span class="topic-tag">🇬🇧 GÓC LUYỆN TỪ VỰNG • NGỮ PHÁP • ĐỐI THOẠI</span>
+            <h2 id="eng-studio-title" style="font-size: 1.32rem; font-weight: 900; margin-top: 6px;"></h2>
+            <p id="eng-studio-sub" style="color: var(--muted); font-size: 0.88rem;"></p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="backToSubject()">← Danh sách bài</button>
+            <button class="btn btn-success btn-sm" onclick="startTopicQuiz(curEngTopic)">✍️ Kiểm tra bài →</button>
+          </div>
+        </div>
+
+        <div class="eng-subtabs">
+          <button class="eng-tab-btn active" id="etab-vocab" onclick="switchEngStudioTab('vocab')">🔤 Từ vựng (<span id="eng-vocab-cnt">0</span>)</button>
+          <button class="eng-tab-btn" id="etab-grammar" onclick="switchEngStudioTab('grammar')">✏️ Grammar (<span id="eng-gram-cnt">0</span>)</button>
+          <button class="eng-tab-btn" id="etab-conv" onclick="switchEngStudioTab('conv')">💬 Conversation (<span id="eng-conv-cnt">0</span>)</button>
+        </div>
+
+        <!-- SUB-PANEL 1: VOCABULARY -->
+        <div id="epanel-vocab">
+          <div class="vocab-toolbar">
+            <button class="btn btn-brand btn-sm" onclick="toggleVocabBox('import')">📋 Nhập danh sách từ</button>
+            <button class="btn btn-warning btn-sm" onclick="openVocabMemoryModal()">🎯 Kiểm tra ghi nhớ</button>
+            <button class="btn btn-success btn-sm" onclick="toggleVocabBox('single')">+ Thêm từ mới</button>
+            <span style="font-size:0.8rem; color:var(--muted); margin-left:auto;">💡 Chạm nghĩa tiếng Việt để sửa nhanh • Chạm ✕ để xóa</span>
+          </div>
+
+          <div class="vocab-panel hidden" id="vbox-import">
+            <label class="lbl">Dán danh sách từ vựng dạng: <code>tiếng anh: tiếng việt</code> (mỗi từ một dòng)</label>
+            <textarea class="ctrl" id="v-import-ta" style="min-height:110px;" placeholder="sports centre: trung tâm thể thao&#10;bank: ngân hàng&#10;library: thư viện"></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn btn-success btn-sm" onclick="saveBulkVocab()">💾 Lưu vào Từ vựng</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleVocabBox(null)">Đóng</button>
+            </div>
+          </div>
+
+          <div class="vocab-panel hidden" id="vbox-single">
+            <div class="form-grid" style="margin:0;">
+              <div>
+                <label class="lbl">Từ / cụm từ tiếng Anh:</label>
+                <input type="text" id="v-new-en" class="ctrl" style="width:100%; border:1.5px solid var(--border); border-radius:10px; padding:9px 11px; font-family:inherit;" placeholder="Ví dụ: sports centre" />
+              </div>
+              <div>
+                <label class="lbl">Nghĩa tiếng Việt:</label>
+                <input type="text" id="v-new-vi" class="ctrl" style="width:100%; border:1.5px solid var(--border); border-radius:10px; padding:9px 11px; font-family:inherit;" placeholder="Ví dụ: trung tâm thể thao" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn btn-success btn-sm" onclick="saveSingleVocab()">+ Thêm từ</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleVocabBox(null)">Đóng</button>
+            </div>
+          </div>
+
+          <div class="vocab-grid" id="eng-vocab-grid"></div>
+        </div>
+
+        <!-- SUB-PANEL 2: GRAMMAR -->
+        <div id="epanel-grammar" class="hidden">
+          <div class="vocab-toolbar">
+            <button class="btn btn-brand btn-sm" onclick="toggleGrammarInput()">📥 Nhập ngữ pháp</button>
+            <button class="btn btn-outline btn-sm" onclick="resetTopicGrammar()">↺ Khôi phục ngữ pháp mẫu của bài</button>
+          </div>
+
+          <div class="vocab-panel hidden" id="gbox-input">
+            <label class="lbl">Nhập ngữ pháp chính của bài (mỗi dòng 1 mẫu câu/quy tắc, hoặc dùng <code>Mẫu câu | Giải thích/ví dụ</code>):</label>
+            <textarea class="ctrl" id="g-import-ta" style="min-height:120px;" placeholder="What's your name? - My name's ... | Hỏi và trả lời tên của ai đó.&#10;How old are you? - I'm ... years old. | Hỏi và trả lời tuổi."></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn btn-success btn-sm" onclick="saveGrammarInput(false)">💾 Thêm vào Grammar</button>
+              <button class="btn btn-outline btn-sm" onclick="saveGrammarInput(true)">↻ Ghi đè Grammar bài này</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleGrammarInput(false)">Đóng</button>
+            </div>
+          </div>
+
+          <div id="eng-grammar-list"></div>
+        </div>
+
+        <!-- SUB-PANEL 3: CONVERSATION (Role-play with Machine) -->
+        <div id="epanel-conv" class="hidden">
+          <div class="vocab-toolbar">
+            <button class="btn btn-brand btn-sm" onclick="toggleConvInput()">📥 Nhập cuộc trò chuyện</button>
+            <button class="btn btn-outline btn-sm" onclick="resetTopicConv()">↺ Khôi phục đoạn mẫu</button>
+            <div style="display:inline-flex; align-items:center; gap:6px; margin-left:auto; flex-wrap:wrap;">
+              <label style="font-size:0.82rem; font-weight:800; color:var(--muted);">Cuộc trò chuyện:</label>
+              <select class="ctrl" id="conv-list-select" style="width:auto; padding:6px 10px; font-weight:700;" onchange="onSelectConversationItem()"></select>
+              <button class="btn btn-danger btn-sm" id="btn-del-conv" onclick="deleteCurrentConversationItem()" title="Xóa cuộc trò chuyện đang chọn">🗑️ Xóa đoạn</button>
+            </div>
+          </div>
+
+          <div class="vocab-panel hidden" id="cbox-input">
+            <div class="form-grid" style="margin:0 0 10px;">
+              <div>
+                <label class="lbl">Tên cuộc trò chuyện (ví dụ: Cuộc trò chuyện 2 - Ở thư viện):</label>
+                <input type="text" id="c-title-inp" class="ctrl" style="width:100%; border:1.5px solid var(--border); border-radius:10px; padding:8px 11px; font-family:inherit;" placeholder="Để trống sẽ tự đặt Cuộc trò chuyện 1, 2, ..." />
+              </div>
+              <div>
+                <label class="lbl">Chế độ lưu:</label>
+                <select class="ctrl" id="c-save-mode">
+                  <option value="new">Lưu thành cuộc trò chuyện mới (giữ các đoạn cũ)</option>
+                  <option value="update">Cập nhật đè vào cuộc trò chuyện đang chọn</option>
+                </select>
+              </div>
+            </div>
+            <label class="lbl">Nhập kịch bản cuộc trò chuyện ngắn của chủ đề bài học (mỗi dòng dạng <code>Nhân vật: Câu thoại tiếng Anh</code>):</label>
+            <textarea class="ctrl" id="c-import-ta" style="min-height:130px;" placeholder="Mai: Hello, Ben. How are you?&#10;Ben: Hi, Mai. I'm fine, thank you. And you?&#10;Mai: I'm fine, too. What's your hobby?&#10;Ben: It's singing."></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn btn-success btn-sm" onclick="saveConvInput()">💾 Lưu cuộc trò chuyện</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleConvInput(false)">Đóng</button>
+            </div>
+          </div>
+
+          <div class="conv-banner">
+            <div>
+              <strong style="font-size:0.92rem;">🎭 Đóng vai đối thoại liên tục cùng "Máy"</strong>
+              <div style="font-size:0.8rem; color:#7c2d12;">Máy đọc xong lượt sẽ tự bật mic để bé nói; bé đọc xong sẽ tự chuyển tiếp đến lượt Máy!</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <label style="font-size:0.82rem; font-weight:800;">Bé đóng vai:</label>
+              <select class="ctrl" id="conv-role-select" style="width:auto; padding:7px 10px;" onchange="renderConvList()"></select>
+              <button class="btn btn-warning btn-sm" id="btn-start-roleplay" onclick="startRoleplayWithMachine()">▶ Bắt đầu đối thoại</button>
+              <button class="btn btn-outline btn-sm hidden" id="btn-stop-roleplay" onclick="stopRoleplaySession()">⏹ Dừng</button>
+            </div>
+          </div>
+
+          <div id="eng-conv-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL: VOCABULARY MEMORY CHECK (5 SUBTABS) -->
+    <div class="modal-bg" id="modal-vocab-mem">
+      <div class="modal-card">
+        <div class="filter-bar" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
+          <h3 id="vmem-heading" style="font-size:1.1rem; font-weight:900;">🎯 Kiểm tra ghi nhớ từ vựng</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeVocabMemModal()">✕ Đóng</button>
+        </div>
+
+        <div class="mem-subtabs" id="vmem-tabs">
+          <button class="mem-sub-btn active" data-m="read" onclick="switchVmemMode('read')">🎤 Luyện Đọc</button>
+          <button class="mem-sub-btn" data-m="essay" onclick="switchVmemMode('essay')">⌨️ Tự Luận</button>
+          <button class="mem-sub-btn" data-m="order" onclick="switchVmemMode('order')">🧩 Sắp Xếp</button>
+          <button class="mem-sub-btn" data-m="quiz" onclick="switchVmemMode('quiz')">🎯 Trắc Nghiệm</button>
+          <button class="mem-sub-btn" data-m="flash" onclick="switchVmemMode('flash')">🃏 Lật Thẻ</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:800;">
+          <span id="vmem-progress">Từ: 1/1</span>
+          <span style="color:var(--warning);">Đúng: <span id="vmem-stars">0</span> ⭐</span>
+        </div>
+
+        <div id="vmem-stage-body"></div>
+
+        <div class="filter-bar" style="margin-bottom:0; margin-top:14px;">
+          <button class="btn btn-outline btn-sm" onclick="prevVmemWord()">← Từ trước</button>
+          <button class="btn btn-brand btn-sm" onclick="nextVmemWord()">Từ tiếp theo →</button>
+        </div>
+      </div>
+    </div>
 
     <!-- VIEW 5: EXAM HISTORY -->
     <section id="view-history" class="hidden">
@@ -1206,6 +1464,7 @@
       shuffle: true,
       customNotes: [],
       customQuestions: [],
+      seenExamSigs: {},
       history: []
     };
 
@@ -1374,7 +1633,7 @@
     // 6. NAVIGATION & RENDERING
     // =========================================================================
     function showOnlyView(id) {
-      ["view-hub", "view-subject", "view-study", "view-arena", "view-history"].forEach(v => {
+      ["view-hub", "view-subject", "view-study", "view-eng-studio", "view-arena", "view-history"].forEach(v => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
       document.getElementById("nav-hub").classList.toggle("active", id === "view-hub");
@@ -1634,7 +1893,43 @@
 
       const actual = examCnt === "all" ? avail : Math.min(Number(examCnt), avail);
       const mins = Math.max(10, Math.ceil(actual * 1));
-      document.getElementById("exam-est-time").textContent = avail > 0 ? `${actual} câu • ${mins} phút` : "Chưa có câu hỏi";
+      const seenSet = getSeenExamSet();
+      const freshCnt = pool.filter(q => !seenSet.has(qSignature(q))).length;
+      document.getElementById("exam-est-time").textContent = avail > 0
+        ? `${actual} câu • ${mins} phút (Còn ${freshCnt} câu mới)`
+        : "Chưa có câu hỏi";
+    }
+
+    function getExamCycleKey() {
+      return `${curSubject}_${examSem}`;
+    }
+
+    function getSeenExamSet() {
+      if (!state.seenExamSigs) state.seenExamSigs = {};
+      const k = getExamCycleKey();
+      return new Set(state.seenExamSigs[k] || []);
+    }
+
+    function markQuestionsSeenInExam(questionItems) {
+      if (!state.seenExamSigs) state.seenExamSigs = {};
+      const k = getExamCycleKey();
+      const seenSet = new Set(state.seenExamSigs[k] || []);
+      const poolSigs = new Set(getExamPool().map(qSignature));
+
+      (questionItems || []).forEach(q => {
+        const sig = qSignature(q);
+        if (sig) seenSet.add(sig);
+      });
+
+      // If every question in this pool has been used, start a fresh cycle keeping only the just-picked ones
+      const remainingUnseen = Array.from(poolSigs).filter(sig => !seenSet.has(sig));
+      if (remainingUnseen.length === 0) {
+        const latestSigs = new Set((questionItems || []).map(qSignature).filter(Boolean));
+        state.seenExamSigs[k] = Array.from(latestSigs);
+      } else {
+        state.seenExamSigs[k] = Array.from(seenSet);
+      }
+      saveState();
     }
 
     function startExamSession() {
@@ -1647,37 +1942,57 @@
       beep("finish");
       const target = examCnt === "all" ? pool.length : Math.min(Number(examCnt), pool.length);
 
-      const byTopic = {};
-      SUBJECTS[curSubject].topics.forEach(t => {
-        byTopic[t.id] = shuffleList(pool.filter(q => q.topic === t.id));
-      });
+      let seenSet = getSeenExamSet();
+      let unseenPool = pool.filter(q => !seenSet.has(qSignature(q)));
+
+      // If fewer unseen questions remain than target, take all unseen first and reset seen cycle for the rest
       const picked = [];
       const used = new Set();
-      let added = true;
-      while (picked.length < target && added) {
-        added = false;
-        for (const t of SUBJECTS[curSubject].topics) {
-          if (picked.length >= target) break;
-          const bucket = byTopic[t.id];
-          if (bucket && bucket.length > 0) {
-            const item = bucket.pop();
-            if (!used.has(item)) {
-              used.add(item);
-              picked.push(prepareQuestion(item));
-              added = true;
+
+      const pickFromBucketMap = (sourceItems, limit) => {
+        const byTopic = {};
+        SUBJECTS[curSubject].topics.forEach(t => {
+          byTopic[t.id] = shuffleList(sourceItems.filter(q => q.topic === t.id));
+        });
+        let added = true;
+        while (picked.length < limit && added) {
+          added = false;
+          for (const t of SUBJECTS[curSubject].topics) {
+            if (picked.length >= limit) break;
+            const bucket = byTopic[t.id];
+            if (bucket && bucket.length > 0) {
+              const item = bucket.pop();
+              if (!used.has(item)) {
+                used.add(item);
+                picked.push(item);
+                added = true;
+              }
             }
           }
         }
-      }
-      for (const item of shuffleList(pool)) {
-        if (picked.length >= target) break;
-        if (!used.has(item)) {
-          used.add(item);
-          picked.push(prepareQuestion(item));
+        for (const item of shuffleList(sourceItems)) {
+          if (picked.length >= limit) break;
+          if (!used.has(item)) {
+            used.add(item);
+            picked.push(item);
+          }
         }
+      };
+
+      pickFromBucketMap(unseenPool, target);
+
+      if (picked.length < target) {
+        // All unseen questions were used; reset seen list and continue filling from remaining pool
+        const k = getExamCycleKey();
+        if (!state.seenExamSigs) state.seenExamSigs = {};
+        state.seenExamSigs[k] = [];
+        pickFromBucketMap(pool, target);
       }
 
-      const finalList = state.shuffle ? shuffleList(picked) : picked;
+      markQuestionsSeenInExam(picked);
+
+      const preparedList = picked.map(prepareQuestion);
+      const finalList = state.shuffle ? shuffleList(preparedList) : preparedList;
       const totalSec = Math.max(10, Math.ceil(finalList.length * 1)) * 60;
 
       arena = {
@@ -2263,31 +2578,11 @@
       document.getElementById("modal-prompt").classList.add("open");
     }
 
-    const SUBJECT_PROFILES = {
-      toan: {
-        roleLine: "Bạn là giáo viên Tiểu học dạy môn Toán lớp 3 (SGK Kết nối tri thức với cuộc sống & SGV Toán 3 theo chương trình GDPT 2018).",
-        goalSpec: "- Bám sát 3 mạch kiến thức (Số & Phép tính; Hình học & Đo lường; Thống kê & Xác suất) và 5 thành tố năng lực toán học: Tư duy & lập luận toán học, Mô hình hóa toán học, Giải quyết vấn đề toán học, Giao tiếp toán học, Sử dụng công cụ & phương tiện học toán.\n- Phân hóa mức độ theo Thông tư 27 (~40% Nhận biết, ~40% Thông hiểu, ~20% Vận dụng): kết hợp tính toán, đọc/viết/so sánh/làm tròn số, tìm thành phần chưa biết, nhận biết 1/n, hình phẳng/hình khối, đơn vị đo & bài toán thực tế có lời văn (1–2 bước tính)."
-      },
-      tienganh: {
-        roleLine: "Bạn là giáo viên Tiếng Anh Tiểu học dạy lớp 3 (SGK Tiếng Anh 3 Global Success & chương trình môn Tiếng Anh GDPT 2018).",
-        goalSpec: "- Bám sát đường hướng giao tiếp, hệ thống từ vựng, ngữ âm (Phonics), mẫu câu giao tiếp (Structures) và 4 kĩ năng Nghe – Nói – Đọc – Viết (ưu tiên Nghe – Nói tương tác qua tình huống hội thoại, tranh/ngữ cảnh gần gũi học sinh lớp 3).\n- Phân hóa mức độ phù hợp năng lực giao tiếp tiếng Anh tiểu học: ~40% Nhận biết (nhận diện từ vựng, số/chữ cái, âm/từ, mẫu câu quen thuộc), ~40% Thông hiểu (hiểu tình huống hội thoại, chọn lời đáp/mệnh lệnh/cấu trúc đúng ngữ cảnh), ~20% Vận dụng (hoàn thiện đoạn hội thoại/câu ngắn gắn tình huống giao tiếp thực tế ở lớp, gia đình, vui chơi)."
-      },
-      tinhoc: {
-        roleLine: "Bạn là giáo viên Tin học Tiểu học dạy lớp 3 (SGK Tin học 3 Kết nối tri thức với cuộc sống & SGV Tin học 3 theo chương trình GDPT 2018).",
-        goalSpec: "- Bám sát 3 mạch kiến thức (Học vấn số DL, Công nghệ thông tin & truyền thông ICT, Khoa học máy tính CS) và các năng lực NLa–NLe: thông tin & quyết định, 3 dạng thông tin, xử lí thông tin (đầu vào → xử lí → đầu ra), bộ phận & thao tác máy tính, tư thế ngồi & an toàn điện, bàn phím, Internet an toàn, sơ đồ hình cây/tệp/thư mục, bảo vệ thông tin cá nhân, bài trình chiếu & tư duy phân rã / điều kiện 'Nếu... thì...'.\n- Phân hóa mức độ theo Thông tư 27 (~40% Nhận biết, ~40% Thông hiểu, ~20% Vận dụng): gắn thao tác thực hành, nhận diện tình huống an toàn/không an toàn và giải quyết công việc theo bước/điều kiện."
-      },
-      congnghe: {
-        roleLine: "Bạn là giáo viên Công nghệ Tiểu học dạy lớp 3 (SGK Công nghệ 3 Kết nối tri thức với cuộc sống & SGV Công nghệ 3 theo chương trình GDPT 2018).",
-        goalSpec: "- Bám sát 2 mạch nội dung (Công nghệ & đời sống; Thủ công kĩ thuật) và 5 thành phần năng lực công nghệ (Nhận thức công nghệ, Giao tiếp công nghệ, Sử dụng công nghệ, Đánh giá công nghệ, Thiết kế kĩ thuật) cùng phẩm chất chăm chỉ, trách nhiệm, an toàn & tiết kiệm năng lượng.\n- Phân hóa mức độ theo Thông tư 27 (~40% Nhận biết, ~40% Thông hiểu, ~20% Vận dụng): nhận biết đối tượng tự nhiên/sản phẩm công nghệ, bộ phận & tác dụng thiết bị gia đình, quy trình sử dụng an toàn/xử lí sự cố (114, 115), vật liệu/dụng cụ & các bước làm thước kẻ, biển báo, xe đồ chơi & tính chi phí."
-      }
-    };
-
     function updatePromptPreview() {
       const subj = document.getElementById("pmt-subj").value;
       const sem = document.getElementById("pmt-sem").value;
       const qCnt = Number(document.getElementById("pmt-qcnt")?.value || 30);
       const pack = document.getElementById("pmt-pack")?.value || "both";
-      const prof = SUBJECT_PROFILES[subj] || SUBJECT_PROFILES.toan;
       const sName = SUBJECTS[subj].fullName;
       const semLabel = sem === "hk2" ? "Học kì 2 (Tập 2)" : (sem === "hk1" ? "Học kì 1 (Tập 1)" : "Cả năm (Tập 1 & Tập 2)");
       const semTopics = SUBJECTS[subj].topics.filter(t => sem === "all" || t.sem === sem);
@@ -2297,7 +2592,7 @@
       const perTopicAvg = Math.max(2, Math.ceil(qCnt / Math.max(1, semTopics.length)));
 
       const studyBlockInstruction = pack === "both"
-        ? `- Tạo ${semTopics.length} thẻ ôn trong mảng "studyNotes" (mỗi chủ đề 1 thẻ tóm tắt kiến thức/kĩ năng trọng tâm và 1 mẹo làm bài ngắn gọn theo đúng mục tiêu & Yêu cầu cần đạt của SGV môn ${sName}).\n`
+        ? `- Tạo ${semTopics.length} thẻ ôn trong mảng "studyNotes" (mỗi chủ đề 1 thẻ tóm tắt kiến thức trọng tâm, từ khóa cần nhớ và 1 mẹo làm bài ngắn gọn theo Sách giáo viên).\n`
         : `- Để mảng "studyNotes": [] (rỗng) để dồn toàn bộ độ dài xuất đủ ${qCnt} câu hỏi.\n`;
 
       const studyJsonExample = pack === "both"
@@ -2307,19 +2602,17 @@
       "topic": "${firstTopicId}",
       "sem": "${defaultSemVal}",
       "title": "Tên mục ôn nhanh trọng tâm",
-      "bullets": ["Ý trọng tâm 1 bám sát mục tiêu & Yêu cầu cần đạt (SGV)", "Ý trọng tâm 2 ngắn gọn, dễ hiểu"],
-      "tip": "Mẹo ghi nhớ/làm bài phù hợp đặc trưng môn ${sName} lớp 3"
+      "bullets": ["Ý trọng tâm 1 chuẩn Yêu cầu cần đạt (SGV)", "Ý trọng tâm 2 ngắn gọn, dễ hiểu"],
+      "tip": "Mẹo ghi nhớ nhanh cho học sinh lớp 3"
     }
   ],\n`
         : `  "studyNotes": [],\n`;
 
-      document.getElementById("pmt-text").value = `${prof.roleLine} Dựa vào tài liệu nguồn của môn ${sName} (${semLabel}), hãy tạo bộ dữ liệu ôn tập và xuất kết quả dưới dạng nội dung tệp .JSON ở khung Studio (chỉ xuất DUY NHẤT 1 khối mã JSON hợp lệ để lưu thành tệp .json và nạp thẳng vào ứng dụng web, KHÔNG viết lời mở đầu hay giải thích bên ngoài JSON).
+      document.getElementById("pmt-text").value = `Bạn là giáo viên Tiểu học dạy lớp 3 theo chương trình GDPT 2018 (bộ sách Kết nối tri thức với cuộc sống / Global Success). Dựa vào tài liệu nguồn của môn ${sName} (${semLabel}), hãy tạo bộ dữ liệu ôn tập và xuất kết quả dưới dạng nội dung tệp .JSON ở khung Studio (chỉ xuất DUY NHẤT 1 khối mã JSON hợp lệ để lưu thành tệp .json và nạp thẳng vào ứng dụng web, KHÔNG viết lời mở đầu hay giải thích bên ngoài JSON).
 
-Yêu cầu mục tiêu môn học & phân hóa:
-${prof.goalSpec}
-
-Yêu cầu số lượng & cấu trúc câu hỏi (BẮT BUỘC ĐỦ SỐ LƯỢNG):
+Yêu cầu số lượng & chất lượng (BẮT BUỘC ĐỦ SỐ LƯỢNG):
 ${studyBlockInstruction}- Tạo CHÍNH XÁC ${qCnt} câu hỏi trắc nghiệm trong mảng "questions" (phân bổ đều khoảng ${perTopicAvg} câu cho mỗi chủ đề bên dưới, tuyệt đối không dừng sớm).
+- Phân hóa 3 mức độ theo Thông tư 27: ~40% "Nhận biết", ~40% "Thông hiểu", ~20% "Vận dụng" gắn tình huống thực tế gần gũi học sinh lớp 3.
 - Mỗi câu hỏi có 4 phương án ("opts"), 1 đáp án đúng ("ans" đánh số 0, 1, 2 hoặc 3) và giải thích ("exp") ngắn gọn 1 câu, ngôn ngữ chuẩn xác theo Sách giáo viên.
 
 Quy ước mã "topic" (chỉ điền đúng 1 mã ngắn ở cột trái cho mỗi mục):
@@ -2333,8 +2626,8 @@ ${studyJsonExample}  "questions": [
       "topic": "${firstTopicId}",
       "sem": "${defaultSemVal}",
       "level": "Nhận biết",
-      "comp": "Tên năng lực hoặc kĩ năng đặc thù của môn ${sName}",
-      "q": "Nội dung câu hỏi rõ ràng, đúng mục tiêu & Yêu cầu cần đạt lớp 3?",
+      "comp": "Tên năng lực đặc thù môn học",
+      "q": "Nội dung câu hỏi rõ ràng, chuẩn Yêu cầu cần đạt lớp 3?",
       "opts": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
       "ans": 0,
       "exp": "Giải thích ngắn gọn 1 câu dễ hiểu cho học sinh lớp 3."
@@ -2353,6 +2646,1099 @@ ${studyJsonExample}  "questions": [
       btn.textContent = "✓ Đã sao chép!";
       setTimeout(() => { btn.textContent = old; }, 1800);
     }
+
+
+    // =========================================================================
+    // 12. ENGLISH VOCABULARY • GRAMMAR • CONVERSATION ENGINE
+    // =========================================================================
+    const ENG3_BASE_VOCAB = {
+      e1: [
+        { en: "hello", vi: "xin chào" }, { en: "hi", vi: "chào" }, { en: "goodbye", vi: "tạm biệt" },
+        { en: "bye", vi: "tạm biệt" }, { en: "fine", vi: "khỏe, tốt" }, { en: "thank you", vi: "cảm ơn bạn" },
+        { en: "name", vi: "tên" }, { en: "old", vi: "nhiều tuổi / cũ" }, { en: "one", vi: "số 1" },
+        { en: "two", vi: "số 2" }, { en: "three", vi: "số 3" }, { en: "four", vi: "số 4" },
+        { en: "five", vi: "số 5" }, { en: "six", vi: "số 6" }, { en: "seven", vi: "số 7" },
+        { en: "eight", vi: "số 8" }, { en: "nine", vi: "số 9" }, { en: "ten", vi: "số 10" }
+      ],
+      e2: [
+        { en: "friend", vi: "bạn bè" }, { en: "teacher", vi: "giáo viên" }, { en: "eye", vi: "mắt" },
+        { en: "ear", vi: "tai" }, { en: "nose", vi: "mũi" }, { en: "mouth", vi: "miệng" },
+        { en: "face", vi: "khuôn mặt" }, { en: "hair", vi: "tóc" }, { en: "hand", vi: "bàn tay" },
+        { en: "singing", vi: "ca hát" }, { en: "dancing", vi: "nhảy múa" }, { en: "drawing", vi: "vẽ tranh" },
+        { en: "swimming", vi: "bơi lội" }, { en: "cooking", vi: "nấu ăn" }, { en: "painting", vi: "tô vẽ" },
+        { en: "running", vi: "chạy bộ" }, { en: "walking", vi: "đi bộ" }
+      ],
+      e3: [
+        { en: "school", vi: "trường học" }, { en: "classroom", vi: "lớp học" }, { en: "library", vi: "thư viện" },
+        { en: "playground", vi: "sân chơi" }, { en: "computer room", vi: "phòng tin học" },
+        { en: "art room", vi: "phòng mĩ thuật" }, { en: "music room", vi: "phòng âm nhạc" },
+        { en: "gym", vi: "phòng thể chất" }, { en: "open your book", vi: "mở sách ra" },
+        { en: "close your book", vi: "gấp sách lại" }, { en: "stand up", vi: "đứng lên" },
+        { en: "sit down", vi: "ngồi xuống" }, { en: "come in", vi: "đi vào" }, { en: "go out", vi: "đi ra" }
+      ],
+      e4: [
+        { en: "book", vi: "quyển sách" }, { en: "pen", vi: "bút mực" }, { en: "pencil", vi: "bút chì" },
+        { en: "ruler", vi: "thước kẻ" }, { en: "eraser", vi: "cục tẩy" }, { en: "notebook", vi: "vở viết" },
+        { en: "pencil case", vi: "hộp bút" }, { en: "school bag", vi: "cặp sách" },
+        { en: "blue", vi: "màu xanh da trời" }, { en: "green", vi: "màu xanh lá cây" },
+        { en: "red", vi: "màu đỏ" }, { en: "yellow", vi: "màu vàng" }, { en: "brown", vi: "màu nâu" },
+        { en: "break time", vi: "giờ ra chơi" }, { en: "chess", vi: "cờ vua" },
+        { en: "football", vi: "bóng đá" }, { en: "badminton", vi: "cầu lông" }, { en: "volleyball", vi: "bóng chuyền" }
+      ],
+      e5: [
+        { en: "mother", vi: "mẹ" }, { en: "father", vi: "bố" }, { en: "brother", vi: "anh/em trai" },
+        { en: "sister", vi: "chị/em gái" }, { en: "doctor", vi: "bác sĩ" }, { en: "nurse", vi: "y tá" },
+        { en: "driver", vi: "tài xế" }, { en: "farmer", vi: "nông dân" }, { en: "worker", vi: "công nhân" },
+        { en: "house", vi: "ngôi nhà" }, { en: "living room", vi: "phòng khách" },
+        { en: "bedroom", vi: "phòng ngủ" }, { en: "kitchen", vi: "phòng bếp" }, { en: "bathroom", vi: "phòng tắm" }
+      ],
+      e6: [
+        { en: "bed", vi: "cái giường" }, { en: "desk", vi: "bàn học" }, { en: "door", vi: "cửa ra vào" },
+        { en: "window", vi: "cửa sổ" }, { en: "big", vi: "to, lớn" }, { en: "small", vi: "nhỏ" },
+        { en: "new", vi: "mới" }, { en: "rice", vi: "cơm" }, { en: "bread", vi: "bánh mì" },
+        { en: "meat", vi: "thịt" }, { en: "fish", vi: "cá" }, { en: "milk", vi: "sữa" }, { en: "juice", vi: "nước hoa quả" }
+      ],
+      e7: [
+        { en: "dog", vi: "con chó" }, { en: "cat", vi: "con mèo" }, { en: "bird", vi: "con chim" },
+        { en: "rabbit", vi: "con thỏ" }, { en: "parrot", vi: "con vẹt" }, { en: "goldfish", vi: "cá vàng" },
+        { en: "kite", vi: "cái diều" }, { en: "plane", vi: "máy bay" }, { en: "train", vi: "tàu hỏa" },
+        { en: "reading", vi: "đang đọc" }, { en: "writing", vi: "đang viết" }, { en: "watching TV", vi: "đang xem ti vi" },
+        { en: "monkey", vi: "con khỉ" }, { en: "elephant", vi: "con voi" }, { en: "peacock", vi: "con công" }
+      ]
+    };
+
+    const ENG3_BASE_GRAMMAR = {
+      e1: [
+        { pattern: "Hello / Hi. I'm [Name]. — How are you? — Fine, thank you.", note: "Chào hỏi, tự giới thiệu tên và hỏi thăm sức khỏe." },
+        { pattern: "What's your name? — My name's [Name].", note: "Hỏi và trả lời tên của người đối diện." },
+        { pattern: "How old are you? — I'm [eight] years old.", note: "Hỏi và trả lời tuổi (số đếm 1–10)." }
+      ],
+      e2: [
+        { pattern: "This is [Mary]. / That's [Mr Long].", note: "Giới thiệu người ở gần (This is) hoặc ở xa (That's)." },
+        { pattern: "Is this/that [Bill]? — Yes, it is. / No, it isn't. It's [Ben].", note: "Hỏi xác nhận người và trả lời ngắn gọn." },
+        { pattern: "Touch your [nose]! / Open your [mouth]! — What's your hobby? — It's [singing]. / I like [painting].", note: "Câu mệnh lệnh cơ thể và hỏi/nói về sở thích." }
+      ],
+      e3: [
+        { pattern: "Is this/that our [school]? — Yes, it is. / No, it isn't.", note: "Hỏi về phòng/khu vực của trường học." },
+        { pattern: "Let's go to the [library]. — OK, let's go.", note: "Đưa ra lời rủ rê cùng đi đâu và đáp lại đồng ý." },
+        { pattern: "May I [come in / go out / speak Vietnamese]? — Yes, you can. / No, you can't.", note: "Xin phép thầy cô/người lớn trong lớp học." }
+      ],
+      e4: [
+        { pattern: "Do you have a [ruler] / an [eraser]? — Yes, I do. / No, I don't.", note: "Hỏi xem ai có đồ dùng học tập nào không." },
+        { pattern: "What colour is it? — It's [blue]. / What colour are they? — They're [green].", note: "Hỏi màu sắc vật số ít (is it) và số nhiều (are they)." },
+        { pattern: "What do you do at break time? — I play [chess].", note: "Hỏi và trả lời hoạt động giờ ra chơi." }
+      ],
+      e5: [
+        { pattern: "Who's this/that? — It's my [mother/father/brother/sister].", note: "Hỏi và giới thiệu thành viên trong gia đình." },
+        { pattern: "How old is he/she? — He's/She's [thirteen] years old.", note: "Hỏi tuổi người khác (số 11–20)." },
+        { pattern: "What's his/her job? — He's/She's a [doctor/teacher]. / Where's the [kitchen]? — It's here/there.", note: "Hỏi nghề nghiệp và vị trí phòng trong nhà." }
+      ],
+      e6: [
+        { pattern: "There's a [bed] in the room. / There are two [windows].", note: "Nói có 1 vật (There's) hoặc nhiều vật (There are) trong phòng." },
+        { pattern: "The door is big. / The windows are small.", note: "Mô tả kích thước/tình trạng đồ vật (big, small, new, old)." },
+        { pattern: "Would you like some [rice]? — Yes, please. / No, thanks. — What would you like to eat/drink? — I'd like some [milk], please.", note: "Mời và gọi đồ ăn, thức uống lịch sự." }
+      ],
+      e7: [
+        { pattern: "Do you have any [dogs]? — Yes, I do. / How many [cats] do you have? — I have [some/many].", note: "Hỏi có thú cưng không và hỏi số lượng." },
+        { pattern: "He/She has a [kite]. / They have [trucks].", note: "Nói ai đó có đồ chơi gì." },
+        { pattern: "What are you/he/she doing? — I'm/He's/She's [reading]. / What's the [monkey] doing? — It's [swinging].", note: "Hỏi và trả lời hành động đang diễn ra." }
+      ]
+    };
+
+    const ENG3_BASE_CONV = {
+      e1: [
+        { speaker: "Mai", text: "Hello, Ben. How are you?" },
+        { speaker: "Ben", text: "Hi, Mai. I'm fine, thank you. And you?" },
+        { speaker: "Mai", text: "I'm fine, thank you. What's your name?" },
+        { speaker: "Ben", text: "My name's Ben. How old are you?" },
+        { speaker: "Mai", text: "I'm eight years old." }
+      ],
+      e2: [
+        { speaker: "Linh", text: "Hi, Lucy. This is my friend, Mary." },
+        { speaker: "Lucy", text: "Hello, Mary. Nice to meet you!" },
+        { speaker: "Mary", text: "Hello, Lucy. What's your hobby?" },
+        { speaker: "Lucy", text: "It's singing. I like drawing, too." }
+      ],
+      e3: [
+        { speaker: "Minh", text: "May I come in, Ms Hoa?" },
+        { speaker: "Ms Hoa", text: "Yes, you can. Sit down, please." },
+        { speaker: "Minh", text: "Thank you, Ms Hoa. Let's go to the library, Lucy!" },
+        { speaker: "Lucy", text: "OK, let's go!" }
+      ],
+      e4: [
+        { speaker: "Nam", text: "Do you have an eraser, Mai?" },
+        { speaker: "Mai", text: "Yes, I do. What colour is your school bag?" },
+        { speaker: "Nam", text: "It's blue. What do you do at break time?" },
+        { speaker: "Mai", text: "I play badminton with Linh." }
+      ],
+      e5: [
+        { speaker: "Bill", text: "Who's that, Linh?" },
+        { speaker: "Linh", text: "It's my mother. How old is your brother?" },
+        { speaker: "Bill", text: "He's fourteen years old. What's her job?" },
+        { speaker: "Linh", text: "She's a teacher." }
+      ],
+      e6: [
+        { speaker: "Mother", text: "Would you like some rice, Minh?" },
+        { speaker: "Minh", text: "Yes, please. What would you like to drink, Dad?" },
+        { speaker: "Father", text: "I'd like some water, please." }
+      ],
+      e7: [
+        { speaker: "Ben", text: "What can you see at the zoo, Mai?" },
+        { speaker: "Mai", text: "I can see a monkey and an elephant." },
+        { speaker: "Ben", text: "What's the monkey doing?" },
+        { speaker: "Mai", text: "It's swinging!" }
+      ]
+    };
+
+    let curEngTopic = "e1";
+    let curEngSubTab = "vocab";
+    let vmem = {
+      mode: "read",
+      idx: 0,
+      stars: 0,
+      flipped: false,
+      slots: [],
+      quizChoices: [],
+      quizAnswered: null,
+      essayResult: null,
+      speechText: ""
+    };
+
+    function ensureEngCustomStore() {
+      if (!state.engVocabCustom) state.engVocabCustom = {};
+      if (!state.engVocabDeleted) state.engVocabDeleted = {};
+      if (!state.engGrammarCustom) state.engGrammarCustom = {};
+      if (!state.engConvCustom) state.engConvCustom = {};
+      if (!state.engConvStore) state.engConvStore = {};
+      if (!state.engActiveConvIdx) state.engActiveConvIdx = {};
+    }
+
+    function getTopicVocab(topicId) {
+      ensureEngCustomStore();
+      const deletedSet = new Set(state.engVocabDeleted[topicId] || []);
+      const base = (ENG3_BASE_VOCAB[topicId] || []).filter(w => !deletedSet.has(w.en.trim().toLowerCase()));
+      const custom = state.engVocabCustom[topicId] || [];
+      const seen = new Set();
+      const out = [];
+      [...base, ...custom].forEach(w => {
+        const key = (w.en || "").trim().toLowerCase();
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          out.push({ en: w.en.trim(), vi: w.vi.trim() });
+        }
+      });
+      return out;
+    }
+
+    function getTopicGrammar(topicId) {
+      ensureEngCustomStore();
+      if (Array.isArray(state.engGrammarCustom[topicId])) {
+        return state.engGrammarCustom[topicId];
+      }
+      return ENG3_BASE_GRAMMAR[topicId] || [];
+    }
+
+    function getTopicConversations(topicId) {
+      ensureEngCustomStore();
+      if (Array.isArray(state.engConvStore[topicId]) && state.engConvStore[topicId].length > 0) {
+        return state.engConvStore[topicId];
+      }
+      if (Array.isArray(state.engConvCustom[topicId]) && state.engConvCustom[topicId].length > 0) {
+        return [{ id: "conv_1", title: "Cuộc trò chuyện 1", turns: state.engConvCustom[topicId] }];
+      }
+      const baseTurns = ENG3_BASE_CONV[topicId] || [];
+      return [{ id: "conv_base_1", title: "Cuộc trò chuyện 1 (Mẫu SGK)", turns: baseTurns }];
+    }
+
+    function getCurrentConversationObj() {
+      const list = getTopicConversations(curEngTopic);
+      let idx = Number(state.engActiveConvIdx[curEngTopic] ?? 0);
+      if (idx < 0 || idx >= list.length) idx = 0;
+      return { list, idx, conv: list[idx] };
+    }
+
+    function getTopicConv(topicId) {
+      const list = getTopicConversations(topicId);
+      if (topicId === curEngTopic) {
+        const { conv } = getCurrentConversationObj();
+        return conv ? conv.turns : [];
+      }
+      return (list[0] && list[0].turns) || [];
+    }
+
+    function openEngStudio(topicId, initialTab = "vocab") {
+      stopArenaTimer();
+      stopRoleplaySession();
+      beep("click");
+      curEngTopic = topicId;
+      curSubject = "tienganh";
+      const s = SUBJECTS.tienganh;
+      const t = s.topics.find(x => x.id === topicId) || s.topics[0];
+      document.body.className = s.theme;
+      document.getElementById("hdr-subj-pill").textContent = s.name.toUpperCase();
+      document.getElementById("hdr-sub").textContent = s.subtitle;
+      document.getElementById("eng-studio-title").textContent = t.title;
+      document.getElementById("eng-studio-sub").textContent = `${s.fullName} • Luyện Từ vựng, Ngữ pháp (Grammar) & Đóng vai (Conversation)`;
+
+      renderEngCounts();
+      switchEngStudioTab(initialTab);
+      showOnlyView("view-eng-studio");
+    }
+
+    function renderEngCounts() {
+      document.getElementById("eng-vocab-cnt").textContent = getTopicVocab(curEngTopic).length;
+      document.getElementById("eng-gram-cnt").textContent = getTopicGrammar(curEngTopic).length;
+      document.getElementById("eng-conv-cnt").textContent = getTopicConversations(curEngTopic).length;
+    }
+
+    function switchEngStudioTab(tab) {
+      if (tab !== "conv") stopRoleplaySession();
+      beep("click");
+      curEngSubTab = tab;
+      document.getElementById("etab-vocab").classList.toggle("active", tab === "vocab");
+      document.getElementById("etab-grammar").classList.toggle("active", tab === "grammar");
+      document.getElementById("etab-conv").classList.toggle("active", tab === "conv");
+
+      document.getElementById("epanel-vocab").classList.toggle("hidden", tab !== "vocab");
+      document.getElementById("epanel-grammar").classList.toggle("hidden", tab !== "grammar");
+      document.getElementById("epanel-conv").classList.toggle("hidden", tab !== "conv");
+
+      if (tab === "vocab") renderVocabGrid();
+      if (tab === "grammar") renderGrammarList();
+      if (tab === "conv") {
+        syncConversationDropdown();
+        populateConvRoles();
+        renderConvList();
+      }
+    }
+
+    function speakEnPhrase(phrase) {
+      if (!("speechSynthesis" in window)) return;
+      const utt = new SpeechSynthesisUtterance(String(phrase || ""));
+      utt.lang = "en-US";
+      utt.rate = 0.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utt);
+    }
+
+    function toggleVocabBox(which) {
+      beep("click");
+      document.getElementById("vbox-import").classList.toggle("hidden", which !== "import");
+      document.getElementById("vbox-single").classList.toggle("hidden", which !== "single");
+    }
+
+    function saveBulkVocab() {
+      ensureEngCustomStore();
+      const raw = (document.getElementById("v-import-ta").value || "").trim();
+      if (!raw) return;
+      const currentKeys = new Set(getTopicVocab(curEngTopic).map(w => w.en.toLowerCase()));
+      const list = state.engVocabCustom[curEngTopic] || [];
+      let added = 0;
+
+      raw.split(/\r?\n/).forEach(line => {
+        const clean = line.trim();
+        if (!clean) return;
+        const parts = clean.includes(":") ? clean.split(":") : clean.split("-");
+        if (parts.length >= 2) {
+          const en = parts[0].trim();
+          const vi = parts.slice(1).join(":").trim();
+          const k = en.toLowerCase();
+          if (en && vi && !currentKeys.has(k)) {
+            currentKeys.add(k);
+            list.push({ en, vi });
+            added++;
+          }
+        }
+      });
+
+      state.engVocabCustom[curEngTopic] = list;
+      saveState();
+      renderEngCounts();
+      renderVocabGrid();
+      document.getElementById("v-import-ta").value = "";
+      toggleVocabBox(null);
+      beep("ok");
+      alert(`Đã lưu thêm ${added} từ vựng mới vào bài này!`);
+    }
+
+    function saveSingleVocab() {
+      ensureEngCustomStore();
+      const en = (document.getElementById("v-new-en").value || "").trim();
+      const vi = (document.getElementById("v-new-vi").value || "").trim();
+      if (!en || !vi) {
+        alert("Vui lòng nhập đủ cả từ tiếng Anh và nghĩa tiếng Việt.");
+        return;
+      }
+      const list = state.engVocabCustom[curEngTopic] || [];
+      list.push({ en, vi });
+      state.engVocabCustom[curEngTopic] = list;
+      saveState();
+      renderEngCounts();
+      renderVocabGrid();
+      document.getElementById("v-new-en").value = "";
+      document.getElementById("v-new-vi").value = "";
+      toggleVocabBox(null);
+      beep("ok");
+    }
+
+    function editVocabMeaning(enWord, oldVi) {
+      ensureEngCustomStore();
+      const nextVi = prompt(`Sửa nghĩa tiếng Việt cho từ "${enWord}":`, oldVi);
+      if (nextVi === null) return;
+      const trimmed = nextVi.trim();
+      if (!trimmed) return;
+
+      const list = state.engVocabCustom[curEngTopic] || [];
+      const idx = list.findIndex(w => w.en.toLowerCase() === enWord.toLowerCase());
+      if (idx !== -1) {
+        list[idx].vi = trimmed;
+      } else {
+        list.push({ en: enWord, vi: trimmed });
+      }
+      state.engVocabCustom[curEngTopic] = list;
+      saveState();
+      beep("ok");
+      renderVocabGrid();
+    }
+
+    function deleteVocabWord(enWord) {
+      ensureEngCustomStore();
+      const key = enWord.toLowerCase();
+      state.engVocabCustom[curEngTopic] = (state.engVocabCustom[curEngTopic] || []).filter(w => w.en.toLowerCase() !== key);
+      const delArr = new Set(state.engVocabDeleted[curEngTopic] || []);
+      delArr.add(key);
+      state.engVocabDeleted[curEngTopic] = Array.from(delArr);
+      saveState();
+      beep("click");
+      renderEngCounts();
+      renderVocabGrid();
+    }
+
+    function renderVocabGrid() {
+      const words = getTopicVocab(curEngTopic);
+      const grid = document.getElementById("eng-vocab-grid");
+      if (words.length === 0) {
+        grid.innerHTML = `<div class="note-card"><p>Chưa có từ vựng nào trong bài này. Hãy bấm <strong>+ Thêm từ mới</strong> hoặc <strong>Nhập danh sách từ</strong>.</p></div>`;
+        return;
+      }
+      grid.innerHTML = words.map(w => `
+        <div class="vocab-card">
+          <button class="vocab-del" title="Xóa từ" onclick="deleteVocabWord(${JSON.stringify(w.en)})">✕</button>
+          <div>
+            <div class="vocab-en">${w.en}</div>
+            <div class="vocab-vi" title="Chạm để sửa nghĩa" onclick='editVocabMeaning(${JSON.stringify(w.en)}, ${JSON.stringify(w.vi)})'>${w.vi}</div>
+          </div>
+          <div style="margin-top:4px;">
+            <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(w.en)})'>🔊 Nghe</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 5-mode Memory Check Modal
+    function openVocabMemoryModal() {
+      const words = getTopicVocab(curEngTopic);
+      if (words.length === 0) {
+        alert("Bài này chưa có từ vựng để kiểm tra ghi nhớ.");
+        return;
+      }
+      beep("click");
+      vmem.idx = 0;
+      vmem.stars = 0;
+      initVmemForCurrentWord();
+      document.getElementById("modal-vocab-mem").classList.add("open");
+    }
+
+    function closeVocabMemModal() {
+      beep("click");
+      document.getElementById("modal-vocab-mem").classList.remove("open");
+    }
+
+    function switchVmemMode(m) {
+      beep("click");
+      vmem.mode = m;
+      document.querySelectorAll("#vmem-tabs .mem-sub-btn").forEach(b => b.classList.toggle("active", b.dataset.m === m));
+      initVmemForCurrentWord();
+    }
+
+    function initVmemForCurrentWord() {
+      const words = getTopicVocab(curEngTopic);
+      const cur = words[vmem.idx] || words[0];
+      vmem.flipped = false;
+      vmem.quizAnswered = null;
+      vmem.essayResult = null;
+      vmem.speechText = "";
+
+      const tokens = cur.en.includes(" ") ? cur.en.split(/\s+/) : cur.en.split("");
+      const indexed = tokens.map((ch, i) => ({ id: i, ch }));
+      vmem.pool = shuffleList(indexed);
+      vmem.slots = [];
+
+      const allWords = Object.values(ENG3_BASE_VOCAB).flat().concat(...Object.values(state.engVocabCustom || {}));
+      const distractors = shuffleList(
+        allWords.filter(x => x.vi && x.vi.toLowerCase() !== cur.vi.toLowerCase()).map(x => x.vi)
+      ).slice(0, 3);
+      while (distractors.length < 3) distractors.push("từ vựng khác");
+      vmem.quizChoices = shuffleList([cur.vi, ...distractors]);
+
+      renderVmemStage();
+    }
+
+    function prevVmemWord() {
+      const words = getTopicVocab(curEngTopic);
+      if (words.length === 0) return;
+      vmem.idx = (vmem.idx - 1 + words.length) % words.length;
+      beep("click");
+      initVmemForCurrentWord();
+    }
+
+    function nextVmemWord() {
+      const words = getTopicVocab(curEngTopic);
+      if (words.length === 0) return;
+      vmem.idx = (vmem.idx + 1) % words.length;
+      beep("click");
+      initVmemForCurrentWord();
+    }
+
+    function normalizePronStr(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9'\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function scoreEnglishSpeech(expectedText, heardText) {
+      const exp = normalizePronStr(expectedText);
+      const got = normalizePronStr(heardText);
+      if (!exp || !got) return { score: 0, stars: 0, label: "Chưa nghe rõ", matched: 0, total: 0 };
+      if (exp === got) return { score: 100, stars: 3, label: "Xuất sắc (3 ⭐)", matched: exp.split(" ").length, total: exp.split(" ").length };
+
+      const expWords = exp.split(" ");
+      const gotWords = got.split(" ");
+      const gotSet = new Set(gotWords);
+      let matched = 0;
+      expWords.forEach(w => {
+        if (gotSet.has(w) || gotWords.some(gw => gw.startsWith(w) || w.startsWith(gw))) matched++;
+      });
+
+      const wordRatio = expWords.length ? matched / expWords.length : 0;
+      const charSim = (() => {
+        const a = exp.replace(/\s+/g, ""), b = got.replace(/\s+/g, "");
+        const maxLen = Math.max(a.length, b.length, 1);
+        let common = 0;
+        const bChars = b.split("");
+        for (const ch of a) {
+          const i = bChars.indexOf(ch);
+          if (i !== -1) { common++; bChars.splice(i, 1); }
+        }
+        return common / maxLen;
+      })();
+
+      const rawScore = Math.round((wordRatio * 0.7 + charSim * 0.3) * 100);
+      const score = Math.min(100, Math.max(10, rawScore));
+      const stars = score >= 85 ? 3 : (score >= 60 ? 2 : (score >= 35 ? 1 : 0));
+      const label = score >= 85 ? "Đọc rất chuẩn (3 ⭐)" : (score >= 60 ? "Khá tốt (2 ⭐)" : (score >= 35 ? "Cần luyện thêm (1 ⭐)" : "Chưa khớp (0 ⭐)"));
+      return { score, stars, label, matched, total: expWords.length };
+    }
+
+    function triggerSpeechRecognition(targetEn) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        vmem.speechText = "Trình duyệt này chưa bật nhận diện mic trực tiếp — bé hãy nghe mẫu rồi tự đọc to theo nhé!";
+        renderVmemStage();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      vmem.speechText = "🎤 Đang nghe bé đọc...";
+      renderVmemStage();
+      rec.onresult = (ev) => {
+        const heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+        const res = scoreEnglishSpeech(targetEn, heard);
+        if (res.score >= 60) {
+          vmem.stars += Math.max(1, res.stars);
+          beep("ok");
+          vmem.speechText = `✓ Điểm phát âm: <strong>${res.score}/100</strong> — ${res.label} | Bé đọc: "${heard}"`;
+        } else {
+          beep("bad");
+          vmem.speechText = `Điểm phát âm: <strong>${res.score}/100</strong> — ${res.label} | Bé đọc: "${heard}" (Từ chuẩn: "${targetEn}")`;
+        }
+        renderVmemStage();
+      };
+      rec.onerror = () => {
+        vmem.speechText = "Chưa thu được âm thanh từ mic — bé hãy bấm Nghe phát âm và đọc to lại nhé.";
+        renderVmemStage();
+      };
+      rec.start();
+    }
+
+    function renderVmemStage() {
+      const words = getTopicVocab(curEngTopic);
+      const cur = words[vmem.idx] || words[0];
+      document.getElementById("vmem-progress").textContent = `Từ: ${vmem.idx + 1}/${words.length}`;
+      document.getElementById("vmem-stars").textContent = vmem.stars;
+
+      const body = document.getElementById("vmem-stage-body");
+      if (vmem.mode === "read") {
+        body.innerHTML = `
+          <div class="mem-stage">
+            <div style="font-size:1.5rem; font-weight:900; color:var(--brand-dark);">${cur.en}</div>
+            <div style="font-size:1rem; font-weight:700; color:var(--success); margin:6px 0 14px;">${cur.vi}</div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(cur.en)})'>🔊 Nghe phát âm</button>
+              <button class="btn btn-danger btn-sm" onclick='triggerSpeechRecognition(${JSON.stringify(cur.en)})'>🎤 Đọc thử với mic</button>
+            </div>
+            ${vmem.speechText ? `<div style="margin-top:12px; font-weight:700; font-size:0.88rem;">${vmem.speechText}</div>` : ""}
+          </div>
+        `;
+      } else if (vmem.mode === "essay") {
+        const hintMask = cur.en.split("").map(ch => ch === " " ? " " : "_").join(" ");
+        body.innerHTML = `
+          <div class="mem-stage">
+            <div style="margin-bottom:10px;">
+              <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(cur.en)})'>🔊 Nghe phát âm</button>
+            </div>
+            <div style="font-size:1rem; font-weight:800; color:var(--success);">Nghĩa tiếng Việt: "${cur.vi}"</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin:6px 0 12px;">Gợi ý chữ cái: <code>${hintMask}</code></div>
+            <input type="text" id="vmem-essay-input" style="width:100%; max-width:340px; padding:10px 14px; border:2px solid var(--brand); border-radius:12px; font-size:1rem; font-weight:700; text-align:center;" placeholder="Gõ từ tiếng Anh vào đây" />
+            <div style="display:flex; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap;">
+              <button class="btn btn-success btn-sm" onclick='checkVmemEssay(${JSON.stringify(cur.en)})'>✓ Kiểm tra từ này</button>
+              <button class="btn btn-outline btn-sm" onclick='showVmemEssayHint(${JSON.stringify(cur.en)})'>💡 Gợi ý chữ đầu</button>
+            </div>
+            ${vmem.essayResult ? `<div style="margin-top:12px; font-weight:800; font-size:0.9rem;">${vmem.essayResult}</div>` : ""}
+          </div>
+        `;
+      } else if (vmem.mode === "order") {
+        const usedIds = new Set(vmem.slots.map(s => s.id));
+        body.innerHTML = `
+          <div class="mem-stage">
+            <div style="margin-bottom:8px;">
+              <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(cur.en)})'>🔊 Nghe phát âm</button>
+            </div>
+            <div style="font-size:1rem; font-weight:800; color:var(--success); margin-bottom:10px;">Nghĩa tiếng Việt: "${cur.vi}"</div>
+            <div style="min-height:48px; padding:8px; border-radius:12px; background:#fff; border:1.5px dashed #94a3b8; margin-bottom:12px;">
+              ${vmem.slots.length === 0
+                ? `<span style="color:var(--muted); font-size:0.85rem;">Chạm vào từng ô bên dưới để ghép từ...</span>`
+                : vmem.slots.map((s, idx) => `<button class="slot-tile" onclick="removeVmemSlot(${idx})">${s.ch}</button>`).join("")}
+            </div>
+            <div>
+              ${vmem.pool.map(p => `<button class="letter-tile ${usedIds.has(p.id) ? "used" : ""}" onclick="pickVmemTile(${p.id})">${p.ch}</button>`).join("")}
+            </div>
+            <div style="display:flex; justify-content:center; gap:8px; margin-top:14px;">
+              <button class="btn btn-success btn-sm" onclick='checkVmemOrder(${JSON.stringify(cur.en)})'>✓ Kiểm tra kết quả</button>
+              <button class="btn btn-outline btn-sm" onclick="initVmemForCurrentWord()">↺ Làm lại</button>
+            </div>
+            ${vmem.essayResult ? `<div style="margin-top:10px; font-weight:800; font-size:0.9rem;">${vmem.essayResult}</div>` : ""}
+          </div>
+        `;
+      } else if (vmem.mode === "quiz") {
+        body.innerHTML = `
+          <div class="mem-stage">
+            <div style="font-size:1.45rem; font-weight:900; color:var(--brand-dark);">${cur.en}</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin:4px 0 10px;">(Chọn 1 nghĩa tiếng Việt đúng)</div>
+            <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(cur.en)})'>🔊 Nghe phát âm</button>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-top:14px;">
+              ${vmem.quizChoices.map(opt => {
+                let extra = "";
+                if (vmem.quizAnswered !== null) {
+                  if (opt === cur.vi) extra = "border-color:#16a34a;background:#dcfce7;color:#14532d;";
+                  else if (opt === vmem.quizAnswered) extra = "border-color:#dc2626;background:#fee2e2;color:#7f1d1d;";
+                }
+                return `<button class="btn btn-outline btn-sm" style="white-space:normal; ${extra}" onclick='pickVmemQuiz(${JSON.stringify(opt)}, ${JSON.stringify(cur.vi)})'>${opt}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (vmem.mode === "flash") {
+        body.innerHTML = `
+          <div class="mem-stage flashcard-box" onclick="vmem.flipped = !vmem.flipped; beep('click'); renderVmemStage();">
+            <div style="font-size:1.55rem; font-weight:900; color:var(--brand-dark);">${vmem.flipped ? cur.vi : cur.en}</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:8px;">${vmem.flipped ? `Tiếng Anh: ${cur.en} (Chạm để xem lại mặt trước)` : "(Chạm vào thẻ để lật xem nghĩa)"}</div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:8px;">
+            <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(cur.en)})'>🔊 Nghe phát âm</button>
+            <button class="btn btn-success btn-sm" onclick="vmem.stars++; beep('ok'); nextVmemWord();">⭐ Đã nhớ từ này</button>
+          </div>
+        `;
+      }
+    }
+
+    function showVmemEssayHint(targetEn) {
+      const inp = document.getElementById("vmem-essay-input");
+      if (inp) {
+        inp.value = targetEn.charAt(0);
+        inp.focus();
+      }
+    }
+
+    function checkVmemEssay(targetEn) {
+      const inp = document.getElementById("vmem-essay-input");
+      const val = (inp ? inp.value : "").trim().toLowerCase();
+      if (val === targetEn.toLowerCase()) {
+        vmem.stars++;
+        beep("ok");
+        vmem.essayResult = `✓ Chính xác! "${targetEn}"`;
+      } else {
+        beep("bad");
+        vmem.essayResult = `✕ Chưa đúng. Đáp án là: "${targetEn}"`;
+      }
+      renderVmemStage();
+    }
+
+    function pickVmemTile(tileId) {
+      const found = vmem.pool.find(p => p.id === tileId);
+      if (!found) return;
+      beep("click");
+      vmem.slots.push(found);
+      renderVmemStage();
+    }
+
+    function removeVmemSlot(slotIdx) {
+      beep("click");
+      vmem.slots.splice(slotIdx, 1);
+      renderVmemStage();
+    }
+
+    function checkVmemOrder(targetEn) {
+      const joiner = targetEn.includes(" ") ? " " : "";
+      const built = vmem.slots.map(s => s.ch).join(joiner).trim().toLowerCase();
+      if (built === targetEn.trim().toLowerCase()) {
+        vmem.stars++;
+        beep("ok");
+        vmem.essayResult = `✓ Ghép đúng rồi! "${targetEn}"`;
+      } else {
+        beep("bad");
+        vmem.essayResult = `✕ Thử lại nhé! Từ đúng là: "${targetEn}"`;
+      }
+      renderVmemStage();
+    }
+
+    function pickVmemQuiz(chosenVi, rightVi) {
+      if (vmem.quizAnswered !== null) return;
+      vmem.quizAnswered = chosenVi;
+      if (chosenVi === rightVi) {
+        vmem.stars++;
+        beep("ok");
+      } else {
+        beep("bad");
+      }
+      renderVmemStage();
+    }
+
+    // Grammar tab logic
+    function toggleGrammarInput(forceState = null) {
+      beep("click");
+      const box = document.getElementById("gbox-input");
+      if (forceState === null) box.classList.toggle("hidden");
+      else box.classList.toggle("hidden", !forceState);
+    }
+
+    function saveGrammarInput(replaceAll) {
+      ensureEngCustomStore();
+      const raw = (document.getElementById("g-import-ta").value || "").trim();
+      if (!raw) return;
+      const parsed = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+        if (line.includes("|")) {
+          const [p, n] = line.split("|");
+          return { pattern: p.trim(), note: (n || "").trim() };
+        }
+        return { pattern: line, note: "Mẫu ngữ pháp trọng tâm của bài." };
+      });
+      const prev = replaceAll ? [] : getTopicGrammar(curEngTopic);
+      state.engGrammarCustom[curEngTopic] = [...prev, ...parsed];
+      saveState();
+      renderEngCounts();
+      renderGrammarList();
+      document.getElementById("g-import-ta").value = "";
+      toggleGrammarInput(false);
+      beep("ok");
+    }
+
+    function resetTopicGrammar() {
+      ensureEngCustomStore();
+      delete state.engGrammarCustom[curEngTopic];
+      saveState();
+      beep("click");
+      renderEngCounts();
+      renderGrammarList();
+    }
+
+    function renderGrammarList() {
+      const items = getTopicGrammar(curEngTopic);
+      const box = document.getElementById("eng-grammar-list");
+      if (items.length === 0) {
+        box.innerHTML = `<div class="note-card"><p>Chưa có ngữ pháp cho bài này. Hãy bấm <strong>Nhập ngữ pháp</strong> để dán nội dung.</p></div>`;
+        return;
+      }
+      box.innerHTML = items.map(g => `
+        <div class="grammar-item">
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:10px; flex-wrap:wrap;">
+            <div style="font-size:1.02rem; font-weight:800; color:var(--brand-dark);">${g.pattern}</div>
+            <button class="btn btn-outline btn-sm" onclick='speakEnPhrase(${JSON.stringify(g.pattern)})'>🔊 Nghe mẫu</button>
+          </div>
+          ${g.note ? `<div style="font-size:0.88rem; color:var(--muted); margin-top:6px;">${g.note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    // Conversation tab logic (Multi-conversation store + Auto-listen & Auto-advance roleplay)
+    let activeRoleplay = {
+      running: false,
+      turns: [],
+      idx: 0,
+      myRole: "",
+      log: {},
+      rec: null,
+      advanceTimer: null
+    };
+
+    function syncConversationDropdown() {
+      const { list, idx } = getCurrentConversationObj();
+      const sel = document.getElementById("conv-list-select");
+      if (!sel) return;
+      sel.innerHTML = list.map((c, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>${c.title || ("Cuộc trò chuyện " + (i + 1))} (${(c.turns || []).length} câu)</option>`).join("");
+      const delBtn = document.getElementById("btn-del-conv");
+      if (delBtn) delBtn.disabled = list.length <= 1;
+    }
+
+    function onSelectConversationItem() {
+      stopRoleplaySession();
+      ensureEngCustomStore();
+      const sel = document.getElementById("conv-list-select");
+      state.engActiveConvIdx[curEngTopic] = Number(sel?.value || 0);
+      saveState();
+      beep("click");
+      populateConvRoles();
+      renderConvList();
+    }
+
+    function deleteCurrentConversationItem() {
+      stopRoleplaySession();
+      ensureEngCustomStore();
+      const { list, idx } = getCurrentConversationObj();
+      if (list.length <= 1) return;
+      const target = list[idx];
+      if (!confirm(`Xóa "${target.title || "Cuộc trò chuyện " + (idx + 1)}"?`)) return;
+      const nextList = list.filter((_, i) => i !== idx);
+      state.engConvStore[curEngTopic] = nextList;
+      state.engActiveConvIdx[curEngTopic] = Math.max(0, Math.min(idx, nextList.length - 1));
+      saveState();
+      beep("click");
+      renderEngCounts();
+      syncConversationDropdown();
+      populateConvRoles();
+      renderConvList();
+    }
+
+    function toggleConvInput(forceState = null) {
+      beep("click");
+      const box = document.getElementById("cbox-input");
+      const willOpen = forceState === null ? box.classList.contains("hidden") : Boolean(forceState);
+      box.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        const { list } = getCurrentConversationObj();
+        const titleInp = document.getElementById("c-title-inp");
+        if (titleInp) titleInp.value = `Cuộc trò chuyện ${list.length + 1}`;
+        const modeSel = document.getElementById("c-save-mode");
+        if (modeSel) modeSel.value = "new";
+      }
+    }
+
+    function saveConvInput() {
+      ensureEngCustomStore();
+      const raw = (document.getElementById("c-import-ta").value || "").trim();
+      if (!raw) {
+        alert("Vui lòng dán hoặc nhập kịch bản cuộc trò chuyện trước khi lưu.");
+        return;
+      }
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+        const idx = line.indexOf(":");
+        if (idx > 0) {
+          return { speaker: line.slice(0, idx).trim(), text: line.slice(idx + 1).trim() };
+        }
+        return { speaker: "Speaker", text: line };
+      }).filter(x => x.text);
+
+      if (lines.length === 0) return;
+
+      const curList = getTopicConversations(curEngTopic).map(c => ({
+        id: c.id || ("conv_" + Math.random().toString(36).slice(2, 7)),
+        title: c.title,
+        turns: c.turns
+      }));
+      const saveMode = document.getElementById("c-save-mode")?.value || "new";
+      const customTitle = (document.getElementById("c-title-inp")?.value || "").trim();
+
+      if (saveMode === "update") {
+        const { idx } = getCurrentConversationObj();
+        curList[idx] = {
+          ...curList[idx],
+          title: customTitle || curList[idx].title || `Cuộc trò chuyện ${idx + 1}`,
+          turns: lines
+        };
+        state.engActiveConvIdx[curEngTopic] = idx;
+      } else {
+        const nextNum = curList.length + 1;
+        curList.push({
+          id: "conv_" + Date.now(),
+          title: customTitle || `Cuộc trò chuyện ${nextNum}`,
+          turns: lines
+        });
+        state.engActiveConvIdx[curEngTopic] = curList.length - 1;
+      }
+
+      state.engConvStore[curEngTopic] = curList;
+      saveState();
+      renderEngCounts();
+      syncConversationDropdown();
+      populateConvRoles();
+      renderConvList();
+      document.getElementById("c-import-ta").value = "";
+      toggleConvInput(false);
+      beep("ok");
+      alert(`Đã lưu thành công (hiện có ${curList.length} cuộc trò chuyện trong bài này)!`);
+    }
+
+    function resetTopicConv() {
+      stopRoleplaySession();
+      ensureEngCustomStore();
+      delete state.engConvStore[curEngTopic];
+      delete state.engConvCustom[curEngTopic];
+      state.engActiveConvIdx[curEngTopic] = 0;
+      saveState();
+      beep("click");
+      renderEngCounts();
+      syncConversationDropdown();
+      populateConvRoles();
+      renderConvList();
+    }
+
+    function populateConvRoles() {
+      syncConversationDropdown();
+      const turns = getTopicConv(curEngTopic);
+      const roles = Array.from(new Set(turns.map(t => t.speaker).filter(Boolean)));
+      const sel = document.getElementById("conv-role-select");
+      if (!sel) return;
+      const prevRole = sel.value;
+      sel.innerHTML = roles.map((r, i) => `<option value="${r}" ${(prevRole ? r === prevRole : i === 1) ? "selected" : ""}>Nhân vật: ${r}</option>`).join("");
+    }
+
+    function renderConvList(activeTurnIdx = -1, spokenMap = {}) {
+      const turns = getTopicConv(curEngTopic);
+      const myRole = document.getElementById("conv-role-select")?.value || "";
+      const box = document.getElementById("eng-conv-list");
+      box.innerHTML = turns.map((t, idx) => {
+        const isMe = myRole && t.speaker.toLowerCase() === myRole.toLowerCase();
+        const isCur = idx === activeTurnIdx;
+        const replyTxt = spokenMap[idx] || "";
+        return `
+          <div class="turn-card ${isMe ? "my-role" : ""} ${isCur ? "active-turn" : ""}">
+            <span class="speaker-pill ${isMe ? "me" : ""}">${t.speaker}${isMe ? " (Bé đóng vai)" : " (Máy)"}</span>
+            <div style="font-size:1rem; font-weight:800; margin-bottom:8px;">${t.text}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-brand btn-sm" onclick='speakEnPhrase(${JSON.stringify(t.text)})'>🔊 Nghe mẫu</button>
+              <button class="btn btn-danger btn-sm" onclick='speakSingleTurnForKid(${idx})'>🎤 Nhấn để nói</button>
+            </div>
+            <div class="speech-reply-box">${replyTxt ? `<strong>Kết quả lượt này:</strong> ${replyTxt}` : "Bé hãy nhấn mic và đọc câu này..."}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function speakSingleTurnForKid(turnIdx) {
+      const turns = getTopicConv(curEngTopic);
+      const turn = turns[turnIdx];
+      if (!turn) return;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        speakEnPhrase(turn.text);
+        renderConvList(turnIdx, { [turnIdx]: "Đã phát mẫu — bé hãy đọc to theo nhé!" });
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      renderConvList(turnIdx, { [turnIdx]: "🎤 Đang nghe bé đọc cả câu..." });
+      rec.onresult = (ev) => {
+        const heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+        const res = scoreEnglishSpeech(turn.text, heard);
+        beep(res.score >= 60 ? "ok" : "bad");
+        renderConvList(turnIdx, {
+          [turnIdx]: `Điểm câu: <strong>${res.score}/100</strong> (${res.label}) — Bé đọc: "${heard}" (Khớp ${res.matched}/${res.total} từ | Mẫu: "${turn.text}")`
+        });
+      };
+      rec.onerror = () => {
+        renderConvList(turnIdx, { [turnIdx]: "Chưa nhận được giọng nói — bé thử nhấn lại hoặc bấm Nghe mẫu nhé." });
+      };
+      rec.start();
+    }
+
+    function stopRoleplaySession() {
+      activeRoleplay.running = false;
+      if (activeRoleplay.advanceTimer) {
+        clearTimeout(activeRoleplay.advanceTimer);
+        activeRoleplay.advanceTimer = null;
+      }
+      try { window.speechSynthesis?.cancel(); } catch (e) {}
+      try { activeRoleplay.rec?.abort(); } catch (e) {}
+      activeRoleplay.rec = null;
+      const startBtn = document.getElementById("btn-start-roleplay");
+      const stopBtn = document.getElementById("btn-stop-roleplay");
+      if (startBtn) startBtn.classList.remove("hidden");
+      if (stopBtn) stopBtn.classList.add("hidden");
+    }
+
+    function startRoleplayWithMachine() {
+      stopRoleplaySession();
+      const turns = getTopicConv(curEngTopic);
+      const myRole = (document.getElementById("conv-role-select")?.value || "").toLowerCase();
+      if (turns.length === 0) return;
+
+      beep("click");
+      activeRoleplay.running = true;
+      activeRoleplay.turns = turns;
+      activeRoleplay.idx = 0;
+      activeRoleplay.myRole = myRole;
+      activeRoleplay.log = {};
+
+      document.getElementById("btn-start-roleplay")?.classList.add("hidden");
+      document.getElementById("btn-stop-roleplay")?.classList.remove("hidden");
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      function advanceAfterDelay(ms = 750) {
+        if (!activeRoleplay.running) return;
+        activeRoleplay.idx++;
+        activeRoleplay.advanceTimer = setTimeout(runTurn, ms);
+      }
+
+      function listenForKidTurn(cur) {
+        if (!activeRoleplay.running) return;
+        if (!SpeechRec) {
+          activeRoleplay.log[activeRoleplay.idx] = `Trình duyệt không hỗ trợ tự động bật mic — tự động chuyển lượt sau khi đọc mẫu "${cur.text}".`;
+          renderConvList(activeRoleplay.idx, activeRoleplay.log);
+          activeRoleplay.advanceTimer = setTimeout(() => advanceAfterDelay(400), 2200);
+          return;
+        }
+
+        const rec = new SpeechRec();
+        activeRoleplay.rec = rec;
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        activeRoleplay.log[activeRoleplay.idx] = `🎤 <strong>Mic đang tự bật — đến lượt bé đọc:</strong> "${cur.text}"`;
+        renderConvList(activeRoleplay.idx, activeRoleplay.log);
+
+        let finished = false;
+        const finishTurn = (msg, isGood = false) => {
+          if (finished || !activeRoleplay.running) return;
+          finished = true;
+          activeRoleplay.log[activeRoleplay.idx] = msg;
+          renderConvList(activeRoleplay.idx, activeRoleplay.log);
+          if (isGood) beep("ok");
+          advanceAfterDelay(850);
+        };
+
+        rec.onresult = (ev) => {
+          const heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+          const res = scoreEnglishSpeech(cur.text, heard);
+          finishTurn(
+            `Điểm câu: <strong>${res.score}/100</strong> (${res.label}) — Bé đọc: "${heard}" → Đang chuyển tới lượt Máy...`,
+            res.score >= 60
+          );
+        };
+
+        rec.onerror = () => {
+          finishTurn(`Chưa thu được giọng nói ở lượt này (Mẫu: "${cur.text}") → Đang chuyển tiếp tới lượt Máy...`, false);
+        };
+
+        rec.onend = () => {
+          if (!finished && activeRoleplay.running) {
+            finishTurn(`Đã kết thúc lượt nói của bé → Đang chuyển tiếp tới lượt Máy...`, false);
+          }
+        };
+
+        try {
+          rec.start();
+        } catch (err) {
+          finishTurn(`Không thể tự mở mic — chuyển sang lượt tiếp theo...`, false);
+        }
+      }
+
+      function runTurn() {
+        if (!activeRoleplay.running) return;
+        if (activeRoleplay.idx >= activeRoleplay.turns.length) {
+          activeRoleplay.log[activeRoleplay.turns.length - 1] =
+            (activeRoleplay.log[activeRoleplay.turns.length - 1] || "") + " • <strong>Hoàn tất đoạn đối thoại!</strong>";
+          renderConvList(-1, activeRoleplay.log);
+          stopRoleplaySession();
+          beep("finish");
+          return;
+        }
+
+        const cur = activeRoleplay.turns[activeRoleplay.idx];
+        const isMe = activeRoleplay.myRole && cur.speaker.toLowerCase() === activeRoleplay.myRole;
+        renderConvList(activeRoleplay.idx, activeRoleplay.log);
+
+        if (!isMe) {
+          activeRoleplay.log[activeRoleplay.idx] = `🔊 Máy (${cur.speaker}) đang đọc...`;
+          renderConvList(activeRoleplay.idx, activeRoleplay.log);
+
+          if ("speechSynthesis" in window) {
+            const utt = new SpeechSynthesisUtterance(cur.text);
+            utt.lang = "en-US";
+            utt.rate = 0.92;
+            let moved = false;
+            const onMachineDone = () => {
+              if (moved || !activeRoleplay.running) return;
+              moved = true;
+              activeRoleplay.log[activeRoleplay.idx] = `✓ Máy đã đọc: "${cur.text}"`;
+              renderConvList(activeRoleplay.idx, activeRoleplay.log);
+              advanceAfterDelay(450);
+            };
+            utt.onend = onMachineDone;
+            utt.onerror = onMachineDone;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utt);
+            const estMs = Math.max(1800, cur.text.length * 85 + 900);
+            activeRoleplay.advanceTimer = setTimeout(onMachineDone, estMs);
+          } else {
+            activeRoleplay.log[activeRoleplay.idx] = `Máy: "${cur.text}"`;
+            renderConvList(activeRoleplay.idx, activeRoleplay.log);
+            advanceAfterDelay(1500);
+          }
+        } else {
+          listenForKidTurn(cur);
+        }
+      }
+
+      runTurn();
+    }
+
+    // Inject "Từ vựng" button on English topic cards while keeping all other subjects clean
+    const _origRenderSubjectTopics = renderSubjectTopics;
+    renderSubjectTopics = function() {
+      _origRenderSubjectTopics();
+      if (curSubject !== "tienganh") return;
+      const cards = document.querySelectorAll("#topic-list .topic-card");
+      const sTopics = SUBJECTS.tienganh.topics.filter(t => curSemFilter === "all" || t.sem === curSemFilter);
+      cards.forEach((card, idx) => {
+        const t = sTopics[idx];
+        if (!t) return;
+        const btnRow = card.querySelector("div > div:last-child");
+        if (btnRow && !btnRow.querySelector(".btn-eng-vocab")) {
+          const vBtn = document.createElement("button");
+          vBtn.className = "btn btn-outline btn-sm btn-eng-vocab";
+          vBtn.textContent = "🔤 Từ vựng";
+          vBtn.onclick = (ev) => { ev.stopPropagation(); openEngStudio(t.id, "vocab"); };
+          btnRow.appendChild(vBtn);
+        }
+      });
+    };
 
     // Init
     loadState();
