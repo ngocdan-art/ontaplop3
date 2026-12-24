@@ -3200,10 +3200,106 @@
     }
 
     function exportBankJson() {
-      const payload = { exportedAt: new Date().toISOString(), studyNotes: getAllNotes(), questions: getAllQuestions() };
+      ensureEngCustomStore();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        studyNotes: getAllNotes(),
+        questions: getAllQuestions(),
+        engVocabCustom: state.engVocabCustom,
+        engVocabDeleted: state.engVocabDeleted,
+        engGrammarStore: state.engGrammarStore,
+        engConvStore: state.engConvStore,
+        engListeningCustom: state.engListeningCustom,
+        engWritingCustom: state.engWritingCustom
+      };
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" }));
-      a.download = "lop3-4mon-kho-cau-hoi.json"; a.click();
+      a.download = "data.json"; a.click();
+    }
+    function downloadStandaloneHtml() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" }));
+      a.download = "index.html"; a.click();
+    }
+
+    // Tự động đồng bộ tệp data.json cùng thư mục trên GitHub Pages / Web Server
+    async function syncFromGithubJson() {
+      if (location.protocol === "file:") return;
+      try {
+        const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || typeof remote !== "object") return;
+
+        ensureEngCustomStore();
+        const exQ = new Set(getAllQuestions().map(qSignature));
+        const exN = new Set(getAllNotes().map(noteSignature));
+        let changed = false;
+
+        if (Array.isArray(remote.questions)) {
+          remote.questions.forEach(item => {
+            if (!item || typeof item !== "object") return;
+            const subj = (item.subject && SUBJECTS[item.subject]) ? item.subject : "tienganh";
+            let tId = item.topic || SUBJECTS[subj].topics[0].id;
+            if (subj === "tienganh" && LEGACY_ENG_TOPIC_MAP[tId]) tId = LEGACY_ENG_TOPIC_MAP[tId];
+            const norm = {
+              subject: subj, topic: tId, sem: item.sem || "hk1",
+              level: item.level || "Thông hiểu", comp: item.comp || "",
+              q: item.q || item.question || "", opts: item.opts || item.options || [],
+              ans: Number(item.ans ?? item.answer ?? 0), exp: item.exp || item.explanation || "",
+              svgKey: item.svgKey || "", enAudio: item.enAudio || ""
+            };
+            if (norm.q && Array.isArray(norm.opts) && norm.opts.length >= 2 && !exQ.has(qSignature(norm))) {
+              exQ.add(qSignature(norm));
+              state.customQuestions.push(norm);
+              changed = true;
+            }
+          });
+        }
+
+        if (Array.isArray(remote.studyNotes)) {
+          remote.studyNotes.forEach(n => {
+            if (!n || typeof n !== "object") return;
+            const subj = (n.subject && SUBJECTS[n.subject]) ? n.subject : "tienganh";
+            let tId = n.topic || SUBJECTS[subj].topics[0].id;
+            if (subj === "tienganh" && LEGACY_ENG_TOPIC_MAP[tId]) tId = LEGACY_ENG_TOPIC_MAP[tId];
+            const norm = {
+              subject: subj, topic: tId, sem: n.sem || "hk1",
+              title: n.title || "", bullets: Array.isArray(n.bullets) ? n.bullets : [], tip: n.tip || ""
+            };
+            if (norm.title && norm.bullets.length && !exN.has(noteSignature(norm))) {
+              exN.add(noteSignature(norm));
+              state.customNotes.push(norm);
+              changed = true;
+            }
+          });
+        }
+
+        // Gộp thêm dữ liệu tùy chỉnh của Tiếng Anh nếu có trong data.json
+        ["engVocabCustom", "engVocabDeleted", "engGrammarStore", "engConvStore", "engListeningCustom", "engWritingCustom"].forEach(k => {
+          if (remote[k] && typeof remote[k] === "object") {
+            Object.keys(remote[k]).forEach(tid => {
+              const targetId = LEGACY_ENG_TOPIC_MAP[tid] || tid;
+              if (!state[k][targetId] || (Array.isArray(state[k][targetId]) && state[k][targetId].length === 0)) {
+                state[k][targetId] = remote[k][tid];
+                changed = true;
+              }
+            });
+          }
+        });
+
+        if (changed) {
+          saveState();
+          renderHub();
+          if (!document.getElementById("view-subject").classList.contains("hidden")) renderSubjectTopics();
+          if (!document.getElementById("view-eng-studio").classList.contains("hidden")) {
+            renderEngCounts();
+            switchEngStudioTab(curEngSubTab);
+          }
+        }
+      } catch (e) {
+        // Không có data.json hoặc chạy offline -> giữ nguyên dữ liệu cục bộ
+      }
     }
     function downloadStandaloneHtml() {
       const a = document.createElement("a");
@@ -3339,6 +3435,7 @@ Cấu trúc JSON bắt buộc:
     // Init
     loadState();
     renderHub();
+    syncFromGithubJson();
   </script>
 </body>
 </html>
