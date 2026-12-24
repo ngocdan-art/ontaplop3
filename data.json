@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-24T09:28:21.642Z",
+  "exportedAt": "2026-12-24T09:41:59.215Z",
   "studyNotes": [
     {
       "subject": "toan",
@@ -8735,5 +8735,2761 @@
       "ans": 0,
       "exp": "Khi không có đồ vật được hỏi, câu trả lời phủ định chuẩn là 'No, I don't.'."
     }
-  ]
+  ],
+  "engVocabCustom": {
+    "u2": [
+      {
+        "en": "how",
+        "vi": "như thế nào"
+      },
+      {
+        "en": "seven",
+        "vi": "số 7"
+      },
+      {
+        "en": "eight",
+        "vi": "số 8"
+      },
+      {
+        "en": "nine",
+        "vi": "số 9"
+      },
+      {
+        "en": "ten",
+        "vi": "số 10"
+      }
+    ],
+    "u3": [
+      {
+        "en": "Mr",
+        "vi": "thầy, ông (xưng hô dành cho nam)"
+      },
+      {
+        "en": "Ms",
+        "vi": "cô, bà (xưng hô dành cho nữ)"
+      },
+      {
+        "en": "yes",
+        "vi": "vâng, đúng rồi"
+      },
+      {
+        "en": "no",
+        "vi": "không, không phải"
+      },
+      {
+        "en": "it",
+        "vi": "nó"
+      }
+    ],
+    "u4": [
+      {
+        "en": "touch",
+        "vi": "chạm, sờ"
+      },
+      {
+        "en": "open",
+        "vi": "mở"
+      },
+      {
+        "en": "head",
+        "vi": "đầu"
+      },
+      {
+        "en": "arm",
+        "vi": "cánh tay"
+      },
+      {
+        "en": "leg",
+        "vi": "chân"
+      },
+      {
+        "en": "foot",
+        "vi": "bàn chân"
+      }
+    ],
+    "u5": [],
+    "u6": [],
+    "u7": [
+      {
+        "en": "open (your book)",
+        "vi": "mở (sách)"
+      },
+      {
+        "en": "close (your book)",
+        "vi": "đóng / gấp (sách)"
+      },
+      {
+        "en": "speak",
+        "vi": "nói"
+      }
+    ],
+    "u8": [],
+    "u9": [
+      {
+        "en": "orange",
+        "vi": "màu da cam"
+      },
+      {
+        "en": "pink",
+        "vi": "màu hồng"
+      },
+      {
+        "en": "purple",
+        "vi": "màu tím"
+      }
+    ],
+    "u10": [
+      {
+        "en": "play football",
+        "vi": "đá bóng / chơi bóng đá"
+      },
+      {
+        "en": "play basketball",
+        "vi": "chơi bóng rổ"
+      },
+      {
+        "en": "play badminton",
+        "vi": "chơi cầu lông"
+      },
+      {
+        "en": "play volleyball",
+        "vi": "chơi bóng chuyền"
+      },
+      {
+        "en": "play chess",
+        "vi": "chơi cờ"
+      },
+      {
+        "en": "play table tennis",
+        "vi": "chơi bóng bàn"
+      },
+      {
+        "en": "do word puzzles",
+        "vi": "giải ô chữ / làm trò chơi ô chữ"
+      },
+      {
+        "en": "chat (with my friends)",
+        "vi": "tán gẫu / nói chuyện"
+      }
+    ]
+  },
+  "engVocabDeleted": {},
+  "engGrammarStore": {
+    "u3": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "This is [Mary]. / That's [Mr Long].",
+            "note": "Giới thiệu người ở gần/xa."
+          },
+          {
+            "pattern": "Is this/that [Bill]? — Yes, it is. / No, it isn't.",
+            "note": "Xác nhận người quen."
+          }
+        ]
+      }
+    ],
+    "u4": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "Touch your [nose]! / Open your [mouth]!",
+            "note": "Câu mệnh lệnh về bộ phận cơ thể."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103046986",
+        "title": "Hỏi và trả lời về bộ phận cơ thể",
+        "items": [
+          {
+            "pattern": "Hỏi: What's this / that? → Đây / Kia là gì?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Trả lời: It's a / an + Bộ phận cơ thể. → Đó là ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "What's this? → It's a nose. (Đây là cái mũi.)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "What's that? → It's an ear. (Kia là cái tai.)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "What's this? → It's a hand. (Đây là bàn tay.)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ],
+    "u5": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "What's your hobby? — It's [singing]. / I like [painting].",
+            "note": "Hỏi và nói về sở thích."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103269550",
+        "title": "Hỏi và trả lời về sở thích (Dùng It's...)",
+        "items": [
+          {
+            "pattern": "Hỏi: What's your hobby? → Sở thích của bạn là gì?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Trả lời: It's + V-ing. → Đó là ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "It's swimming. → Đó là bơi lội.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "It's dancing. → Đó là nhảy múa.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "It's reading. → Đó là đọc sách.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103292811",
+        "title": "Hỏi và trả lời về sở thích (Dùng I like...)",
+        "items": [
+          {
+            "pattern": "Hỏi: What's your hobby?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Trả lời: I like + V-ing. → Tôi thích ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I like swimming. → Tôi thích bơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I like dancing. → Tôi thích nhảy.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I like reading. → Tôi thích đọc sách.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ],
+    "u6": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "Let's go to the [library]. — OK, let's go.",
+            "note": "Rủ rê đi đến phòng chức năng ở trường."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103450748",
+        "title": "Hỏi và xác nhận địa điểm ở trường",
+        "items": [
+          {
+            "pattern": "Hỏi: Is this / that + our / your + địa điểm?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Đồng ý: Yes, it is. → Đúng rồi;  Không đồng ý: No, it isn't. → Không phải.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Is this our classroom? → Đây có phải lớp học của chúng ta không?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Yes, it is. → Đúng rồi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Is that your library? → Kia có phải thư viện của bạn không?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "No, it isn't. → Không phải.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103489663",
+        "title": "Lời đề nghị, rủ cùng đi",
+        "items": [
+          {
+            "pattern": "Let's go to the + địa điểm. → Chúng ta hãy đến ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "OK, let's go. → Được, chúng ta cùng đi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Let's go to the library. → Chúng ta hãy đến thư viện.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Let's go to the playground. → Chúng ta hãy đến sân chơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Let's go to the classroom. → Chúng ta hãy đến lớp học.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ],
+    "u7": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "May I [come in / go out]? — Yes, you can. / No, you can't.",
+            "note": "Xin phép trong lớp học."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103627535",
+        "title": "Xin phép thực hiện hành động",
+        "items": [
+          {
+            "pattern": "Hỏi: May I + V...? → Em có thể ... không?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Đồng ý: Yes, you can. → Được, em có thể.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Từ chối: No, you can't. → Không, em không thể.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "May I come in? → Em có thể vào không?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Yes, you can. → Được, em có thể vào.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "May I go out? → Em có thể ra ngoài không?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "No, you can't. → Không, em không thể ra ngoài.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103666616",
+        "title": "Đưa ra lời hướng dẫn / mệnh lệnh lịch sự",
+        "items": [
+          {
+            "pattern": "Động từ + please! → Hãy ... nhé!",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Sit down, please! → Hãy ngồi xuống nhé!",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Stand up, please! → Hãy đứng lên nhé!",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Open your book, please! → Hãy mở sách nhé!",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "Be quiet, please! → Hãy giữ im lặng nhé!",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ],
+    "u8": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "Do you have a [ruler] / an [eraser]? — Yes, I do. / No, I don't.",
+            "note": "Hỏi về đồ dùng học tập."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103766858",
+        "title": "Nói về đồ dùng học tập mình có",
+        "items": [
+          {
+            "pattern": "Công thức: I have + a/an + đồ dùng học tập.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I have a pen. → Tôi có một cây bút mực.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I have a ruler. → Tôi có một cây thước.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I have an eraser. → Tôi có một cục tẩy.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I have a book. → Tôi có một quyển sách.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103849110",
+        "title": "Hỏi và xác nhận bạn có đồ dùng học tập không",
+        "items": [
+          {
+            "pattern": "Công thức: Do you have + a/an + đồ dùng? --Đồng ý: Yes, I do. → Có, tôi có.   --Không đồng ý: No, I don't. → Không, tôi không có.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "A: Do you have a pencil? (Bạn có một cây bút chì không?)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "B: Yes, I do. (Có, tôi có.)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "A: Do you have an eraser? (Bạn có cục tẩy không?)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "B: No, I don't. (Không, tôi không có.)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ],
+    "u9": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "What colour is it? — It's [blue]. / What colour are they? — They're [green].",
+            "note": "Hỏi màu sắc số ít/số nhiều."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798103995390",
+        "title": "1. Hỏi và trả lời màu sắc của một vật",
+        "items": [
+          {
+            "pattern": "Công thức: What colour is it? → Nó có màu gì? --- It's + màu sắc. → Nó có màu ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "What colour is it?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "It's red. → Nó màu đỏ.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "It's blue. → Nó màu xanh dương.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798104065991",
+        "title": "2. Hỏi và trả lời màu sắc của nhiều vật",
+        "items": [
+          {
+            "pattern": "Công thức:  What colour are they? → Chúng có màu gì?  --- They're + màu sắc. → Chúng có màu ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "What colour are they?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "They're yellow. → Chúng màu vàng.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "They're green. → Chúng màu xanh lá.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ],
+    "u10": [
+      {
+        "id": "gram_base_1",
+        "title": "Đoạn ngữ pháp 1 (Mẫu SGK)",
+        "items": [
+          {
+            "pattern": "What do you do at break time? — I play [chess].",
+            "note": "Hỏi hoạt động giờ ra chơi."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798104182804",
+        "title": "1. Nói về hoạt động của bản thân vào giờ ra chơi",
+        "items": [
+          {
+            "pattern": "Công thức:  I + hoạt động + at break time.  → Tôi ... vào giờ ra chơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I play football at break time. → Tôi chơi bóng đá vào giờ ra chơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I read books at break time. → Tôi đọc sách vào giờ ra chơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I skip rope at break time. → Tôi nhảy dây vào giờ ra chơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "I talk with friends at break time. → Tôi nói chuyện với bạn bè vào giờ ra chơi.",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      },
+      {
+        "id": "gram_1798104232174",
+        "title": "2. Hỏi và trả lời về hoạt động vào giờ ra chơi",
+        "items": [
+          {
+            "pattern": "Công thức: What do you do at break time? → Bạn làm gì vào giờ ra chơi?  -- Trả lời: I + hoạt động. → Tôi ...",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "A: What do you do at break time?",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          },
+          {
+            "pattern": "B: I play football. (Tôi chơi bóng đá.)",
+            "note": "Mẫu ngữ pháp trọng tâm của bài."
+          }
+        ]
+      }
+    ]
+  },
+  "engConvStore": {
+    "e2": [
+      {
+        "id": "conv_base_1",
+        "title": "Cuộc trò chuyện 1 (Mẫu SGK)",
+        "turns": [
+          {
+            "speaker": "Linh",
+            "text": "Hi, Lucy. This is my friend, Mary."
+          },
+          {
+            "speaker": "Lucy",
+            "text": "Hello, Mary. Nice to meet you!"
+          },
+          {
+            "speaker": "Mary",
+            "text": "Hello, Lucy. What's your hobby?"
+          },
+          {
+            "speaker": "Lucy",
+            "text": "It's singing. I like drawing, too."
+          }
+        ]
+      },
+      {
+        "id": "conv_1798074143757",
+        "title": "Unit 3 -Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Q",
+            "text": "Is this Linh?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, it is."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is that Bill?"
+          },
+          {
+            "speaker": "A",
+            "text": "No, it isn't. It's Ben."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is that Mr Long?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, it is."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is this Mary?"
+          },
+          {
+            "speaker": "A",
+            "text": "No, it isn't. It's Lucy."
+          }
+        ]
+      },
+      {
+        "id": "conv_1798074228473",
+        "title": "Unit 4-Cuộc trò chuyện 3",
+        "turns": [
+          {
+            "speaker": "Mom",
+            "text": "Let me ask! What's this?"
+          },
+          {
+            "speaker": "Kid",
+            "text": "It's a nose."
+          },
+          {
+            "speaker": "Mom",
+            "text": "What's that?"
+          },
+          {
+            "speaker": "Kid",
+            "text": "It's an ear."
+          },
+          {
+            "speaker": "Mom",
+            "text": "Touch your hair, please!"
+          },
+          {
+            "speaker": "Kid",
+            "text": "Touch my hair!"
+          },
+          {
+            "speaker": "Mom",
+            "text": "Open your mouth!"
+          },
+          {
+            "speaker": "Kid",
+            "text": "Open my mouth!"
+          }
+        ]
+      }
+    ],
+    "u2": [
+      {
+        "id": "conv_1798102501879",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Q",
+            "text": "What's your name?"
+          },
+          {
+            "speaker": "A",
+            "text": "My name's Nam."
+          },
+          {
+            "speaker": "Q",
+            "text": "What's your name?"
+          },
+          {
+            "speaker": "A",
+            "text": "My name's Mary."
+          },
+          {
+            "speaker": "Q",
+            "text": "How old are you?"
+          },
+          {
+            "speaker": "A",
+            "text": "I'm eight years old."
+          },
+          {
+            "speaker": "Q",
+            "text": "How old are you?"
+          },
+          {
+            "speaker": "A",
+            "text": "I'm seven."
+          }
+        ]
+      }
+    ],
+    "u3": [
+      {
+        "id": "conv_1798102841378",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Q",
+            "text": "Is this Linh?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, it is."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is that Bill?"
+          },
+          {
+            "speaker": "A",
+            "text": "No, it isn't. It's Ben."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is that Mr Long?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, it is."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is this Mary?"
+          },
+          {
+            "speaker": "A",
+            "text": "No, it isn't. It's Lucy."
+          }
+        ]
+      }
+    ],
+    "u4": [
+      {
+        "id": "conv_1798103099295",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Mom",
+            "text": "Let me ask! What's this?"
+          },
+          {
+            "speaker": "Kid",
+            "text": "It's a nose."
+          },
+          {
+            "speaker": "Mom",
+            "text": "What's that?"
+          },
+          {
+            "speaker": "Kid",
+            "text": "It's an ear."
+          },
+          {
+            "speaker": "Mom",
+            "text": "Touch your hair, please!"
+          },
+          {
+            "speaker": "Kid",
+            "text": "Touch my hair!"
+          },
+          {
+            "speaker": "Mom",
+            "text": "Open your mouth!"
+          },
+          {
+            "speaker": "Kid",
+            "text": "Open my mouth!"
+          }
+        ]
+      }
+    ],
+    "u5": [
+      {
+        "id": "conv_1798103341180",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Q",
+            "text": "What's your hobby?"
+          },
+          {
+            "speaker": "A",
+            "text": "It's singing."
+          },
+          {
+            "speaker": "Q",
+            "text": "What's your hobby?"
+          },
+          {
+            "speaker": "A",
+            "text": "It's swimming."
+          },
+          {
+            "speaker": "Q",
+            "text": "What's your hobby?"
+          },
+          {
+            "speaker": "A",
+            "text": "I like cooking."
+          },
+          {
+            "speaker": "Q",
+            "text": "What's your hobby?"
+          },
+          {
+            "speaker": "A",
+            "text": "I like running."
+          }
+        ]
+      }
+    ],
+    "u6": [
+      {
+        "id": "conv_1798103519092",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Q",
+            "text": "Is this our school?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, it is."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is this your classroom?"
+          },
+          {
+            "speaker": "A",
+            "text": "No, it isn't."
+          },
+          {
+            "speaker": "Q",
+            "text": "Is that our library?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, it is."
+          },
+          {
+            "speaker": "Q",
+            "text": "Let's go to the art room."
+          },
+          {
+            "speaker": "A",
+            "text": "OK, let's go."
+          },
+          {
+            "speaker": "Q",
+            "text": "Let's go to the computer room."
+          },
+          {
+            "speaker": "A",
+            "text": "OK, let's go."
+          }
+        ]
+      }
+    ],
+    "u7": [
+      {
+        "id": "conv_1798103690335",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Q",
+            "text": "Stand up, please!"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, teacher."
+          },
+          {
+            "speaker": "Q",
+            "text": "Open your book, please!"
+          },
+          {
+            "speaker": "A",
+            "text": "OK."
+          },
+          {
+            "speaker": "Q",
+            "text": "May I come in?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, you can."
+          },
+          {
+            "speaker": "Q",
+            "text": "May I go out?"
+          },
+          {
+            "speaker": "A",
+            "text": "Yes, you can."
+          },
+          {
+            "speaker": "Q",
+            "text": "May I open the book?"
+          },
+          {
+            "speaker": "A",
+            "text": "No, you can't."
+          }
+        ]
+      }
+    ],
+    "u8": [
+      {
+        "id": "conv_1798103907638",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Ben",
+            "text": "Look! I have a pen. It's nice."
+          },
+          {
+            "speaker": "Child",
+            "text": "I have a ruler, too."
+          },
+          {
+            "speaker": "Ben",
+            "text": "Do you have a notebook?"
+          },
+          {
+            "speaker": "Child",
+            "text": "Yes, I do."
+          },
+          {
+            "speaker": "Ben",
+            "text": "Do you have an eraser?"
+          },
+          {
+            "speaker": "Child",
+            "text": "No, I don't. I have a pencil case."
+          }
+        ]
+      }
+    ],
+    "u9": [
+      {
+        "id": "conv_1798104071308",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Parent",
+            "text": "Do you have an eraser?"
+          },
+          {
+            "speaker": "Child",
+            "text": "Yes, I do."
+          },
+          {
+            "speaker": "Parent",
+            "text": "What colour is it?"
+          },
+          {
+            "speaker": "Child",
+            "text": "It's blue."
+          },
+          {
+            "speaker": "Parent",
+            "text": "Do you have pencils?"
+          },
+          {
+            "speaker": "Child",
+            "text": "Yes, I do."
+          },
+          {
+            "speaker": "Parent",
+            "text": "What colour are they?"
+          },
+          {
+            "speaker": "Child",
+            "text": "They're green."
+          }
+        ]
+      }
+    ],
+    "u10": [
+      {
+        "id": "conv_1798104285362",
+        "title": "Cuộc trò chuyện 2",
+        "turns": [
+          {
+            "speaker": "Parent",
+            "text": "It's break time! What do you do at break time?"
+          },
+          {
+            "speaker": "Child",
+            "text": "I play football. What about you?"
+          },
+          {
+            "speaker": "Parent",
+            "text": "I play badminton. Do you play chess?"
+          },
+          {
+            "speaker": "Child",
+            "text": "No, I don't. I do word puzzles and chat with my friends."
+          }
+        ]
+      }
+    ]
+  },
+  "engListeningCustom": {
+    "u0": [
+      {
+        "topic": "u0",
+        "audio": "One, two, three, four, five.",
+        "q": "Bạn nhỏ đang đếm đến số mấy?",
+        "opts": [
+          "Số 4",
+          "Số 5",
+          "Số 6",
+          "Số 3"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u0",
+        "audio": "Eight, nine, ten.",
+        "q": "Số nào KHÔNG xuất hiện trong câu đếm?",
+        "opts": [
+          "Eight",
+          "Nine",
+          "Ten",
+          "Seven"
+        ],
+        "ans": 3
+      },
+      {
+        "topic": "u0",
+        "audio": "How old are you, Ben? - I'm eight years old.",
+        "q": "Bạn Ben bao nhiêu tuổi?",
+        "opts": [
+          "7 tuổi",
+          "8 tuổi",
+          "9 tuổi",
+          "10 tuổi"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u0",
+        "audio": "How do you spell your name? - B-I-L-L.",
+        "q": "Tên được đánh vần trong đoạn thoại là gì?",
+        "opts": [
+          "BILL",
+          "BEN",
+          "BAO",
+          "BART"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u0",
+        "audio": "Count the apples: one, two, three, four, five.",
+        "q": "Có bao nhiêu quả táo trong câu nghe?",
+        "opts": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u0",
+        "audio": "How old are you, Ben? - I'm eight years old.",
+        "q": "Bạn Ben bao nhiêu tuổi?",
+        "opts": [
+          "7 tuổi",
+          "8 tuổi",
+          "9 tuổi",
+          "10 tuổi"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u0",
+        "audio": "How do you spell your name? - B-I-L-L.",
+        "q": "Tên được đánh vần trong đoạn thoại là gì?",
+        "opts": [
+          "BILL",
+          "BEN",
+          "BAO",
+          "BART"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u0",
+        "audio": "Count the apples: one, two, three, four, five.",
+        "q": "Có bao nhiêu quả táo trong câu nghe?",
+        "opts": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "ans": 2
+      }
+    ],
+    "u1": [
+      {
+        "topic": "u1",
+        "audio": "Hello. I'm Mai.",
+        "q": "Bạn trong băng giới thiệu tên là gì?",
+        "opts": [
+          "Linh",
+          "Mai",
+          "Mary",
+          "Lucy"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u1",
+        "audio": "How are you? - Fine, thank you.",
+        "q": "Bạn nhỏ trả lời sức khỏe như thế nào?",
+        "opts": [
+          "Tốt, cảm ơn",
+          "Tạm biệt",
+          "Mình 8 tuổi",
+          "Tên mình là Nam"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u1",
+        "audio": "Hello, I'm Mai. - Hi, Mai. I'm Ben.",
+        "q": "Bạn Ben chào đáp lại ai?",
+        "opts": [
+          "Linh",
+          "Mai",
+          "Lucy",
+          "Hoa"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u1",
+        "audio": "How are you, Linh? - I'm fine, thank you.",
+        "q": "Sức khỏe của bạn Linh như thế nào?",
+        "opts": [
+          "Linh bị mệt",
+          "Linh thấy khỏe",
+          "Linh thấy đói",
+          "Linh không trả lời"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u1",
+        "audio": "Goodbye, Mr Long. - Bye, class.",
+        "q": "Thầy Long chào tạm biệt ai?",
+        "opts": [
+          "Tạm biệt cả lớp",
+          "Tạm biệt bạn Mai",
+          "Tạm biệt bạn Ben",
+          "Tạm biệt cô Hoa"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u1",
+        "audio": "Hello, I'm Mai. - Hi, Mai. I'm Ben.",
+        "q": "Bạn Ben chào đáp lại ai?",
+        "opts": [
+          "Linh",
+          "Mai",
+          "Lucy",
+          "Hoa"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u1",
+        "audio": "How are you, Linh? - I'm fine, thank you.",
+        "q": "Sức khỏe của bạn Linh như thế nào?",
+        "opts": [
+          "Linh bị mệt",
+          "Linh thấy khỏe",
+          "Linh thấy đói",
+          "Linh không trả lời"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u1",
+        "audio": "Goodbye, Mr Long. - Bye, class.",
+        "q": "Thầy Long chào tạm biệt ai?",
+        "opts": [
+          "Tạm biệt cả lớp",
+          "Tạm biệt bạn Mai",
+          "Tạm biệt bạn Ben",
+          "Tạm biệt cô Hoa"
+        ],
+        "ans": 0
+      }
+    ],
+    "u2": [
+      {
+        "topic": "u2",
+        "audio": "What's your name? - My name's Linh.",
+        "q": "Bạn nữ trong hội thoại tên là gì?",
+        "opts": [
+          "Mai",
+          "Linh",
+          "Bill",
+          "Ben"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u2",
+        "audio": "How old are you? - I'm eight years old.",
+        "q": "Bạn nhỏ bao nhiêu tuổi?",
+        "opts": [
+          "7 tuổi",
+          "8 tuổi",
+          "9 tuổi",
+          "10 tuổi"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u2",
+        "audio": "What's your name? - My name's Minh.",
+        "q": "Bạn nam trong đoạn thoại tên là gì?",
+        "opts": [
+          "Bill",
+          "Ben",
+          "Minh",
+          "Nam"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u2",
+        "audio": "How do you spell your name, Lucy? - L-U-C-Y.",
+        "q": "Bạn Lucy đánh vần tên như thế nào?",
+        "opts": [
+          "L-U-C-Y",
+          "L-I-N-H",
+          "M-A-I",
+          "B-I-L-L"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u2",
+        "audio": "What's your name? - My name's Minh.",
+        "q": "Bạn nam trong đoạn thoại tên là gì?",
+        "opts": [
+          "Bill",
+          "Ben",
+          "Minh",
+          "Nam"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u2",
+        "audio": "How do you spell your name, Lucy? - L-U-C-Y.",
+        "q": "Bạn Lucy đánh vần tên như thế nào?",
+        "opts": [
+          "L-U-C-Y",
+          "L-I-N-H",
+          "M-A-I",
+          "B-I-L-L"
+        ],
+        "ans": 0
+      }
+    ],
+    "u3": [
+      {
+        "topic": "u3",
+        "audio": "This is Tony.",
+        "q": "Bạn nhỏ đang giới thiệu ai?",
+        "opts": [
+          "Mr Long",
+          "Tony",
+          "Phong",
+          "Bill"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u3",
+        "audio": "Is that Ms Hoa? - Yes, it is.",
+        "q": "Người ở phía xa là ai?",
+        "opts": [
+          "Cô Hoa",
+          "Thầy Long",
+          "Bạn Mai",
+          "Bạn Linh"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u3",
+        "audio": "Is this Bill? - Yes, it is.",
+        "q": "Người ở gần được giới thiệu trong câu nghe là ai?",
+        "opts": [
+          "Ben",
+          "Bill",
+          "Minh",
+          "Mr Long"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u3",
+        "audio": "Is that Ms Hoa? - No, it isn't. It's Lucy.",
+        "q": "Người ở đằng xa trong bức ảnh là ai?",
+        "opts": [
+          "Cô Hoa",
+          "Bạn Lucy",
+          "Bạn Mai",
+          "Bạn Linh"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u3",
+        "audio": "Is this Bill? - Yes, it is.",
+        "q": "Người ở gần được giới thiệu trong câu nghe là ai?",
+        "opts": [
+          "Ben",
+          "Bill",
+          "Minh",
+          "Mr Long"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u3",
+        "audio": "Is that Ms Hoa? - No, it isn't. It's Lucy.",
+        "q": "Người ở đằng xa trong bức ảnh là ai?",
+        "opts": [
+          "Cô Hoa",
+          "Bạn Lucy",
+          "Bạn Mai",
+          "Bạn Linh"
+        ],
+        "ans": 1
+      }
+    ],
+    "u4": [
+      {
+        "topic": "u4",
+        "audio": "Touch your face.",
+        "q": "Hành động được yêu cầu trong câu là gì?",
+        "opts": [
+          "Chạm vào mũi",
+          "Chạm vào mặt",
+          "Chạm vào tai",
+          "Mở mắt"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u4",
+        "audio": "Open your mouth.",
+        "q": "Bạn nhỏ được yêu cầu làm gì?",
+        "opts": [
+          "Chạm vào tóc",
+          "Mở miệng",
+          "Nhắm mắt",
+          "Chạm vào tay"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u4",
+        "audio": "Touch your face, please.",
+        "q": "Mệnh lệnh trong đoạn nghe yêu cầu bạn nhỏ làm gì?",
+        "opts": [
+          "Chạm vào mặt",
+          "Chạm vào tóc",
+          "Chạm vào tai",
+          "Rửa tay"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u4",
+        "audio": "What are these? - They're ears.",
+        "q": "Bộ phận cơ thể được nhắc tới là gì?",
+        "opts": [
+          "Những bàn tay",
+          "Những đôi mắt",
+          "Những cái tai",
+          "Khuôn mặt"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u4",
+        "audio": "Wash your hands before eating.",
+        "q": "Hành động được nhắc đến trong đoạn nghe là gì?",
+        "opts": [
+          "Lau mặt",
+          "Rửa tay",
+          "Chải tóc",
+          "Mở miệng"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u4",
+        "audio": "Touch your face, please.",
+        "q": "Mệnh lệnh trong đoạn nghe yêu cầu bạn nhỏ làm gì?",
+        "opts": [
+          "Chạm vào mặt",
+          "Chạm vào tóc",
+          "Chạm vào tai",
+          "Rửa tay"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u4",
+        "audio": "What are these? - They're ears.",
+        "q": "Bộ phận cơ thể được nhắc tới là gì?",
+        "opts": [
+          "Những bàn tay",
+          "Những đôi mắt",
+          "Những cái tai",
+          "Khuôn mặt"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u4",
+        "audio": "Wash your hands before eating.",
+        "q": "Hành động được nhắc đến trong đoạn nghe là gì?",
+        "opts": [
+          "Lau mặt",
+          "Rửa tay",
+          "Chải tóc",
+          "Mở miệng"
+        ],
+        "ans": 1
+      }
+    ],
+    "u5": [
+      {
+        "topic": "u5",
+        "audio": "What's your hobby? - It's singing.",
+        "q": "Sở thích của bạn nhỏ là gì?",
+        "opts": [
+          "Múa",
+          "Hát",
+          "Bơi",
+          "Vẽ"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u5",
+        "audio": "I like running.",
+        "q": "Bạn nhỏ thích hoạt động nào?",
+        "opts": [
+          "Chạy bộ",
+          "Nấu ăn",
+          "Đi bộ",
+          "Bơi"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u5",
+        "audio": "What's your hobby? - It's singing.",
+        "q": "Sở thích của bạn nhỏ trong đoạn thoại là gì?",
+        "opts": [
+          "Múa",
+          "Vẽ",
+          "Hát",
+          "Bơi"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u5",
+        "audio": "I like drawing and painting.",
+        "q": "Bạn nhỏ thích hoạt động nào?",
+        "opts": [
+          "Chạy bộ và nấu ăn",
+          "Vẽ tranh và tô màu",
+          "Nấu ăn và hát",
+          "Múa và bơi"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u5",
+        "audio": "What's your hobby? - It's singing.",
+        "q": "Sở thích của bạn nhỏ trong đoạn thoại là gì?",
+        "opts": [
+          "Múa",
+          "Vẽ",
+          "Hát",
+          "Bơi"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u5",
+        "audio": "I like drawing and painting.",
+        "q": "Bạn nhỏ thích hoạt động nào?",
+        "opts": [
+          "Chạy bộ và nấu ăn",
+          "Vẽ tranh và tô màu",
+          "Nấu ăn và hát",
+          "Múa và bơi"
+        ],
+        "ans": 1
+      }
+    ],
+    "u6": [
+      {
+        "topic": "u6",
+        "audio": "Is this our school? - Yes, it is.",
+        "q": "Đây có phải là trường học của các bạn không?",
+        "opts": [
+          "Phải",
+          "Không phải",
+          "Là thư viện",
+          "Là phòng tin học"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u6",
+        "audio": "Is that the computer room? - Yes, it is.",
+        "q": "Phòng học được nhắc đến ở xa là phòng nào?",
+        "opts": [
+          "Thư viện",
+          "Phòng máy tính",
+          "Phòng mỹ thuật",
+          "Nhà thể chất"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u6",
+        "audio": "Is this our school? - Yes, it is.",
+        "q": "Câu hỏi nghe được khẳng định điều gì?",
+        "opts": [
+          "Đây là trường học của chúng mình",
+          "Đây là phòng máy tính",
+          "Đây là phòng học",
+          "Đây là thư viện"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u6",
+        "audio": "Let's go to the computer room.",
+        "q": "Các bạn nhỏ rủ nhau đi đâu?",
+        "opts": [
+          "Phòng học mỹ thuật",
+          "Phòng tin học",
+          "Thư viện",
+          "Sân trường"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u6",
+        "audio": "Is this our school? - Yes, it is.",
+        "q": "Câu hỏi nghe được khẳng định điều gì?",
+        "opts": [
+          "Đây là trường học của chúng mình",
+          "Đây là phòng máy tính",
+          "Đây là phòng học",
+          "Đây là thư viện"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u6",
+        "audio": "Let's go to the computer room.",
+        "q": "Các bạn nhỏ rủ nhau đi đâu?",
+        "opts": [
+          "Phòng học mỹ thuật",
+          "Phòng tin học",
+          "Thư viện",
+          "Sân trường"
+        ],
+        "ans": 1
+      }
+    ],
+    "u7": [
+      {
+        "topic": "u7",
+        "audio": "Open your book, please.",
+        "q": "Thầy/cô giáo yêu cầu học sinh làm gì?",
+        "opts": [
+          "Gập sách lại",
+          "Mở sách ra",
+          "Đứng dậy",
+          "Ngồi xuống"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u7",
+        "audio": "May I come in? - Yes, you can.",
+        "q": "Học sinh xin phép làm gì và thầy/cô trả lời thế nào?",
+        "opts": [
+          "Xin ra ngoài - Được phép",
+          "Xin vào lớp - Được phép",
+          "Xin ngồi xuống - Không được",
+          "Xin nói - Được phép"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u7",
+        "audio": "Open your book, please.",
+        "q": "Yêu cầu của giáo viên trong lớp là gì?",
+        "opts": [
+          "Gập sách lại",
+          "Mở sách ra",
+          "Giữ trật tự",
+          "Đứng dậy"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u7",
+        "audio": "May I come in, Mr Long? - Yes, you can.",
+        "q": "Thầy Long cho phép bạn học sinh làm gì?",
+        "opts": [
+          "Ra ngoài",
+          "Vào lớp",
+          "Nói chuyện",
+          "Mở sách"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u7",
+        "audio": "Open your book, please.",
+        "q": "Yêu cầu của giáo viên trong lớp là gì?",
+        "opts": [
+          "Gập sách lại",
+          "Mở sách ra",
+          "Giữ trật tự",
+          "Đứng dậy"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u7",
+        "audio": "May I come in, Mr Long? - Yes, you can.",
+        "q": "Thầy Long cho phép bạn học sinh làm gì?",
+        "opts": [
+          "Ra ngoài",
+          "Vào lớp",
+          "Nói chuyện",
+          "Mở sách"
+        ],
+        "ans": 1
+      }
+    ],
+    "u8": [
+      {
+        "topic": "u8",
+        "audio": "I have a new ruler.",
+        "q": "Bạn nhỏ có đồ dùng học tập nào?",
+        "opts": [
+          "Cái bút chì",
+          "Cái thước kẻ",
+          "Cái cặp sách",
+          "Cái hộp bút"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u8",
+        "audio": "Do you have a pen? - Yes, I do.",
+        "q": "Bạn nhỏ có bút mực không?",
+        "opts": [
+          "Có",
+          "Không",
+          "Có thước kẻ",
+          "Có tẩy"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u8",
+        "audio": "Do you have a ruler? - Yes, I do.",
+        "q": "Bạn nhỏ có đồ dùng học tập nào?",
+        "opts": [
+          "Cái thước kẻ",
+          "Cái bút chì",
+          "Cục tẩy",
+          "Cặp sách"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u8",
+        "audio": "Look! I have a school bag and a pencil case.",
+        "q": "Đồ dùng được nhắc tới gồm những gì?",
+        "opts": [
+          "Cặp sách và hộp bút",
+          "Sách và vở",
+          "Thước kẻ và bút chì",
+          "Bút mực và cục tẩy"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u8",
+        "audio": "Do you have a ruler? - Yes, I do.",
+        "q": "Bạn nhỏ có đồ dùng học tập nào?",
+        "opts": [
+          "Cái thước kẻ",
+          "Cái bút chì",
+          "Cục tẩy",
+          "Cặp sách"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u8",
+        "audio": "Look! I have a school bag and a pencil case.",
+        "q": "Đồ dùng được nhắc tới gồm những gì?",
+        "opts": [
+          "Cặp sách và hộp bút",
+          "Sách và vở",
+          "Thước kẻ và bút chì",
+          "Bút mực và cục tẩy"
+        ],
+        "ans": 0
+      }
+    ],
+    "u9": [
+      {
+        "topic": "u9",
+        "audio": "What colour is it? - It's red.",
+        "q": "Vật đó có màu gì?",
+        "opts": [
+          "Màu xanh dương",
+          "Màu đỏ",
+          "Màu vàng",
+          "Màu xanh lá"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u9",
+        "audio": "What colour are they? - They're yellow.",
+        "q": "Các vật đó có màu gì?",
+        "opts": [
+          "Màu đen",
+          "Màu trắng",
+          "Màu vàng",
+          "Màu cam"
+        ],
+        "ans": 2
+      },
+      {
+        "topic": "u9",
+        "audio": "What colour is your pen? - It's blue.",
+        "q": "Cây bút mực có màu gì?",
+        "opts": [
+          "Màu đỏ",
+          "Màu xanh dương",
+          "Màu xanh lá",
+          "Màu vàng"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u9",
+        "audio": "What colour are your pencils? - They're green.",
+        "q": "Những chiếc bút chì có màu gì?",
+        "opts": [
+          "Màu đen",
+          "Màu xanh lá cây",
+          "Màu nâu",
+          "Màu cam"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u9",
+        "audio": "What colour is your pen? - It's blue.",
+        "q": "Cây bút mực có màu gì?",
+        "opts": [
+          "Màu đỏ",
+          "Màu xanh dương",
+          "Màu xanh lá",
+          "Màu vàng"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u9",
+        "audio": "What colour are your pencils? - They're green.",
+        "q": "Những chiếc bút chì có màu gì?",
+        "opts": [
+          "Màu đen",
+          "Màu xanh lá cây",
+          "Màu nâu",
+          "Màu cam"
+        ],
+        "ans": 1
+      }
+    ],
+    "u10": [
+      {
+        "topic": "u10",
+        "audio": "I play football at break time.",
+        "q": "Bạn nhỏ chơi môn thể thao nào giờ ra chơi?",
+        "opts": [
+          "Bóng rổ",
+          "Bóng đá",
+          "Cờ vua",
+          "Cầu lông"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u10",
+        "audio": "What do you do at break time? - I play chess.",
+        "q": "Hoạt động giờ ra chơi của bạn nhỏ là gì?",
+        "opts": [
+          "Chơi cờ vua",
+          "Chơi cờ caro",
+          "Chơi trốn tìm",
+          "Giải đố chữ"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u10",
+        "audio": "What do you do at break time? - I play football.",
+        "q": "Bạn nhỏ chơi môn thể thao nào giờ ra ra chơi?",
+        "opts": [
+          "Bóng đá",
+          "Cầu lông",
+          "Bóng rổ",
+          "Cờ vua"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u10",
+        "audio": "Do you play chess at break time? - No, I don't. I play table tennis.",
+        "q": "Giờ ra chơi bạn nhỏ chơi môn gì?",
+        "opts": [
+          "Cờ vua",
+          "Bóng bàn",
+          "Bóng đá",
+          "Giải đố chữ"
+        ],
+        "ans": 1
+      },
+      {
+        "topic": "u10",
+        "audio": "What do you do at break time? - I play football.",
+        "q": "Bạn nhỏ chơi môn thể thao nào giờ ra ra chơi?",
+        "opts": [
+          "Bóng đá",
+          "Cầu lông",
+          "Bóng rổ",
+          "Cờ vua"
+        ],
+        "ans": 0
+      },
+      {
+        "topic": "u10",
+        "audio": "Do you play chess at break time? - No, I don't. I play table tennis.",
+        "q": "Giờ ra chơi bạn nhỏ chơi môn gì?",
+        "opts": [
+          "Cờ vua",
+          "Bóng bàn",
+          "Bóng đá",
+          "Giải đố chữ"
+        ],
+        "ans": 1
+      }
+    ]
+  },
+  "engWritingCustom": {
+    "u0": [
+      {
+        "topic": "u0",
+        "stem": "Count from one to ______. (7)",
+        "opts": [
+          "seven",
+          "six",
+          "eight",
+          "nine"
+        ],
+        "ans": 0,
+        "full": "Count from one to seven."
+      },
+      {
+        "topic": "u0",
+        "stem": "I have ______ books. (10)",
+        "opts": [
+          "ten",
+          "two",
+          "three",
+          "four"
+        ],
+        "ans": 0,
+        "full": "I have ten books."
+      },
+      {
+        "topic": "u0",
+        "stem": "How ______ are you? - I'm nine years old.",
+        "opts": [
+          "old",
+          "fine",
+          "many",
+          "name"
+        ],
+        "ans": 0,
+        "full": "How old are you? - I'm nine years old."
+      },
+      {
+        "topic": "u0",
+        "stem": "I am ______ years old.",
+        "opts": [
+          "seven",
+          "fine",
+          "hello",
+          "goodbye"
+        ],
+        "ans": 0,
+        "full": "I am seven years old."
+      },
+      {
+        "topic": "u0",
+        "stem": "How ______ are you? - I'm nine years old.",
+        "opts": [
+          "old",
+          "fine",
+          "many",
+          "name"
+        ],
+        "ans": 0,
+        "full": "How old are you? - I'm nine years old."
+      },
+      {
+        "topic": "u0",
+        "stem": "I am ______ years old.",
+        "opts": [
+          "seven",
+          "fine",
+          "hello",
+          "goodbye"
+        ],
+        "ans": 0,
+        "full": "I am seven years old."
+      }
+    ],
+    "u1": [
+      {
+        "topic": "u1",
+        "stem": "Hello, ______ name is Ben.",
+        "opts": [
+          "my",
+          "I",
+          "your",
+          "his"
+        ],
+        "ans": 0,
+        "full": "Hello, my name is Ben."
+      },
+      {
+        "topic": "u1",
+        "stem": "How ______ you? - Fine, thank you.",
+        "opts": [
+          "are",
+          "is",
+          "am",
+          "be"
+        ],
+        "ans": 0,
+        "full": "How are you? - Fine, thank you."
+      },
+      {
+        "topic": "u1",
+        "stem": "______! I'm Ben.",
+        "opts": [
+          "Hello",
+          "Fine",
+          "Thanks",
+          "Bye"
+        ],
+        "ans": 0,
+        "full": "Hello! I'm Ben."
+      },
+      {
+        "topic": "u1",
+        "stem": "How are you? - I'm fine, ______ you.",
+        "opts": [
+          "thank",
+          "thanks",
+          "think",
+          "tell"
+        ],
+        "ans": 0,
+        "full": "How are you? - I'm fine, thank you."
+      },
+      {
+        "topic": "u1",
+        "stem": "Goodbye, Mai. - ______, Ben.",
+        "opts": [
+          "Bye",
+          "Hello",
+          "Hi",
+          "Fine"
+        ],
+        "ans": 0,
+        "full": "Goodbye, Mai. - Bye, Ben."
+      },
+      {
+        "topic": "u1",
+        "stem": "______! I'm Ben.",
+        "opts": [
+          "Hello",
+          "Fine",
+          "Thanks",
+          "Bye"
+        ],
+        "ans": 0,
+        "full": "Hello! I'm Ben."
+      },
+      {
+        "topic": "u1",
+        "stem": "How are you? - I'm fine, ______ you.",
+        "opts": [
+          "thank",
+          "thanks",
+          "think",
+          "tell"
+        ],
+        "ans": 0,
+        "full": "How are you? - I'm fine, thank you."
+      },
+      {
+        "topic": "u1",
+        "stem": "Goodbye, Mai. - ______, Ben.",
+        "opts": [
+          "Bye",
+          "Hello",
+          "Hi",
+          "Fine"
+        ],
+        "ans": 0,
+        "full": "Goodbye, Mai. - Bye, Ben."
+      }
+    ],
+    "u2": [
+      {
+        "topic": "u2",
+        "stem": "What's ______ name? - My name's Mai.",
+        "opts": [
+          "your",
+          "you",
+          "my",
+          "her"
+        ],
+        "ans": 0,
+        "full": "What's your name? - My name's Mai."
+      },
+      {
+        "topic": "u2",
+        "stem": "How old are you? - I'm eight ______ old.",
+        "opts": [
+          "years",
+          "year",
+          "old",
+          "age"
+        ],
+        "ans": 0,
+        "full": "How old are you? - I'm eight years old."
+      },
+      {
+        "topic": "u2",
+        "stem": "What's ______ name? - My name's Linh.",
+        "opts": [
+          "your",
+          "you",
+          "my",
+          "he"
+        ],
+        "ans": 0,
+        "full": "What's your name? - My name's Linh."
+      },
+      {
+        "topic": "u2",
+        "stem": "How do you ______ your name? - M-A-I.",
+        "opts": [
+          "spell",
+          "speak",
+          "write",
+          "say"
+        ],
+        "ans": 0,
+        "full": "How do you spell your name? - M-A-I."
+      },
+      {
+        "topic": "u2",
+        "stem": "What's ______ name? - My name's Linh.",
+        "opts": [
+          "your",
+          "you",
+          "my",
+          "he"
+        ],
+        "ans": 0,
+        "full": "What's your name? - My name's Linh."
+      },
+      {
+        "topic": "u2",
+        "stem": "How do you ______ your name? - M-A-I.",
+        "opts": [
+          "spell",
+          "speak",
+          "write",
+          "say"
+        ],
+        "ans": 0,
+        "full": "How do you spell your name? - M-A-I."
+      }
+    ],
+    "u3": [
+      {
+        "topic": "u3",
+        "stem": "This ______ my friend, Linh.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "ans": 0,
+        "full": "This is my friend, Linh."
+      },
+      {
+        "topic": "u3",
+        "stem": "Is that Mr Long? - Yes, it ______.",
+        "opts": [
+          "is",
+          "isn't",
+          "are",
+          "am"
+        ],
+        "ans": 0,
+        "full": "Is that Mr Long? - Yes, it is."
+      },
+      {
+        "topic": "u3",
+        "stem": "This ______ my friend, Bill.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "it"
+        ],
+        "ans": 0,
+        "full": "This is my friend, Bill."
+      },
+      {
+        "topic": "u3",
+        "stem": "Is that Mr Long? - Yes, it ______.",
+        "opts": [
+          "is",
+          "isn't",
+          "are",
+          "do"
+        ],
+        "ans": 0,
+        "full": "Is that Mr Long? - Yes, it is."
+      },
+      {
+        "topic": "u3",
+        "stem": "This ______ my friend, Bill.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "it"
+        ],
+        "ans": 0,
+        "full": "This is my friend, Bill."
+      },
+      {
+        "topic": "u3",
+        "stem": "Is that Mr Long? - Yes, it ______.",
+        "opts": [
+          "is",
+          "isn't",
+          "are",
+          "do"
+        ],
+        "ans": 0,
+        "full": "Is that Mr Long? - Yes, it is."
+      }
+    ],
+    "u4": [
+      {
+        "topic": "u4",
+        "stem": "Touch ______ face, please.",
+        "opts": [
+          "your",
+          "you",
+          "my",
+          "I"
+        ],
+        "ans": 0,
+        "full": "Touch your face, please."
+      },
+      {
+        "topic": "u4",
+        "stem": "What are these? - They're ______.",
+        "opts": [
+          "eyes",
+          "eye",
+          "face",
+          "nose"
+        ],
+        "ans": 0,
+        "full": "What are these? - They're eyes."
+      },
+      {
+        "topic": "u4",
+        "stem": "Touch your ______, please.",
+        "opts": [
+          "face",
+          "open",
+          "touch",
+          "clean"
+        ],
+        "ans": 0,
+        "full": "Touch your face, please."
+      },
+      {
+        "topic": "u4",
+        "stem": "What are these? - They're ______.",
+        "opts": [
+          "hands",
+          "hand",
+          "face",
+          "nose"
+        ],
+        "ans": 0,
+        "full": "What are these? - They're hands."
+      },
+      {
+        "topic": "u4",
+        "stem": "Touch your ______, please.",
+        "opts": [
+          "face",
+          "open",
+          "touch",
+          "clean"
+        ],
+        "ans": 0,
+        "full": "Touch your face, please."
+      },
+      {
+        "topic": "u4",
+        "stem": "What are these? - They're ______.",
+        "opts": [
+          "hands",
+          "hand",
+          "face",
+          "nose"
+        ],
+        "ans": 0,
+        "full": "What are these? - They're hands."
+      }
+    ],
+    "u5": [
+      {
+        "topic": "u5",
+        "stem": "What's your hobby? - It's ______.",
+        "opts": [
+          "singing",
+          "sing",
+          "sings",
+          "sang"
+        ],
+        "ans": 0,
+        "full": "What's your hobby? - It's singing."
+      },
+      {
+        "topic": "u5",
+        "stem": "I like ______ in my free time.",
+        "opts": [
+          "swimming",
+          "swim",
+          "swims",
+          "swam"
+        ],
+        "ans": 0,
+        "full": "I like swimming in my free time."
+      },
+      {
+        "topic": "u5",
+        "stem": "What's your hobby? - It's ______.",
+        "opts": [
+          "singing",
+          "sing",
+          "song",
+          "sings"
+        ],
+        "ans": 0,
+        "full": "What's your hobby? - It's singing."
+      },
+      {
+        "topic": "u5",
+        "stem": "I ______ swimming and running.",
+        "opts": [
+          "like",
+          "likes",
+          "hobby",
+          "play"
+        ],
+        "ans": 0,
+        "full": "I like swimming and running."
+      },
+      {
+        "topic": "u5",
+        "stem": "What's your hobby? - It's ______.",
+        "opts": [
+          "singing",
+          "sing",
+          "song",
+          "sings"
+        ],
+        "ans": 0,
+        "full": "What's your hobby? - It's singing."
+      },
+      {
+        "topic": "u5",
+        "stem": "I ______ swimming and running.",
+        "opts": [
+          "like",
+          "likes",
+          "hobby",
+          "play"
+        ],
+        "ans": 0,
+        "full": "I like swimming and running."
+      }
+    ],
+    "u6": [
+      {
+        "topic": "u6",
+        "stem": "Is that the ______ room? - Yes, it is.",
+        "opts": [
+          "computer",
+          "computers",
+          "computes",
+          "computing"
+        ],
+        "ans": 0,
+        "full": "Is that the computer room? - Yes, it is."
+      },
+      {
+        "topic": "u6",
+        "stem": "Is this our ______? - Yes, it is.",
+        "opts": [
+          "school",
+          "schools",
+          "class",
+          "room"
+        ],
+        "ans": 0,
+        "full": "Is this our school? - Yes, it is."
+      },
+      {
+        "topic": "u6",
+        "stem": "Is this our ______? - Yes, it is.",
+        "opts": [
+          "school",
+          "classroom",
+          "friend",
+          "name"
+        ],
+        "ans": 0,
+        "full": "Is this our school? - Yes, it is."
+      },
+      {
+        "topic": "u6",
+        "stem": "Let's go to the ______ room.",
+        "opts": [
+          "computer",
+          "classroom",
+          "school",
+          "book"
+        ],
+        "ans": 0,
+        "full": "Let's go to the computer room."
+      },
+      {
+        "topic": "u6",
+        "stem": "Is this our ______? - Yes, it is.",
+        "opts": [
+          "school",
+          "classroom",
+          "friend",
+          "name"
+        ],
+        "ans": 0,
+        "full": "Is this our school? - Yes, it is."
+      },
+      {
+        "topic": "u6",
+        "stem": "Let's go to the ______ room.",
+        "opts": [
+          "computer",
+          "classroom",
+          "school",
+          "book"
+        ],
+        "ans": 0,
+        "full": "Let's go to the computer room."
+      }
+    ],
+    "u7": [
+      {
+        "topic": "u7",
+        "stem": "______ your book, please.",
+        "opts": [
+          "Open",
+          "Opening",
+          "Opens",
+          "Opened"
+        ],
+        "ans": 0,
+        "full": "Open your book, please."
+      },
+      {
+        "topic": "u7",
+        "stem": "May I come in? - Yes, you ______.",
+        "opts": [
+          "can",
+          "can't",
+          "do",
+          "don't"
+        ],
+        "ans": 0,
+        "full": "May I come in? - Yes, you can."
+      },
+      {
+        "topic": "u7",
+        "stem": "______ your book, please.",
+        "opts": [
+          "Open",
+          "Opening",
+          "Opens",
+          "Is"
+        ],
+        "ans": 0,
+        "full": "Open your book, please."
+      },
+      {
+        "topic": "u7",
+        "stem": "May I come in? - Yes, you ______.",
+        "opts": [
+          "can",
+          "can't",
+          "do",
+          "are"
+        ],
+        "ans": 0,
+        "full": "May I come in? - Yes, you can."
+      },
+      {
+        "topic": "u7",
+        "stem": "______ your book, please.",
+        "opts": [
+          "Open",
+          "Opening",
+          "Opens",
+          "Is"
+        ],
+        "ans": 0,
+        "full": "Open your book, please."
+      },
+      {
+        "topic": "u7",
+        "stem": "May I come in? - Yes, you ______.",
+        "opts": [
+          "can",
+          "can't",
+          "do",
+          "are"
+        ],
+        "ans": 0,
+        "full": "May I come in? - Yes, you can."
+      }
+    ],
+    "u8": [
+      {
+        "topic": "u8",
+        "stem": "I have ______ eraser on my desk.",
+        "opts": [
+          "an",
+          "a",
+          "two",
+          "some"
+        ],
+        "ans": 0,
+        "full": "I have an eraser on my desk."
+      },
+      {
+        "topic": "u8",
+        "stem": "Do you have a pen? - No, I ______.",
+        "opts": [
+          "don't",
+          "do",
+          "can't",
+          "not"
+        ],
+        "ans": 0,
+        "full": "Do you have a pen? - No, I don't."
+      },
+      {
+        "topic": "u8",
+        "stem": "Do you have a ______? - Yes, I do.",
+        "opts": [
+          "ruler",
+          "rules",
+          "ruled",
+          "ruling"
+        ],
+        "ans": 0,
+        "full": "Do you have a ruler? - Yes, I do."
+      },
+      {
+        "topic": "u8",
+        "stem": "I have a school bag and a pencil ______.",
+        "opts": [
+          "case",
+          "pen",
+          "box",
+          "bag"
+        ],
+        "ans": 0,
+        "full": "I have a school bag and a pencil case."
+      },
+      {
+        "topic": "u8",
+        "stem": "Do you have a ______? - Yes, I do.",
+        "opts": [
+          "ruler",
+          "rules",
+          "ruled",
+          "ruling"
+        ],
+        "ans": 0,
+        "full": "Do you have a ruler? - Yes, I do."
+      },
+      {
+        "topic": "u8",
+        "stem": "I have a school bag and a pencil ______.",
+        "opts": [
+          "case",
+          "pen",
+          "box",
+          "bag"
+        ],
+        "ans": 0,
+        "full": "I have a school bag and a pencil case."
+      }
+    ],
+    "u9": [
+      {
+        "topic": "u9",
+        "stem": "What colour ______ it? - It's blue.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "ans": 0,
+        "full": "What colour is it? - It's blue."
+      },
+      {
+        "topic": "u9",
+        "stem": "What colour are they? - They're ______.",
+        "opts": [
+          "yellow",
+          "a yellow",
+          "one yellow",
+          "the yellow"
+        ],
+        "ans": 0,
+        "full": "What colour are they? - They're yellow."
+      },
+      {
+        "topic": "u9",
+        "stem": "What colour ______ it? - It's red.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "do"
+        ],
+        "ans": 0,
+        "full": "What colour is it? - It's red."
+      },
+      {
+        "topic": "u9",
+        "stem": "What colour are your pens? - They're ______.",
+        "opts": [
+          "blue",
+          "pen",
+          "book",
+          "bag"
+        ],
+        "ans": 0,
+        "full": "What colour are your pens? - They're blue."
+      },
+      {
+        "topic": "u9",
+        "stem": "What colour ______ it? - It's red.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "do"
+        ],
+        "ans": 0,
+        "full": "What colour is it? - It's red."
+      },
+      {
+        "topic": "u9",
+        "stem": "What colour are your pens? - They're ______.",
+        "opts": [
+          "blue",
+          "pen",
+          "book",
+          "bag"
+        ],
+        "ans": 0,
+        "full": "What colour are your pens? - They're blue."
+      }
+    ],
+    "u10": [
+      {
+        "topic": "u10",
+        "stem": "What do you do at ______ time?",
+        "opts": [
+          "break",
+          "breaks",
+          "breaking",
+          "broke"
+        ],
+        "ans": 0,
+        "full": "What do you do at break time?"
+      },
+      {
+        "topic": "u10",
+        "stem": "I play ______ with my friends at break time.",
+        "opts": [
+          "badminton",
+          "badmintons",
+          "a badminton",
+          "the badminton"
+        ],
+        "ans": 0,
+        "full": "I play badminton with my friends at break time."
+      },
+      {
+        "topic": "u10",
+        "stem": "What do you do at break time? - I ______ badminton.",
+        "opts": [
+          "play",
+          "plays",
+          "playing",
+          "do"
+        ],
+        "ans": 0,
+        "full": "What do you do at break time? - I play badminton."
+      },
+      {
+        "topic": "u10",
+        "stem": "Do you play chess at break time? - ______, I don't.",
+        "opts": [
+          "No",
+          "Yes",
+          "Not",
+          "Never"
+        ],
+        "ans": 0,
+        "full": "Do you play chess at break time? - No, I don't."
+      },
+      {
+        "topic": "u10",
+        "stem": "What do you do at break time? - I ______ badminton.",
+        "opts": [
+          "play",
+          "plays",
+          "playing",
+          "do"
+        ],
+        "ans": 0,
+        "full": "What do you do at break time? - I play badminton."
+      },
+      {
+        "topic": "u10",
+        "stem": "Do you play chess at break time? - ______, I don't.",
+        "opts": [
+          "No",
+          "Yes",
+          "Not",
+          "Never"
+        ],
+        "ans": 0,
+        "full": "Do you play chess at break time? - No, I don't."
+      }
+    ]
+  }
 }
