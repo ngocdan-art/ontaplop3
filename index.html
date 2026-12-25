@@ -535,6 +535,7 @@
             <div class="dropdown-header">Quản lý học liệu</div>
             <button class="drop-item" onclick="closeParentMenu(); openImportModal();">📥 Nạp bài / Câu hỏi (JSON, CSV)</button>
             <button class="drop-item" onclick="closeParentMenu(); openPromptModal();">📋 Lấy Prompt tạo đề NotebookLM</button>
+            <button class="drop-item" onclick="closeParentMenu(); cleanDuplicateDataNow();">🧹 Dọn thẻ ôn &amp; câu hỏi trùng</button>
             <button class="drop-item" onclick="closeParentMenu(); openExportModal();">💾 Lưu tệp HTML / Sao lưu</button>
           </div>
         </div>
@@ -1093,8 +1094,8 @@
           </label>
         </div>
       </div>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
-        💡 <strong>Ràng buộc chống bịa dữ liệu:</strong> Câu lệnh đã khóa chặt <em>chỉ lấy nội dung trong tài liệu nguồn PDF</em>, cấm tự bịa kiến thức ngoài sách và bắt buộc dùng đúng mã <code>topic</code> (ví dụ <code>u0</code>–<code>u20</code>) để app tự động gắn đúng từng Unit.
+      <p id="pmt-helper-note" style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+        💡 <strong>Ràng buộc chống bịa dữ liệu:</strong> Câu lệnh đã khóa chặt <em>chỉ lấy nội dung trong tài liệu nguồn PDF</em>, cấm tự bịa kiến thức ngoài sách và bắt buộc dùng đúng mã <code>topic</code> để app tự động gắn đúng từng bài học.
       </p>
       <textarea class="ctrl" id="pmt-text" readonly style="min-height:220px;"></textarea>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
@@ -1483,18 +1484,73 @@
       return `${q.subject || ""}||${q.topic || ""}||${normalizeTextKey(q.q || q.question || "")}`;
     }
     function noteSignature(n) {
-      return `${n.subject || ""}||${n.topic || ""}||${normalizeTextKey(n.title || "")}`;
+      const cleanTitle = normalizeTextKey(
+        String(n.title || "")
+          .replace(/^\s*\d+[\.\)\-]\s*/, "")
+          .replace(/\([^)]*\)/g, " ")
+          .replace(/ôn tập nhanh/gi, " ")
+      );
+      return `${n.subject || ""}||${n.topic || ""}||${cleanTitle}`;
+    }
+    function noteContentScore(n) {
+      const bLen = Array.isArray(n.bullets) ? n.bullets.join(" ").length : 0;
+      const tLen = String(n.tip || "").length;
+      return bLen + tLen;
+    }
+    function noteTokens(n) {
+      const text = normalizeTextKey([n.title || "", ...(n.bullets || [])].join(" "));
+      return new Set(text.split(" ").filter(w => w.length >= 3));
+    }
+    function tokenOverlapRatio(setA, setB) {
+      if (!setA.size || !setB.size) return 0;
+      let hit = 0;
+      setA.forEach(w => { if (setB.has(w)) hit++; });
+      return hit / Math.min(setA.size, setB.size);
     }
     function dedupeNotes(list) {
-      const seen = new Set();
+      // Ưu tiên giữ thẻ có nội dung đầy đủ hơn khi bị trùng tiêu đề hoặc trùng ý chính trong cùng topic
+      const sorted = (list || []).slice().sort((a, b) => noteContentScore(b) - noteContentScore(a));
+      const seenKeys = new Set();
+      const acceptedByTopic = {};
       const out = [];
-      (list || []).forEach(n => {
+      sorted.forEach(n => {
         const key = noteSignature(n);
-        if (!key || seen.has(key)) return;
-        seen.add(key);
+        if (!key || seenKeys.has(key)) return;
+        const topicKey = `${n.subject || ""}||${n.topic || ""}`;
+        const toks = noteTokens(n);
+        const existing = acceptedByTopic[topicKey] || [];
+        const isSemanticDup = existing.some(item => tokenOverlapRatio(toks, item.toks) >= 0.62);
+        if (isSemanticDup) return;
+        seenKeys.add(key);
+        if (!acceptedByTopic[topicKey]) acceptedByTopic[topicKey] = [];
+        acceptedByTopic[topicKey].push({ toks, note: n });
         out.push(n);
       });
       return out;
+    }
+    function cleanDuplicateDataNow() {
+      const beforeN = (state.customNotes || []).length;
+      const beforeQ = (state.customQuestions || []).length;
+      const baseQSet = new Set(BASE_QUESTIONS.map(qSignature));
+      const seenQ = new Set(baseQSet);
+      state.customQuestions = (state.customQuestions || []).filter(q => {
+        const sig = qSignature(q);
+        if (!sig || seenQ.has(sig)) return false;
+        seenQ.add(sig);
+        return true;
+      });
+      // Lọc bỏ các thẻ ôn tùy chỉnh bị trùng ý với nhau hoặc với thẻ gốc
+      const mergedDeduped = dedupeNotes([...BASE_STUDY_NOTES, ...(state.customNotes || [])]);
+      const baseNKeys = new Set(BASE_STUDY_NOTES.map(noteSignature));
+      state.customNotes = mergedDeduped.filter(n => !baseNKeys.has(noteSignature(n)));
+      saveState();
+      beep("ok");
+      renderHub();
+      if (!document.getElementById("view-subject").classList.contains("hidden")) { renderSubjectTopics(); refreshExamEstimate(); }
+      if (!document.getElementById("view-study").classList.contains("hidden") && curStudyTopic) openStudyNotes(curStudyTopic);
+      const removedN = Math.max(0, beforeN - state.customNotes.length);
+      const removedQ = Math.max(0, beforeQ - state.customQuestions.length);
+      alert(`Đã dọn sạch dữ liệu trùng!\n- Thẻ ôn đã gộp/xóa: ${removedN}\n- Câu hỏi đã xóa: ${removedQ}`);
     }
 
     function getPoolKey(subjId, sem) { return `${subjId}:${sem}`; }
@@ -3232,26 +3288,34 @@
       const topicMappingLines = semTopics.map(t => `  - "${t.id}": ${t.title} (${t.sem})`).join("\n");
       const firstId = semTopics[0]?.id || "u1";
 
+      const rule1BySubj = {
+        tienganh: `CHỈ sử dụng từ vựng, mẫu câu, nhân vật, ngữ âm và kiến thức CÓ TRONG TÀI LIỆU NGUỒN (SGK/SGV ${sName} – ${semLabel}).`,
+        toan: `CHỈ sử dụng số liệu, phép tính, đơn vị đo, hình học, thuật ngữ và kiến thức CÓ TRONG TÀI LIỆU NGUỒN (SGK/SGV ${sName} – ${semLabel}).`,
+        tinhoc: `CHỈ sử dụng thuật ngữ, thao tác, thiết bị, quy tắc an toàn số và kiến thức CÓ TRONG TÀI LIỆU NGUỒN (SGK/SGV ${sName} – ${semLabel}).`,
+        congnghe: `CHỈ sử dụng tên gọi, bộ phận, quy trình, biển báo/nhãn cảnh báo, an toàn sử dụng và kiến thức CÓ TRONG TÀI LIỆU NGUỒN (SGK/SGV ${sName} – ${semLabel}).`
+      };
+      const topicHintBySubj = {
+        tienganh: "u0–u20", toan: "t1–t9", tinhoc: "i1–i7", congnghe: "c1–c5"
+      };
+      const helperEl = document.getElementById("pmt-helper-note");
+      if (helperEl) {
+        helperEl.innerHTML = `💡 <strong>Ràng buộc chống bịa dữ liệu:</strong> Câu lệnh đã khóa chặt <em>chỉ lấy nội dung trong tài liệu nguồn PDF</em>, cấm tự bịa kiến thức ngoài sách và bắt buộc dùng đúng mã <code>topic</code> (<code>${topicHintBySubj[subj] || "u0–u20"}</code>) để app tự động gắn đúng từng bài học.`;
+      }
+
       const strictRules = `QUY TẮC RÀNG BUỘC BẮT BUỘC (KHÔNG VI PHẠM):
-1. CHỈ sử dụng từ vựng, mẫu câu, nhân vật, ngữ âm và kiến thức CÓ TRONG TÀI LIỆU NGUỒN (SGK/SGV ${sName} – ${semLabel}). TUYỆT ĐỐI KHÔNG tự bịa hoặc lấy kiến thức ngoài sách.
+1. ${rule1BySubj[subj] || rule1BySubj.toan} TUYỆT ĐỐI KHÔNG tự bịa hoặc lấy kiến thức ngoài sách.
 2. Chỉ xuất DUY NHẤT 1 khối mã JSON hợp lệ (không viết lời mở đầu, không giải thích, không markdown thừa bên ngoài JSON).
 3. Trường "topic" BẮT BUỘC phải khớp chính xác 1 mã ngắn trong bảng quy ước bên dưới để hệ thống tự động nhận dạng và gắn đúng Unit/Bài học.
-4. Mọi chỉ số "ans" đánh số từ 0 đến 3 tương ứng phần tử trong mảng "opts" (4 phương án).`;
+4. Mọi chỉ số "ans" đánh số từ 0 đến 3 tương ứng phần tử trong mảng "opts" (4 phương án).
+5. Không lặp lại câu hỏi hoặc thẻ ôn trùng ý nhau; ưu tiên đa dạng hóa dạng hỏi.`;
 
       if (pack === "study_pack") {
         const lwExtraReq = (subj === "tienganh" && includeLw)
           ? `\n- Đồng thời tạo mảng "listening" (bài nghe ngắn) và "writing" (câu đục lỗ 6 dấu gạch dưới ______) cho từng Unit.`
           : "";
         const lwExtraSchema = (subj === "tienganh" && includeLw)
-          ? `,
-  "listening": [
-    { "topic": "${firstId}", "audio": "Câu thoại ngắn lấy trực tiếp từ SGK", "q": "Câu hỏi ngắn bằng tiếng Việt bám sát bài nghe", "opts": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"], "ans": 0 }
-  ],
-  "writing": [
-    { "topic": "${firstId}", "stem": "Câu hỏi/trả lời trong SGK bị đục lỗ bằng đúng 6 dấu gạch dưới: ______", "opts": ["Từ đúng", "Từ nhiễu 1", "Từ nhiễu 2", "Từ nhiễu 3"], "ans": 0, "full": "Câu hoàn chỉnh đúng theo SGK" }
-  ]`
+          ? `,\n  "listening": [\n    { "topic": "${firstId}", "audio": "Câu nghe ngắn tiếng Anh", "q": "Câu hỏi nghe?", "opts": ["A", "B", "C", "D"], "ans": 0 }\n  ],\n  "writing": [\n    { "topic": "${firstId}", "stem": "Hello, I'm ______.", "opts": ["Mai", "book", "blue", "run"], "ans": 0, "full": "Hello, I'm Mai." }\n  ]`
           : "";
-
         document.getElementById("pmt-text").value = `Bạn là giáo viên Tiểu học dạy lớp 3 theo chương trình GDPT 2018. Dựa HOÀN TOÀN vào tài liệu nguồn môn ${sName} (${semLabel}), hãy xuất bộ dữ liệu Bài học & Luyện tập dưới dạng JSON.
 
 ${strictRules}
