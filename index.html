@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập & Kiểm Tra Lớp 3 (Toán • Tiếng Anh • Tin học • Công nghệ)</title>
+  <title>Ôn Tập &amp; Kiểm Tra Lớp 3 (Toán • Tiếng Anh • Tin học • Công nghệ)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -37,7 +37,6 @@
       padding-bottom: 56px;
     }
 
-    /* Subject themes */
     body.theme-toan { --brand: #2563eb; --brand-dark: #1d4ed8; --brand-soft: #eff6ff; }
     body.theme-tienganh { --brand: #0284c7; --brand-dark: #0369a1; --brand-soft: #f0f9ff; }
     body.theme-tinhoc { --brand: #7c3aed; --brand-dark: #6d28d9; --brand-soft: #f5f3ff; }
@@ -94,7 +93,6 @@
     .h-btn:hover { background: rgba(255,255,255,0.28); }
     .h-btn.active { background: #fff; color: var(--brand-dark); }
 
-    /* Dropdown menu for Teacher/Parent tools */
     .menu-wrap { position: relative; }
     .dropdown-panel {
       position: absolute;
@@ -166,7 +164,6 @@
     .btn-outline:hover:not(:disabled) { background: var(--surface-soft); border-color: #94a3b8; }
     .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 10px; }
 
-    /* Hub 4 subjects */
     .hub-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
     .hub-hero-text { flex: 1 1 460px; }
     .hub-stats { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -192,7 +189,6 @@
     .subj-head { display: flex; justify-content: space-between; align-items: center; }
     .subj-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 25px; }
 
-    /* Filter bar */
     .filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
     .seg-group { display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 12px; gap: 4px; }
     .seg-btn {
@@ -201,7 +197,6 @@
     }
     .seg-btn.active { background: #fff; color: var(--brand-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
-    /* Subject Workspace Layout */
     .subj-layout { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 860px) { .subj-layout { grid-template-columns: 1fr; } }
 
@@ -216,7 +211,6 @@
     }
     .custom-badge { background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
 
-    /* Exam Box */
     .exam-box {
       background: linear-gradient(160deg, var(--brand-soft), #ffffff);
       border: 2px solid var(--brand); border-radius: var(--radius); padding: 20px;
@@ -230,7 +224,18 @@
     .chip-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
     .chip-btn.capped { opacity: 0.48; border-style: dashed; }
 
-    /* Study Notes */
+    .pool-status {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 700; color: #15803d;
+      background: #f0fdf4; border: 1px dashed #86efac;
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; gap: 8px;
+    }
+    .link-btn {
+      border: none; background: transparent; color: #b45309;
+      font-family: inherit; font-weight: 800; font-size: 0.8rem;
+      cursor: pointer; text-decoration: underline;
+    }
+
     .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 16px 0; }
     .note-card { background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 15px; padding: 18px; }
     .note-card h4 { color: var(--brand-dark); font-size: 1.02rem; margin-bottom: 10px; }
@@ -241,14 +246,12 @@
       padding: 10px 13px; border-radius: 11px; font-size: 0.86rem; font-weight: 600;
     }
 
-    /* Top Result Banner in Arena */
     .result-banner {
       background: linear-gradient(135deg, var(--brand-soft), #f0fdf4);
       border: 2px solid var(--brand); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
 
-    /* Quiz / Exam Arena */
     .arena-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 18px; align-items: start; }
     @media (max-width: 860px) { .arena-grid { grid-template-columns: 1fr; } }
 
@@ -290,7 +293,6 @@
     }
     .timer-badge.danger { background: var(--danger-soft); color: #991b1b; }
 
-    /* Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15,23,42,0.55);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
@@ -316,7 +318,6 @@
     table.hist-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     table.hist-tbl th, table.hist-tbl td { border-bottom: 1px solid var(--border); padding: 11px 8px; text-align: left; }
 
-    /* English Practice Studio (Từ vựng • Grammar • Conversation • Listening • Writing) */
     .eng-subtabs {
       display: flex; flex-wrap: wrap; gap: 8px;
       border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
@@ -352,7 +353,6 @@
     }
     .vocab-vi:hover { border-color: var(--border); background: var(--surface-soft); }
 
-    /* Memory Check Modal */
     .mem-subtabs {
       display: flex; flex-wrap: wrap; gap: 6px; background: #f1f5f9;
       padding: 6px; border-radius: 13px; margin-bottom: 14px;
@@ -384,7 +384,6 @@
       cursor: pointer; user-select: none;
     }
 
-    /* Grammar & Conversation Cards */
     .grammar-item {
       background: var(--surface-soft); border: 1.5px solid var(--border);
       border-left: 4px solid var(--brand); border-radius: 14px; padding: 15px 16px; margin-bottom: 12px;
@@ -410,7 +409,6 @@
       border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; color: var(--muted);
     }
 
-    /* Listening & Writing Cards */
     .lw-card {
       background: var(--surface-soft);
       border: 1.5px solid var(--border);
@@ -464,14 +462,12 @@
       color: var(--muted);
     }
 
-    /* Speaking Score Badges */
     .spk-score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
     .spk-stars { font-size: 0.95rem; font-weight: 900; color: #b45309; background: #fef3c7; padding: 2px 10px; border-radius: 999px; }
     .spk-word { display: inline-block; padding: 2px 7px; border-radius: 7px; font-weight: 800; font-size: 0.88rem; margin: 2px; }
     .spk-word.ok { background: #dcfce7; color: #166534; }
     .spk-word.miss { background: #ffedd5; color: #9a3412; border: 1px dashed #fb923c; cursor: pointer; }
 
-    /* Free Writing Box */
     .free-write-box {
       margin-top: 20px;
       background: #fff7ed;
@@ -503,7 +499,6 @@
     .fw-feedback.good { border-color: var(--success); background: #f0fdf4; }
     .fw-feedback.warn { border-color: #f59e0b; background: #fffbeb; }
 
-    /* Unit Progress Badge & Modal */
     .prog-bar-wrap { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .prog-bar-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--success)); transition: width 0.25s ease; }
     .prog-row {
@@ -608,7 +603,7 @@
             <span class="topic-tag">ĐỀ KIỂM TRA TỔNG HỢP</span>
             <h3 style="font-size: 1.15rem; font-weight: 900; margin: 8px 0 6px;">Thi thử Học kì</h3>
             <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-              Tổng hợp câu hỏi ngẫu nhiên từ các bài đã chọn có tính giờ làm bài.
+              Tổng hợp câu hỏi ngẫu nhiên từ các bài đã chọn có tính giờ làm bài. Tự động ưu tiên câu bé chưa làm!
             </p>
 
             <label class="lbl">1. Chọn phạm vi học kì:</label>
@@ -626,9 +621,14 @@
               <button class="chip-btn" data-ecnt="all" onclick="selectExamCnt('all')">Tất cả</button>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:700; margin-bottom:14px; background:#fff; padding:10px 12px; border-radius:11px; border:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:700; margin-bottom:10px; background:#fff; padding:10px 12px; border-radius:11px; border:1px solid var(--border);">
               <span>⏱️ Đề thi sẽ gồm:</span>
               <span id="exam-est-time" style="color:var(--brand-dark);">0 câu • 0 phút</span>
+            </div>
+
+            <div class="pool-status" id="exam-pool-status">
+              <span id="exam-remaining-txt">Còn 0 / 0 câu chưa làm</span>
+              <button type="button" class="link-btn" onclick="resetExamPool()">Đặt lại</button>
             </div>
 
             <button class="btn btn-brand" style="width:100%;" onclick="startExamSession()">🚀 Bắt đầu làm bài thi</button>
@@ -722,7 +722,7 @@
           <div class="vocab-grid" id="eng-vocab-grid"></div>
         </div>
 
-        <!-- SUB-PANEL 2: GRAMMAR (MULTI-SEGMENT) -->
+        <!-- SUB-PANEL 2: GRAMMAR -->
         <div id="epanel-grammar" class="hidden">
           <div class="vocab-toolbar">
             <button class="btn btn-brand btn-sm" onclick="toggleGrammarInput()">📥 Nhập ngữ pháp</button>
@@ -928,7 +928,7 @@
     </section>
   </div>
 
-  <!-- MODAL: VOCABULARY MEMORY CHECK (5 SUBTABS) -->
+  <!-- MODAL: VOCABULARY MEMORY CHECK -->
   <div class="modal-bg" id="modal-vocab-mem">
     <div class="modal-card">
       <div class="filter-bar" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
@@ -1105,7 +1105,7 @@
 
   <script>
     // =========================================================================
-    // 1. SUBJECTS & TOPICS (Tiếng Anh 3 separated into u0–u20!)
+    // 1. SUBJECTS & TOPICS
     // =========================================================================
     const SUBJECTS = {
       toan: {
@@ -1180,7 +1180,6 @@
       }
     };
 
-    // Legacy topic mapping for backward compatibility (e1–e7 -> u0–u20)
     const LEGACY_ENG_TOPIC_MAP = {
       e1: "u1", e2: "u3", e3: "u6", e4: "u8", e5: "u11", e6: "u14", e7: "u16"
     };
@@ -1215,7 +1214,7 @@
         bullets: ["1 giờ = 60 phút. Tháng 31 ngày: 1, 3, 5, 7, 8, 10, 12.", "Khả năng xảy ra: Chắc chắn – Có thể – Không thể."],
         tip: "Đếm số phút còn thiếu đến số 12 khi xem giờ kém." },
 
-      // TIẾNG ANH 3 (Separated by Unit)
+      // TIẾNG ANH 3
       { subject: "tienganh", topic: "u0", sem: "hk1", title: "Starter: Numbers 1–10 & Alphabet",
         bullets: ["Số đếm: one, two, three, four, five, six, seven, eight, nine, ten.", "Bảng chữ cái tiếng Anh gồm 26 chữ cái từ A đến Z."],
         tip: "Tập đánh vần tên của mình bằng tiếng Anh." },
@@ -1322,7 +1321,6 @@
     ];
 
     const BASE_QUESTIONS = [
-      // TOÁN 3
       { subject: "toan", topic: "t1", sem: "hk1", level: "Nhận biết", comp: "Tư duy & Lập luận",
         q: "Số 548 gồm mấy trăm, mấy chục và mấy đơn vị?",
         opts: ["5 trăm, 4 chục và 8 đơn vị", "5 trăm, 8 chục và 4 đơn vị", "4 trăm, 5 chục và 8 đơn vị", "8 trăm, 4 chục và 5 đơn vị"], ans: 0,
@@ -1346,7 +1344,6 @@
         q: "Làm tròn số 2 864 đến hàng chục ta được:",
         opts: ["2 860", "2 870", "2 900", "2 800"], ans: 0, exp: "Hàng đơn vị là 4 (< 5) nên làm tròn xuống 2 860." },
 
-      // TIẾNG ANH 3 (mapped to u0–u20)
       { subject: "tienganh", topic: "u1", sem: "hk1", level: "Nhận biết", comp: "Giao tiếp tiếng Anh", enAudio: "Hello, I'm Mai. How are you?",
         q: "Choose the best reply to 'How are you?':",
         opts: ["Fine, thank you.", "My name's Ben.", "I'm eight.", "Goodbye."], ans: 0,
@@ -1372,7 +1369,6 @@
         opts: ["swinging", "cooking", "writing", "reading"], ans: 0,
         exp: "Khỉ đánh đu là 'swinging'." },
 
-      // TIN HỌC 3
       { subject: "tinhoc", topic: "i1", sem: "hk1", level: "Nhận biết", comp: "Nhận thức Tin học",
         q: "Quá trình xử lí thông tin gồm mấy bước?",
         opts: ["3 bước: Thu nhận → Xử lí → Kết quả", "2 bước", "4 bước", "1 bước"], ans: 0,
@@ -1390,7 +1386,6 @@
         opts: ["Rename", "Delete", "Shut down", "Format"], ans: 0,
         exp: "Rename dùng để đổi tên." },
 
-      // CÔNG NGHỆ 3
       { subject: "congnghe", topic: "c1", sem: "hk1", level: "Nhận biết", comp: "Nhận thức công nghệ", svgKey: "lamp",
         q: "Đèn học thường có mấy bộ phận chính?",
         opts: ["6 bộ phận", "2 bộ phận", "3 bộ phận", "10 bộ phận"], ans: 0,
@@ -1419,7 +1414,7 @@
     };
 
     // =========================================================================
-    // 2. STATE & PERSISTENCE (WITH BACKWARD MIGRATION)
+    // 2. STATE & PERSISTENCE (WITH DEDUPE + EXAM POOL)
     // =========================================================================
     const LS_KEY = "lop3_4mon_state_v3";
     let state = {
@@ -1471,6 +1466,48 @@
       if (!state.engListeningCustom) state.engListeningCustom = {};
       if (!state.engWritingCustom) state.engWritingCustom = {};
       if (!state.unitProgress) state.unitProgress = {};
+      if (!state.seenExamSigs || typeof state.seenExamSigs !== "object") state.seenExamSigs = {};
+    }
+
+    function normalizeTextKey(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getAllNotes() { return [...BASE_STUDY_NOTES, ...(state.customNotes || [])]; }
+    function getAllQuestions() { return [...BASE_QUESTIONS, ...(state.customQuestions || [])]; }
+    function qSignature(q) {
+      return `${q.subject || ""}||${q.topic || ""}||${normalizeTextKey(q.q || q.question || "")}`;
+    }
+    function noteSignature(n) {
+      return `${n.subject || ""}||${n.topic || ""}||${normalizeTextKey(n.title || "")}`;
+    }
+    function dedupeNotes(list) {
+      const seen = new Set();
+      const out = [];
+      (list || []).forEach(n => {
+        const key = noteSignature(n);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        out.push(n);
+      });
+      return out;
+    }
+
+    function getPoolKey(subjId, sem) { return `${subjId}:${sem}`; }
+    function getSeenSet(subjId, sem) {
+      ensureEngCustomStore();
+      return new Set(Array.isArray(state.seenExamSigs[getPoolKey(subjId, sem)]) ? state.seenExamSigs[getPoolKey(subjId, sem)] : []);
+    }
+    function resetExamPool() {
+      const key = getPoolKey(curSubject, examSem);
+      if (state.seenExamSigs) delete state.seenExamSigs[key];
+      saveState();
+      beep("click");
+      refreshExamEstimate();
     }
 
     function getUnitProgress(subjId, topicId) {
@@ -1492,7 +1529,6 @@
         const tabsCnt = Math.min(5, (p.studioTabsDone || []).length);
         pct += Math.round((tabsCnt / 5) * 30);
       } else {
-        // 3 môn còn lại: nếu đã làm ôn bài nhanh thì cộng đủ phần luyện tập khi kiểm tra
         if (p.notesDone && p.bestQuizPct !== null) pct += 30;
       }
       if (p.bestQuizPct !== null) {
@@ -1545,7 +1581,6 @@
         ${p.lastQuizAt ? `<div style="font-size:0.78rem; color:var(--muted); text-align:right;">Lần kiểm tra gần nhất: ${p.lastQuizAt}</div>` : ""}`;
 
       document.getElementById("btn-reset-unit-prog").onclick = () => {
-        if (!confirm("Đặt lại toàn bộ tiến độ của bài học này?")) return;
         delete state.unitProgress[curSubject][topicId];
         saveState(); beep("click");
         openProgressModal(topicId);
@@ -1570,7 +1605,6 @@
 
     function migrateLegacyEnglishData() {
       ensureEngCustomStore();
-      // Migrate customQuestions & customNotes from e1-e7 to u1-u16
       (state.customQuestions || []).forEach(q => {
         if (q.subject === "tienganh" && LEGACY_ENG_TOPIC_MAP[q.topic]) {
           q.topic = LEGACY_ENG_TOPIC_MAP[q.topic];
@@ -1581,7 +1615,6 @@
           n.topic = LEGACY_ENG_TOPIC_MAP[n.topic];
         }
       });
-      // Migrate engGrammarCustom arrays -> engGrammarStore segments
       Object.keys(state.engGrammarCustom || {}).forEach(k => {
         const targetKey = LEGACY_ENG_TOPIC_MAP[k] || k;
         if (!state.engGrammarStore[targetKey] && Array.isArray(state.engGrammarCustom[k]) && state.engGrammarCustom[k].length > 0) {
@@ -1600,15 +1633,6 @@
     function savePrefs() {
       state.shuffle = document.getElementById("chk-shuffle").checked;
       saveState();
-    }
-
-    function getAllNotes() { return [...BASE_STUDY_NOTES, ...(state.customNotes || [])]; }
-    function getAllQuestions() { return [...BASE_QUESTIONS, ...(state.customQuestions || [])]; }
-    function qSignature(q) {
-      return `${q.subject || ""}||${(q.q || q.question || "").trim().toLowerCase()}||${JSON.stringify(q.opts || q.options || [])}`;
-    }
-    function noteSignature(n) {
-      return `${n.subject || ""}||${(n.title || "").trim().toLowerCase()}||${JSON.stringify(n.bullets || [])}`;
     }
 
     function toggleParentMenu(ev) {
@@ -1672,10 +1696,7 @@
     }
 
     function speakEnRate(phrase, rate = 0.9) {
-      if (!("speechSynthesis" in window)) {
-        alert("Trình duyệt trên máy này chưa hỗ trợ đọc tự động (TTS).");
-        return;
-      }
+      if (!("speechSynthesis" in window)) return;
       const txt = String(phrase || "").trim();
       if (!txt) return;
       try {
@@ -1687,9 +1708,7 @@
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         const enVoice = voices.find(v => /^en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
         if (enVoice) utt.voice = enVoice;
-        setTimeout(() => {
-          try { window.speechSynthesis.speak(utt); } catch (e) {}
-        }, 40);
+        setTimeout(() => { try { window.speechSynthesis.speak(utt); } catch (e) {} }, 40);
       } catch (e) {}
     }
     function speakEnPhrase(phrase) { speakEnRate(phrase, 0.9); }
@@ -1754,14 +1773,14 @@
 
     function renderHub() {
       const qs = getAllQuestions();
-      const ns = getAllNotes();
+      const ns = dedupeNotes(getAllNotes());
       document.getElementById("hub-total-q").textContent = qs.length;
       document.getElementById("hub-total-notes").textContent = ns.length;
       document.getElementById("hub-total-exams").textContent = (state.history || []).length;
 
       document.getElementById("subjects-grid").innerHTML = Object.values(SUBJECTS).map(s => {
         const qCnt = qs.filter(q => q.subject === s.id).length;
-        const nCnt = ns.filter(n => n.subject === s.id).length;
+        const nCnt = dedupeNotes(ns.filter(n => n.subject === s.id)).length;
         return `
           <div class="subj-card" data-s="${s.id}" onclick="openSubject('${s.id}')">
             <div>
@@ -1809,7 +1828,7 @@
     function renderSubjectTopics() {
       const s = SUBJECTS[curSubject];
       const allQs = getAllQuestions().filter(q => q.subject === curSubject);
-      const allNs = getAllNotes().filter(n => n.subject === curSubject);
+      const allNs = dedupeNotes(getAllNotes().filter(n => n.subject === curSubject));
       const customQIds = new Set((state.customQuestions || []).map(qSignature));
       const filteredTopics = s.topics.filter(t => curSemFilter === "all" || t.sem === curSemFilter);
 
@@ -1852,7 +1871,7 @@
     function backToSubject() { stopArenaTimer(); stopRoleplaySession(); openSubject(curSubject); }
 
     // =========================================================================
-    // 5. STUDY NOTES & QUIZ ARENA
+    // 5. STUDY NOTES & QUIZ ARENA (DEDUPED NOTES + EXAM POOL)
     // =========================================================================
     function openStudyNotes(topicId) {
       beep("click");
@@ -1860,7 +1879,7 @@
       markUnitNotesDone(curSubject, topicId);
       const s = SUBJECTS[curSubject];
       const t = s.topics.find(x => x.id === topicId);
-      const notes = getAllNotes().filter(n => n.subject === curSubject && n.topic === topicId);
+      const notes = dedupeNotes(getAllNotes().filter(n => n.subject === curSubject && n.topic === topicId));
       document.getElementById("study-title").textContent = t ? t.title : "Ôn bài nhanh";
       document.getElementById("study-sub").textContent = `${s.fullName} • Đọc kỹ ý trọng tâm rồi bấm Làm kiểm tra nhé`;
 
@@ -1917,10 +1936,7 @@
       stopArenaTimer();
       beep("click");
       const pool = getAllQuestions().filter(q => q.subject === curSubject && q.topic === topicId);
-      if (pool.length === 0) {
-        alert("Bài này chưa có câu hỏi kiểm tra. Phụ huynh/GV có thể nạp thêm từ NotebookLM nhé!");
-        return;
-      }
+      if (pool.length === 0) return;
       let list = pool.map(prepareQuestion);
       if (state.shuffle) list = shuffleList(list);
       arena = { mode: "practice", topicId, questions: list, index: 0, selected: {}, submitted: false, secLeft: 0, totalSec: 0, timer: null };
@@ -1940,19 +1956,34 @@
     function selectExamCnt(cnt) { beep("click"); examCnt = cnt; refreshExamEstimate(); }
 
     function getExamPool() {
+      const seen = new Set();
       return getAllQuestions().filter(q => {
         if (q.subject !== curSubject) return false;
-        if (examSem === "all") return true;
-        const tObj = SUBJECTS[curSubject].topics.find(t => t.id === q.topic);
-        const qSem = q.sem || (tObj ? tObj.sem : "hk1");
-        return qSem === examSem;
+        if (examSem !== "all") {
+          const tObj = SUBJECTS[curSubject].topics.find(t => t.id === q.topic);
+          const qSem = q.sem || (tObj ? tObj.sem : "hk1");
+          if (qSem !== examSem) return false;
+        }
+        const sig = qSignature(q);
+        if (seen.has(sig)) return false;
+        seen.add(sig);
+        return true;
       });
     }
 
     function refreshExamEstimate() {
       const pool = getExamPool();
       const avail = pool.length;
+      const seenSet = getSeenSet(curSubject, examSem);
+      const unused = pool.filter(q => !seenSet.has(qSignature(q)));
+
       document.getElementById("exam-avail-cnt").textContent = avail;
+      const remEl = document.getElementById("exam-remaining-txt");
+      if (remEl) {
+        remEl.textContent = avail > 0
+          ? (unused.length > 0 ? `Còn ${unused.length} / ${avail} câu chưa làm` : `Đã làm hết ${avail}/${avail} câu (bấm Đặt lại)`)
+          : "Chưa có câu hỏi";
+      }
       if (examCnt !== "all" && Number(examCnt) > avail) examCnt = "all";
       document.querySelectorAll("#exam-cnt-chips .chip-btn").forEach(b => {
         const val = b.dataset.ecnt;
@@ -1969,10 +2000,22 @@
     function startExamSession() {
       stopArenaTimer();
       const pool = getExamPool();
-      if (pool.length === 0) { alert("Chưa có câu hỏi cho phạm vi này."); return; }
-      beep("finish");
+      if (pool.length === 0) return;
+      const seenSet = getSeenSet(curSubject, examSem);
+      const unused = pool.filter(q => !seenSet.has(qSignature(q)));
+      const used = pool.filter(q => seenSet.has(qSignature(q)));
       const target = examCnt === "all" ? pool.length : Math.min(Number(examCnt), pool.length);
-      const picked = shuffleList(pool).slice(0, target);
+
+      let picked = [];
+      if (unused.length >= target) {
+        picked = shuffleList(unused).slice(0, target);
+      } else if (unused.length > 0) {
+        picked = [...shuffleList(unused), ...shuffleList(used).slice(0, target - unused.length)];
+      } else {
+        picked = shuffleList(pool).slice(0, target);
+      }
+
+      beep("finish");
       const finalList = picked.map(prepareQuestion);
       const totalSec = Math.max(10, Math.ceil(finalList.length)) * 60;
       arena = { mode: "exam", topicId: null, questions: finalList, index: 0, selected: {}, submitted: false, secLeft: totalSec, totalSec, timer: null };
@@ -2096,14 +2139,20 @@
     function submitArena(auto = false) {
       if (arena.submitted) return;
       const total = arena.questions.length;
-      if (!auto && Object.keys(arena.selected).length < total) {
-        if (!confirm(`Em còn ${total - Object.keys(arena.selected).length} câu chưa chọn đáp án. Vẫn nộp bài ngay chứ?`)) return;
-      }
       stopArenaTimer(); arena.submitted = true;
       let right = 0; arena.questions.forEach((q, idx) => { if (arena.selected[idx] === q.ans) right++; });
       const score10 = ((right / total) * 10).toFixed(1).replace(/\.0$/, "");
       const pct = total ? Math.round((right / total) * 100) : 0;
       const rank = pct >= 80 ? "🏆 Hoàn thành tốt (TT27)" : (pct >= 50 ? "🌟 Hoàn thành (TT27)" : "🌱 Cần cố gắng thêm");
+
+      if (arena.mode === "exam") {
+        ensureEngCustomStore();
+        const pKey = getPoolKey(curSubject, examSem);
+        const seenSet = new Set(Array.isArray(state.seenExamSigs[pKey]) ? state.seenExamSigs[pKey] : []);
+        arena.questions.forEach(q => seenSet.add(qSignature(q)));
+        state.seenExamSigs[pKey] = Array.from(seenSet);
+      }
+
       state.history = [{ id: Date.now(), date: new Date().toLocaleString("vi-VN"), subject: SUBJECTS[curSubject].fullName, sem: examSem.toUpperCase(), right, total, score10, rank }, ...(state.history || [])].slice(0, 50);
       saveState(); beep("finish"); if (pct >= 70) burstConfetti();
       showTopResultBanner(score10, right, total, rank);
@@ -2125,10 +2174,10 @@
           </tbody></table>`;
       showOnlyView("view-history");
     }
-    function clearHistory() { if (!confirm("Xóa toàn bộ lịch sử làm bài thi?")) return; state.history = []; saveState(); openHistoryView(); }
+    function clearHistory() { state.history = []; saveState(); openHistoryView(); }
 
     // =========================================================================
-    // 7. ENGLISH PRACTICE STUDIO (VOCAB • GRAMMAR • CONV • LISTENING • WRITING)
+    // 7. ENGLISH PRACTICE STUDIO (5 TABS)
     // =========================================================================
     const ENG3_BASE_VOCAB = {
       u0: [{ en: "one", vi: "số 1" }, { en: "two", vi: "số 2" }, { en: "three", vi: "số 3" }, { en: "four", vi: "số 4" }, { en: "five", vi: "số 5" }, { en: "six", vi: "số 6" }, { en: "seven", vi: "số 7" }, { en: "eight", vi: "số 8" }, { en: "nine", vi: "số 9" }, { en: "ten", vi: "số 10" }],
@@ -2229,6 +2278,7 @@
     let curEngTopic = "u1";
     let curEngSubTab = "vocab";
     let curFwIdx = 0;
+
     function getTopicVocab(topicId) {
       ensureEngCustomStore();
       const deletedSet = new Set(state.engVocabDeleted[topicId] || []);
@@ -2330,7 +2380,6 @@
       if (tab === "write") renderWritingList();
     }
 
-    // Vocab
     function toggleVocabBox(which) {
       beep("click");
       document.getElementById("vbox-import").classList.toggle("hidden", which !== "import");
@@ -2342,19 +2391,17 @@
       if (!raw) return;
       const currentKeys = new Set(getTopicVocab(curEngTopic).map(w => w.en.toLowerCase()));
       const list = state.engVocabCustom[curEngTopic] || [];
-      let added = 0;
       raw.split(/\r?\n/).forEach(line => {
         const clean = line.trim(); if (!clean) return;
         const parts = clean.includes(":") ? clean.split(":") : clean.split("-");
         if (parts.length >= 2) {
           const en = parts[0].trim(); const vi = parts.slice(1).join(":").trim();
-          if (en && vi && !currentKeys.has(en.toLowerCase())) { currentKeys.add(en.toLowerCase()); list.push({ en, vi }); added++; }
+          if (en && vi && !currentKeys.has(en.toLowerCase())) { currentKeys.add(en.toLowerCase()); list.push({ en, vi }); }
         }
       });
       state.engVocabCustom[curEngTopic] = list; saveState();
       renderEngCounts(); renderVocabGrid();
       document.getElementById("v-import-ta").value = ""; toggleVocabBox(null); beep("ok");
-      alert(`Đã lưu thêm ${added} từ vựng mới!`);
     }
     function saveSingleVocab() {
       ensureEngCustomStore();
@@ -2403,7 +2450,6 @@
         `).join("");
     }
 
-    // Grammar (Multi-segment)
     function syncGrammarDropdown() {
       const { list, idx } = getCurrentGrammarObj();
       const sel = document.getElementById("gram-list-select");
@@ -2420,7 +2466,6 @@
       ensureEngCustomStore();
       const { list, idx } = getCurrentGrammarObj();
       if (list.length <= 1) return;
-      if (!confirm(`Xóa "${list[idx].title || "Đoạn ngữ pháp " + (idx + 1)}"?`)) return;
       const nextList = list.filter((_, i) => i !== idx);
       state.engGrammarStore[curEngTopic] = nextList;
       state.engActiveGramIdx[curEngTopic] = Math.max(0, Math.min(idx, nextList.length - 1));
@@ -2486,7 +2531,6 @@
         `).join("");
     }
 
-    // Conversation
     let activeRoleplay = { running: false, turns: [], idx: 0, myRole: "", log: {}, rec: null, advanceTimer: null };
     function syncConversationDropdown() {
       const { list, idx } = getCurrentConversationObj();
@@ -2504,7 +2548,6 @@
       stopRoleplaySession(); ensureEngCustomStore();
       const { list, idx } = getCurrentConversationObj();
       if (list.length <= 1) return;
-      if (!confirm(`Xóa "${list[idx].title || "Cuộc trò chuyện " + (idx + 1)}"?`)) return;
       const nextList = list.filter((_, i) => i !== idx);
       state.engConvStore[curEngTopic] = nextList;
       state.engActiveConvIdx[curEngTopic] = Math.max(0, Math.min(idx, nextList.length - 1));
@@ -2577,15 +2620,12 @@
               ${spokenMap[idx] ? `<div class="speech-reply-box">${spokenMap[idx]}</div>` : ""}
             </div>`;
         }).join("");
-      if (activeTurnIdx >= 0) {
-        setTimeout(() => scrollToConvTurn(activeTurnIdx), 60);
-      }
+      if (activeTurnIdx >= 0) setTimeout(() => scrollToConvTurn(activeTurnIdx), 60);
     }
 
     function scrollToConvTurn(idx) {
       const el = document.getElementById(`conv-turn-${idx}`);
-      if (!el) return;
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function stopRoleplaySession() {
@@ -2593,12 +2633,7 @@
       if (activeRoleplay.advanceTimer) { clearTimeout(activeRoleplay.advanceTimer); activeRoleplay.advanceTimer = null; }
       try { window.speechSynthesis?.cancel(); } catch (e) {}
       if (activeRoleplay.rec) {
-        try {
-          activeRoleplay.rec.onresult = null;
-          activeRoleplay.rec.onerror = null;
-          activeRoleplay.rec.onend = null;
-          activeRoleplay.rec.abort();
-        } catch (e) {}
+        try { activeRoleplay.rec.onresult = null; activeRoleplay.rec.onerror = null; activeRoleplay.rec.onend = null; activeRoleplay.rec.abort(); } catch (e) {}
         activeRoleplay.rec = null;
       }
       document.getElementById("btn-start-roleplay")?.classList.remove("hidden");
@@ -2615,7 +2650,6 @@
       activeRoleplay.myRole = (document.getElementById("conv-role-select")?.value || "").toLowerCase();
       activeRoleplay.log = {};
       document.getElementById("btn-start-roleplay")?.classList.add("hidden");
-      document.getElementById("btn-stop-roleplay")?.classList.add("hidden");
       document.getElementById("btn-stop-roleplay")?.classList.remove("hidden");
       runCurrentRoleplayTurn();
     }
@@ -2624,31 +2658,17 @@
       if (!activeRoleplay.running) return;
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        activeRoleplay.log[i] = `
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span>🎤 <strong>Đến lượt bé đọc!</strong> (Trình duyệt chưa hỗ trợ mic tự động)</span>
-            <button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button>
-          </div>`;
+        activeRoleplay.log[i] = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><span>🎤 <strong>Đến lượt bé đọc!</strong> (Trình duyệt chưa hỗ trợ mic tự động)</span><button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button></div>`;
         renderConvList(i, activeRoleplay.log);
         return;
       }
-
-      if (activeRoleplay.rec) {
-        try { activeRoleplay.rec.abort(); } catch (e) {}
-        activeRoleplay.rec = null;
-      }
-
+      if (activeRoleplay.rec) { try { activeRoleplay.rec.abort(); } catch (e) {} activeRoleplay.rec = null; }
       const rec = new SR();
       activeRoleplay.rec = rec;
       rec.lang = "en-US";
       rec.interimResults = false;
       rec.maxAlternatives = 1;
-
-      activeRoleplay.log[i] = `
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-          <span>🎙️ <strong>Đang thu âm...</strong> Bé hãy đọc to câu tiếng Anh nhé!</span>
-          <button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button>
-        </div>`;
+      activeRoleplay.log[i] = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><span>🎙️ <strong>Đang thu âm...</strong> Bé hãy đọc to câu tiếng Anh nhé!</span><button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button></div>`;
       renderConvList(i, activeRoleplay.log);
 
       rec.onresult = (ev) => {
@@ -2664,9 +2684,7 @@
           const p = getUnitProgress("tienganh", curEngTopic);
           p.speakingStars = (p.speakingStars || 0) + 1;
           saveState();
-        } else {
-          beep(score.pct >= 50 ? "click" : "bad");
-        }
+        } else beep(score.pct >= 50 ? "click" : "bad");
         if (autoNext && score.pct >= 60) {
           activeRoleplay.advanceTimer = setTimeout(() => {
             if (!activeRoleplay.running) return;
@@ -2682,38 +2700,18 @@
         const reason = (ev.error === "not-allowed" || ev.error === "service-not-allowed")
           ? "Mic bị chặn quyền (hãy mở qua HTTPS / GitHub Pages hoặc cấp quyền mic)."
           : "Chưa nghe rõ giọng — bé thử bấm Thu âm lại nhé.";
-        activeRoleplay.log[i] = `
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span>⚠️ ${reason}</span>
-            <button class="btn btn-warning btn-sm" onclick="startKidTurnRecording(${i}, ${JSON.stringify(expectedText)})">🎤 Thu âm lại</button>
-            <button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button>
-          </div>`;
+        activeRoleplay.log[i] = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><span>⚠️ ${reason}</span><button class="btn btn-warning btn-sm" onclick="startKidTurnRecording(${i}, ${JSON.stringify(expectedText)})">🎤 Thu âm lại</button><button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button></div>`;
         renderConvList(i, activeRoleplay.log);
       };
-
-      rec.onend = () => {
-        if (activeRoleplay.rec === rec) activeRoleplay.rec = null;
-      };
-
-      try {
-        rec.start();
-      } catch (e) {
-        activeRoleplay.log[i] = `
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span>⚠️ Không thể tự bật mic trên trình duyệt này.</span>
-            <button class="btn btn-warning btn-sm" onclick="startKidTurnRecording(${i}, ${JSON.stringify(expectedText)})">🎤 Thu âm lại</button>
-            <button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button>
-          </div>`;
+      rec.onend = () => { if (activeRoleplay.rec === rec) activeRoleplay.rec = null; };
+      try { rec.start(); } catch (e) {
+        activeRoleplay.log[i] = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><span>⚠️ Không thể tự bật mic trên trình duyệt này.</span><button class="btn btn-warning btn-sm" onclick="startKidTurnRecording(${i}, ${JSON.stringify(expectedText)})">🎤 Thu âm lại</button><button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Bé đã đọc xong → Tiếp tục</button></div>`;
         renderConvList(i, activeRoleplay.log);
       }
     }
 
     function normalizeEnWords(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9'\s]/g, " ")
-        .split(/\s+/)
-        .filter(Boolean);
+      return String(str || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
     }
 
     function scoreSpokenSentence(expected, heard) {
@@ -2729,39 +2727,20 @@
       }).join("");
       const pct = expWords.length ? Math.round((matched / expWords.length) * 100) : 100;
       const stars = pct >= 80 ? "⭐⭐⭐" : (pct >= 50 ? "⭐⭐" : "⭐");
-      const msg = pct >= 80
-        ? "Đọc rất tốt!"
-        : (pct >= 50 ? "Khá tốt! Bé thử bấm vào từ màu cam để nghe lại nhé." : "Chưa nghe rõ, bé bấm nghe mẫu rồi đọc lại nhé.");
-      const html = `
-        <div class="spk-score-row">
-          <span class="spk-stars">${stars} ${pct}%</span>
-          <strong>${msg}</strong>
-        </div>
-        <div style="margin:4px 0 6px;">${wordHtml}</div>
-        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Máy nghe được: <em>"${heard || "(trống)"}"</em></div>
-        ${pct < 80 ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-warning btn-sm" onclick='startKidTurnRecording(activeRoleplay.idx, ${JSON.stringify(expected)})'>🎤 Đọc lại</button>
-          <button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Tiếp tục →</button>
-        </div>` : ""}`;
+      const msg = pct >= 80 ? "Đọc rất tốt!" : (pct >= 50 ? "Khá tốt! Bé thử bấm vào từ màu cam để nghe lại nhé." : "Chưa nghe rõ, bé bấm nghe mẫu rồi đọc lại nhé.");
+      const html = `<div class="spk-score-row"><span class="spk-stars">${stars} ${pct}%</span><strong>${msg}</strong></div><div style="margin:4px 0 6px;">${wordHtml}</div><div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Máy nghe được: <em>"${heard || "(trống)"}"</em></div>${pct < 80 ? `<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-warning btn-sm" onclick='startKidTurnRecording(activeRoleplay.idx, ${JSON.stringify(expected)})'>🎤 Đọc lại</button><button class="btn btn-success btn-sm" onclick="finishKidTurnAndNext()">✓ Tiếp tục →</button></div>` : ""}`;
       return { pct, matched, total: expWords.length, html };
     }
 
     function runCurrentRoleplayTurn() {
       if (!activeRoleplay.running) return;
       const turns = activeRoleplay.turns || [];
-      if (activeRoleplay.idx >= turns.length) {
-        stopRoleplaySession();
-        beep("finish");
-        return;
-      }
+      if (activeRoleplay.idx >= turns.length) { stopRoleplaySession(); beep("finish"); return; }
       const i = activeRoleplay.idx;
       const cur = turns[i];
       const isMyTurn = activeRoleplay.myRole && cur.speaker.toLowerCase() === activeRoleplay.myRole;
-
-      if (isMyTurn) {
-        // KHÔNG để máy đọc câu của bé: tự động cuộn tới lượt bé và bật thu âm mic
-        startKidTurnRecording(i, cur.text);
-      } else {
+      if (isMyTurn) startKidTurnRecording(i, cur.text);
+      else {
         activeRoleplay.log[i] = `🔊 Máy đang đọc câu của <strong>${cur.speaker}</strong>...`;
         renderConvList(i, activeRoleplay.log);
         speakEnRate(cur.text, 0.9);
@@ -2776,27 +2755,16 @@
 
     function finishKidTurnAndNext() {
       if (!activeRoleplay.running) return;
-      if (activeRoleplay.rec) {
-        try {
-          activeRoleplay.rec.onresult = null;
-          activeRoleplay.rec.onerror = null;
-          activeRoleplay.rec.onend = null;
-          activeRoleplay.rec.abort();
-        } catch (e) {}
-        activeRoleplay.rec = null;
-      }
+      if (activeRoleplay.rec) { try { activeRoleplay.rec.onresult = null; activeRoleplay.rec.onerror = null; activeRoleplay.rec.onend = null; activeRoleplay.rec.abort(); } catch (e) {} activeRoleplay.rec = null; }
       beep("ok");
       activeRoleplay.log[activeRoleplay.idx] = "✓ Bé đã hoàn thành lượt đọc!";
       activeRoleplay.idx++;
       runCurrentRoleplayTurn();
     }
 
-    // Listening Tab (Fix: không nhét chuỗi có dấu nháy vào onclick)
     function playListeningItem(idx, rate = 0.9) {
-      const items = getTopicListening(curEngTopic);
-      const it = items[idx];
-      if (!it || !it.audio) return;
-      speakEnRate(it.audio, rate);
+      const it = getTopicListening(curEngTopic)[idx];
+      if (it && it.audio) speakEnRate(it.audio, rate);
     }
 
     function renderListeningList() {
@@ -2813,17 +2781,14 @@
               <button class="btn btn-outline btn-sm" onclick="document.getElementById('l-script-${idx}').classList.toggle('hidden')">👁 Hiện lời thoại</button>
             </div>
             <div class="lw-q-blank">${it.q}</div>
-            <div class="lw-opts">
-              ${it.opts.map((opt, oi) => `<button class="lw-opt-btn" onclick="checkListeningAns(${idx}, ${oi}, this)">${opt}</button>`).join("")}
-            </div>
+            <div class="lw-opts">${it.opts.map((opt, oi) => `<button class="lw-opt-btn" onclick="checkListeningAns(${idx}, ${oi}, this)">${opt}</button>`).join("")}</div>
             <div class="lw-script-box hidden" id="l-script-${idx}"><strong>Lời thoại:</strong> "${it.audio}"</div>
           </div>
         `).join("");
     }
 
     function checkListeningAns(qIdx, picked, btnEl) {
-      const items = getTopicListening(curEngTopic);
-      const it = items[qIdx];
+      const it = getTopicListening(curEngTopic)[qIdx];
       if (!it) return;
       const ans = Number(it.ans ?? 0);
       const card = document.getElementById(`listen-card-${qIdx}`);
@@ -2833,13 +2798,10 @@
       document.getElementById(`l-script-${qIdx}`)?.classList.remove("hidden");
     }
 
-    // Writing Tab (Fix: tra trực tiếp mảng theo idx để dấu nháy đơn không làm lỗi nút bấm)
     function playWritingFull(idx) {
-      const items = getTopicWriting(curEngTopic);
-      const it = items[idx];
+      const it = getTopicWriting(curEngTopic)[idx];
       if (!it) return;
-      const fullTxt = it.full || it.stem.replace("______", it.opts?.[Number(it.ans ?? 0)] || "");
-      speakEnRate(fullTxt, 0.9);
+      speakEnRate(it.full || it.stem.replace("______", it.opts?.[Number(it.ans ?? 0)] || ""), 0.9);
     }
 
     function renderWritingList() {
@@ -2850,9 +2812,7 @@
         : items.map((it, idx) => `
           <div class="lw-card" id="write-card-${idx}">
             <div class="lw-q-blank">Câu ${idx + 1}: ${it.stem.replace("______", `<span class="lw-blank-pill" id="w-blank-${idx}">?</span>`)}</div>
-            <div class="lw-opts">
-              ${it.opts.map((opt, oi) => `<button class="lw-opt-btn" onclick="checkWritingAns(${idx}, ${oi}, this)">${opt}</button>`).join("")}
-            </div>
+            <div class="lw-opts">${it.opts.map((opt, oi) => `<button class="lw-opt-btn" onclick="checkWritingAns(${idx}, ${oi}, this)">${opt}</button>`).join("")}</div>
             <div class="lw-script-box hidden" id="w-full-${idx}"></div>
           </div>
         `).join("");
@@ -2878,14 +2838,10 @@
       if (curFwIdx >= list.length) curFwIdx = 0;
       const item = list[curFwIdx];
       const tabsEl = document.getElementById("fw-prompt-tabs");
-      if (tabsEl) {
-        tabsEl.innerHTML = list.map((_, i) => `<button class="fw-tab-btn ${i === curFwIdx ? "active" : ""}" onclick="curFwIdx=${i};renderFreeWritingBox();">Bài viết ${i + 1}</button>`).join("");
-      }
+      if (tabsEl) tabsEl.innerHTML = list.map((_, i) => `<button class="fw-tab-btn ${i === curFwIdx ? "active" : ""}" onclick="curFwIdx=${i};renderFreeWritingBox();">Bài viết ${i + 1}</button>`).join("");
       document.getElementById("fw-title").textContent = item.title;
       document.getElementById("fw-desc").textContent = item.desc;
-      document.getElementById("fw-chips").innerHTML = (item.chips || []).map(ch =>
-        `<button class="fw-chip" onclick='insertFwChip(${JSON.stringify(ch)})'>+ ${ch}</button>`
-      ).join("");
+      document.getElementById("fw-chips").innerHTML = (item.chips || []).map(ch => `<button class="fw-chip" onclick='insertFwChip(${JSON.stringify(ch)})'>+ ${ch}</button>`).join("");
       document.getElementById("fw-input").value = "";
       document.getElementById("fw-feedback").classList.add("hidden");
       document.getElementById("fw-sample").classList.add("hidden");
@@ -2896,19 +2852,16 @@
       if (!ta) return;
       const cur = ta.value;
       ta.value = cur && !cur.endsWith(" ") ? `${cur} ${word}` : `${cur}${word}`;
-      ta.focus();
-      beep("click");
+      ta.focus(); beep("click");
     }
 
     function speakFreeWriting() {
       const txt = (document.getElementById("fw-input")?.value || "").trim();
-      if (!txt) { alert("Bé hãy viết câu vào ô trước rồi bấm nghe nhé!"); return; }
-      speakEnRate(txt, 0.88);
+      if (txt) speakEnRate(txt, 0.88);
     }
 
     function toggleFreeWritingSample() {
-      const list = getTopicFreeWriting(curEngTopic);
-      const item = list[curFwIdx];
+      const item = getTopicFreeWriting(curEngTopic)[curFwIdx];
       const box = document.getElementById("fw-sample");
       if (!box || !item) return;
       box.innerHTML = `<strong>💡 Bài mẫu gợi ý:</strong> <em>${item.sample}</em> <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick='speakEnRate(${JSON.stringify(item.sample)}, 0.88)'>🔊 Nghe</button>`;
@@ -2918,56 +2871,28 @@
     function checkFreeWriting() {
       const txt = (document.getElementById("fw-input")?.value || "").trim();
       const fb = document.getElementById("fw-feedback");
-      const list = getTopicFreeWriting(curEngTopic);
-      const item = list[curFwIdx];
+      const item = getTopicFreeWriting(curEngTopic)[curFwIdx];
       if (!fb || !item) return;
-      if (!txt) {
-        fb.className = "fw-feedback warn";
-        fb.innerHTML = "Bé hãy viết ít nhất 1 câu trước khi bấm Kiểm tra nhé!";
-        fb.classList.remove("hidden");
-        return;
-      }
-
-      const tips = [];
-      let corrected = txt;
-      // 1. Capitalize first letter
-      if (/^[a-z]/.test(corrected)) {
-        tips.push("Chữ cái đầu câu nên <strong>viết hoa</strong>.");
-        corrected = corrected.charAt(0).toUpperCase() + corrected.slice(1);
-      }
-      // 2. Standalone lowercase "i"
-      if (/\bi\b/.test(corrected)) {
-        tips.push("Từ <strong>\"i\"</strong> đứng một mình luôn viết hoa thành <strong>\"I\"</strong>.");
-        corrected = corrected.replace(/\bi\b/g, "I");
-      }
-      // 3. Ending punctuation
-      if (!/[.!?]$/.test(corrected)) {
-        tips.push("Cuối câu nên có dấu chấm <strong>(.)</strong> hoặc dấu hỏi <strong>(?)</strong>.");
-        corrected += ".";
-      }
-      // 4. Target keywords check
+      if (!txt) { fb.className = "fw-feedback warn"; fb.innerHTML = "Bé hãy viết ít nhất 1 câu trước khi bấm Kiểm tra nhé!"; fb.classList.remove("hidden"); return; }
+      const tips = []; let corrected = txt;
+      if (/^[a-z]/.test(corrected)) { tips.push("Chữ cái đầu câu nên <strong>viết hoa</strong>."); corrected = corrected.charAt(0).toUpperCase() + corrected.slice(1); }
+      if (/\bi\b/.test(corrected)) { tips.push("Từ <strong>\"i\"</strong> đứng một mình luôn viết hoa thành <strong>\"I\"</strong>."); corrected = corrected.replace(/\bi\b/g, "I"); }
+      if (!/[.!?]$/.test(corrected)) { tips.push("Cuối câu nên có dấu chấm <strong>(.)</strong> hoặc dấu hỏi <strong>(?)</strong>."); corrected += "."; }
       const lower = txt.toLowerCase();
       const usedChips = (item.chips || []).filter(c => lower.includes(c.toLowerCase().replace(/[?.!]/g, "")));
       const kwMsg = `Bé đã dùng được <strong>${usedChips.length}/${(item.chips || []).length}</strong> từ gợi ý.`;
-
       if (tips.length === 0) {
-        beep("ok");
-        fb.className = "fw-feedback good";
+        beep("ok"); fb.className = "fw-feedback good";
         fb.innerHTML = `<div><strong>⭐⭐⭐ Viết rất tốt!</strong> Không thấy lỗi viết hoa hay dấu câu. ${kwMsg}</div>`;
       } else {
-        beep("click");
-        fb.className = "fw-feedback warn";
-        fb.innerHTML = `
-          <div><strong>Gợi ý sửa nhanh (${tips.length} điểm):</strong> ${kwMsg}</div>
-          <ul style="margin:6px 0 8px 18px;">${tips.map(t => `<li>${t}</li>`).join("")}</ul>
-          <div><strong>Câu gợi ý:</strong> <span style="color:var(--brand-dark); font-weight:800;">${corrected}</span></div>`;
+        beep("click"); fb.className = "fw-feedback warn";
+        fb.innerHTML = `<div><strong>Gợi ý sửa nhanh (${tips.length} điểm):</strong> ${kwMsg}</div><ul style="margin:6px 0 8px 18px;">${tips.map(t => `<li>${t}</li>`).join("")}</ul><div><strong>Câu gợi ý:</strong> <span style="color:var(--brand-dark); font-weight:800;">${corrected}</span></div>`;
       }
       fb.classList.remove("hidden");
     }
 
     function checkWritingAns(qIdx, picked, btnEl) {
-      const items = getTopicWriting(curEngTopic);
-      const it = items[qIdx];
+      const it = getTopicWriting(curEngTopic)[qIdx];
       if (!it) return;
       const ans = Number(it.ans ?? 0);
       const chosenTxt = it.opts?.[picked] ?? "";
@@ -2985,13 +2910,9 @@
       }
     }
 
-    // Memory Check Modal (5 subtabs)
     let vmemSpeechRec = null;
     function stopVmemSpeech() {
-      if (vmemSpeechRec) {
-        try { vmemSpeechRec.onresult = null; vmemSpeechRec.onerror = null; vmemSpeechRec.onend = null; vmemSpeechRec.abort(); } catch (e) {}
-        vmemSpeechRec = null;
-      }
+      if (vmemSpeechRec) { try { vmemSpeechRec.onresult = null; vmemSpeechRec.onerror = null; vmemSpeechRec.onend = null; vmemSpeechRec.abort(); } catch (e) {} vmemSpeechRec = null; }
     }
     function startVmemSpeech() {
       stopVmemSpeech();
@@ -2999,31 +2920,21 @@
       const cur = words[vmem.idx] || words[0];
       if (!cur) return;
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        vmem.speechText = `<span style="color:var(--danger);">Trình duyệt chưa hỗ trợ thu âm giọng nói.</span>`;
-        renderVmemStage();
-        return;
-      }
-      const rec = new SR();
-      vmemSpeechRec = rec;
-      rec.lang = "en-US";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
+      if (!SR) { vmem.speechText = `<span style="color:var(--danger);">Trình duyệt chưa hỗ trợ thu âm giọng nói.</span>`; renderVmemStage(); return; }
+      const rec = new SR(); vmemSpeechRec = rec; rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
       vmem.speechText = `🎙️ Đang nghe... Bé hãy đọc từ <strong>"${cur.en}"</strong> nhé!`;
       renderVmemStage();
-
       rec.onresult = (ev) => {
         const heard = (ev.results?.[0]?.[0]?.transcript || "").trim();
         vmemSpeechRec = null;
         const expNorm = cur.en.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
         const heardNorm = heard.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
-        const ok = heardNorm === expNorm || heardNorm.includes(expNorm) || expNorm.includes(heardNorm);
-        if (ok && heardNorm) {
+        const ok = heardNorm && (heardNorm === expNorm || heardNorm.includes(expNorm) || expNorm.includes(heardNorm));
+        if (ok) {
           vmem.stars++;
           const p = getUnitProgress("tienganh", curEngTopic);
           p.speakingStars = (p.speakingStars || 0) + 1;
-          saveState();
-          beep("ok");
+          saveState(); beep("ok");
           vmem.speechText = `<span style="color:var(--success); font-weight:800;">⭐⭐⭐ Đọc đúng rồi!</span> (Máy nghe được: <em>"${heard}"</em>)`;
         } else {
           beep("bad");
@@ -3044,14 +2955,13 @@
     }
 
     function openVocabMemoryModal() {
-      if (getTopicVocab(curEngTopic).length === 0) { alert("Unit này chưa có từ vựng."); return; }
+      if (getTopicVocab(curEngTopic).length === 0) return;
       beep("click"); vmem.idx = 0; vmem.stars = 0; initVmemForCurrentWord();
       document.getElementById("modal-vocab-mem").classList.add("open");
     }
     function closeVocabMemModal() { stopVmemSpeech(); beep("click"); document.getElementById("modal-vocab-mem").classList.remove("open"); }
     function switchVmemMode(m) {
-      stopVmemSpeech();
-      beep("click"); vmem.mode = m;
+      stopVmemSpeech(); beep("click"); vmem.mode = m;
       document.querySelectorAll("#vmem-tabs .mem-sub-btn").forEach(b => b.classList.toggle("active", b.dataset.m === m));
       initVmemForCurrentWord();
     }
@@ -3103,16 +3013,14 @@
     function pickVmemQuiz(c, r) { if (c === r) { vmem.stars++; beep("ok"); nextVmemWord(); } else beep("bad"); }
 
     // =========================================================================
-    // 8. IMPORT / EXPORT & STRICT NOTEBOOKLM PROMPT
+    // 8. IMPORT / EXPORT / SYNC / STRICT NOTEBOOKLM PROMPT
     // =========================================================================
-    let lastUploadedFileName = "";
     function openImportModal() { beep("click"); document.getElementById("imp-feedback").textContent = ""; document.getElementById("modal-import").classList.add("open"); }
     function closeModal(id) { beep("click"); document.getElementById(id).classList.remove("open"); }
     function openExportModal() { beep("click"); document.getElementById("exp-feedback").textContent = ""; document.getElementById("modal-export").classList.add("open"); }
 
     function handleImportFile(ev) {
       const f = ev.target.files && ev.target.files[0]; if (!f) return;
-      lastUploadedFileName = f.name || "";
       const reader = new FileReader();
       reader.onload = e => {
         document.getElementById("imp-textarea").value = String(e.target.result || "");
@@ -3186,12 +3094,11 @@
       fb.style.color = "#15803d";
       fb.textContent = `Đã nạp: ${addQ} câu hỏi, ${addN} thẻ ôn, ${addL} bài Listening, ${addW} bài Writing.`;
       renderHub();
-      if (!document.getElementById("view-subject").classList.contains("hidden")) renderSubjectTopics();
+      if (!document.getElementById("view-subject").classList.contains("hidden")) { renderSubjectTopics(); refreshExamEstimate(); }
       if (!document.getElementById("view-eng-studio").classList.contains("hidden")) { renderEngCounts(); switchEngStudioTab(curEngSubTab); }
     }
 
     function resetCustomData() {
-      if (!confirm("Khôi phục toàn bộ dữ liệu mặc định?")) return;
       state.customQuestions = []; state.customNotes = [];
       state.engListeningCustom = {}; state.engWritingCustom = {};
       saveState(); beep("click");
@@ -3203,7 +3110,7 @@
       ensureEngCustomStore();
       const payload = {
         exportedAt: new Date().toISOString(),
-        studyNotes: getAllNotes(),
+        studyNotes: dedupeNotes(getAllNotes()),
         questions: getAllQuestions(),
         engVocabCustom: state.engVocabCustom,
         engVocabDeleted: state.engVocabDeleted,
@@ -3222,7 +3129,6 @@
       a.download = "index.html"; a.click();
     }
 
-    // Tự động đồng bộ tệp data.json cùng thư mục trên GitHub Pages / Web Server
     async function syncFromGithubJson() {
       if (location.protocol === "file:") return;
       try {
@@ -3275,7 +3181,6 @@
           });
         }
 
-        // Gộp thêm dữ liệu tùy chỉnh của Tiếng Anh nếu có trong data.json
         ["engVocabCustom", "engVocabDeleted", "engGrammarStore", "engConvStore", "engListeningCustom", "engWritingCustom"].forEach(k => {
           if (remote[k] && typeof remote[k] === "object") {
             Object.keys(remote[k]).forEach(tid => {
@@ -3291,20 +3196,10 @@
         if (changed) {
           saveState();
           renderHub();
-          if (!document.getElementById("view-subject").classList.contains("hidden")) renderSubjectTopics();
-          if (!document.getElementById("view-eng-studio").classList.contains("hidden")) {
-            renderEngCounts();
-            switchEngStudioTab(curEngSubTab);
-          }
+          if (!document.getElementById("view-subject").classList.contains("hidden")) { renderSubjectTopics(); refreshExamEstimate(); }
+          if (!document.getElementById("view-eng-studio").classList.contains("hidden")) { renderEngCounts(); switchEngStudioTab(curEngSubTab); }
         }
-      } catch (e) {
-        // Không có data.json hoặc chạy offline -> giữ nguyên dữ liệu cục bộ
-      }
-    }
-    function downloadStandaloneHtml() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" }));
-      a.download = "index.html"; a.click();
+      } catch (e) {}
     }
 
     function openPromptModal() {
@@ -3350,22 +3245,10 @@
         const lwExtraSchema = (subj === "tienganh" && includeLw)
           ? `,
   "listening": [
-    {
-      "topic": "${firstId}",
-      "audio": "Câu thoại ngắn lấy trực tiếp từ SGK",
-      "q": "Câu hỏi ngắn bằng tiếng Việt bám sát bài nghe",
-      "opts": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"],
-      "ans": 0
-    }
+    { "topic": "${firstId}", "audio": "Câu thoại ngắn lấy trực tiếp từ SGK", "q": "Câu hỏi ngắn bằng tiếng Việt bám sát bài nghe", "opts": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"], "ans": 0 }
   ],
   "writing": [
-    {
-      "topic": "${firstId}",
-      "stem": "Câu hỏi/trả lời trong SGK bị đục lỗ bằng đúng 6 dấu gạch dưới: ______",
-      "opts": ["Từ đúng", "Từ nhiễu 1", "Từ nhiễu 2", "Từ nhiễu 3"],
-      "ans": 0,
-      "full": "Câu hoàn chỉnh đúng theo SGK"
-    }
+    { "topic": "${firstId}", "stem": "Câu hỏi/trả lời trong SGK bị đục lỗ bằng đúng 6 dấu gạch dưới: ______", "opts": ["Từ đúng", "Từ nhiễu 1", "Từ nhiễu 2", "Từ nhiễu 3"], "ans": 0, "full": "Câu hoàn chỉnh đúng theo SGK" }
   ]`
           : "";
 
@@ -3376,20 +3259,13 @@ ${strictRules}
 Yêu cầu số lượng:
 - Tạo ${semTopics.length} thẻ ôn trong mảng "studyNotes" (mỗi Unit/Chủ đề đúng 1 thẻ ngắn gọn).${lwExtraReq}
 
-Bảng quy ước mã "topic" (chỉ điền đúng mã ở cột trái):
+Bảng quy ước mã "topic":
 ${topicMappingLines}
 
 Cấu trúc JSON bắt buộc:
 {
   "studyNotes": [
-    {
-      "subject": "${subj}",
-      "topic": "${firstId}",
-      "sem": "${sem === "all" ? "hk1" : sem}",
-      "title": "Tên bài học/Unit",
-      "bullets": ["Ý trọng tâm 1 theo SGK", "Ý trọng tâm 2 theo SGK"],
-      "tip": "Mẹo ghi nhớ ngắn gọn"
-    }
+    { "subject": "${subj}", "topic": "${firstId}", "sem": "${sem === "all" ? "hk1" : sem}", "title": "Tên bài học/Unit", "bullets": ["Ý trọng tâm 1 theo SGK", "Ý trọng tâm 2 theo SGK"], "tip": "Mẹo ghi nhớ ngắn gọn" }
   ]${lwExtraSchema}
 }`;
         return;
@@ -3403,30 +3279,20 @@ Yêu cầu số lượng:
 - Tạo CHÍNH XÁC ${qCnt} câu hỏi trắc nghiệm trong mảng "questions" phân bổ đều cho các Unit/Chủ đề bên dưới.
 - Tỉ lệ nhận thức: ~40% "Nhận biết", ~40% "Thông hiểu", ~20% "Vận dụng".
 
-Bảng quy ước mã "topic" (chỉ điền đúng mã ở cột trái):
+Bảng quy ước mã "topic":
 ${topicMappingLines}
 
 Cấu trúc JSON bắt buộc:
 {
   "questions": [
-    {
-      "subject": "${subj}",
-      "topic": "${firstId}",
-      "sem": "${sem === "all" ? "hk1" : sem}",
-      "level": "Nhận biết",
-      "comp": "Năng lực đặc thù môn học",
-      "q": "Nội dung câu hỏi rõ ràng?",
-      "opts": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
-      "ans": 0,
-      "exp": "Giải thích ngắn gọn 1 câu theo SGK."
-    }
+    { "subject": "${subj}", "topic": "${firstId}", "sem": "${sem === "all" ? "hk1" : sem}", "level": "Nhận biết", "comp": "Năng lực đặc thù môn học", "q": "Nội dung câu hỏi rõ ràng?", "opts": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"], "ans": 0, "exp": "Giải thích ngắn gọn 1 câu theo SGK." }
   ]
 }`;
     }
 
     function copyPromptText() {
       const ta = document.getElementById("pmt-text"); ta.select();
-      navigator.clipboard?.writeText(ta.value); beep("ok");
+      document.execCommand("copy"); beep("ok");
       const btn = document.getElementById("btn-copy-pmt");
       const old = btn.textContent; btn.textContent = "✓ Đã sao chép!";
       setTimeout(() => { btn.textContent = old; }, 1800);
